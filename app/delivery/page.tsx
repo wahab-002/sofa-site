@@ -2,7 +2,7 @@ import PolicyLayout, { policyMetadata } from "@/components/PolicyLayout";
 
 export const metadata = policyMetadata(
   "Delivery Information",
-  "Free UK sofa delivery with The Sofa Hub. Most orders dispatch within 7 days. Cash on delivery available.",
+  "Free UK sofa delivery with The Sofa Hub. Most orders dispatch in 1 to 3 days. Cash on delivery available.",
 );
 
 export default function DeliveryPage() {
@@ -30,7 +30,7 @@ export default function DeliveryPage() {
           body: (
             <>
               <p>
-                Most popular sofa collections (including our corner groups, 3+2 sets, and recliners) are dispatched from our UK distribution warehouse within 3 to 7 working days.
+                Most popular sofa collections (including our corner groups, 3+2 sets, and recliners) are dispatched from our UK distribution warehouse within 1 to 3 working days.
               </p>
               <p className="mt-3">
                 Once your order is scheduled on our delivery van route, our logistics dispatcher will message you directly on WhatsApp with your allocated delivery date and estimated time window. The driver will also call you approximately 30 to 60 minutes prior to arrival so you have ample notice.

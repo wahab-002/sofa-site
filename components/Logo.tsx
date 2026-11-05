@@ -6,8 +6,6 @@ type Props = {
   light?: boolean;
   /** Stacked layout (icon above the name) instead of side by side. */
   stacked?: boolean;
-  /** When false, render brand mark with no home link (e.g. wholesale shell). */
-  linked?: boolean;
   className?: string;
   priority?: boolean;
 };
@@ -15,7 +13,6 @@ type Props = {
 export default function Logo({
   light = false,
   stacked = false,
-  linked = true,
   className,
   priority = false,
 }: Props) {
@@ -34,10 +31,6 @@ export default function Logo({
       className={className ?? (stacked ? "h-auto w-40" : "h-10 w-auto md:h-12")}
     />
   );
-
-  if (!linked) {
-    return <div className="flex flex-shrink-0 items-center">{image}</div>;
-  }
 
   return (
     <Link href="/" className="flex flex-shrink-0 items-center" aria-label="The Sofa Hub home">

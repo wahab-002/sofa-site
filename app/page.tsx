@@ -77,7 +77,7 @@ export default async function HomePage() {
             </a>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-charcoal/65">
-            {["No deposit needed", "Cash on delivery", "Dispatched within 7 days"].map((t) => (
+            {["No deposit needed", "Cash on delivery", "Dispatched in 1 to 3 days"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Icon name="check" className="h-4 w-4 text-forest" strokeWidth={2.2} />
                 {t}

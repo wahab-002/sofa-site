@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: Props) {
       title: "Delivery & payment",
       body: (
         <p>
-          Free UK delivery on every order, with most orders dispatched within 7 days. There&apos;s no deposit and nothing to pay online. You pay cash on delivery when your sofa arrives.
+          Free UK delivery on every order, with most orders dispatched in 1 to 3 days. There&apos;s no deposit and nothing to pay online. You pay cash on delivery when your sofa arrives.
         </p>
       ),
     },

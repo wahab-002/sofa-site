@@ -57,7 +57,7 @@ export default function ContactPage() {
             Start a chat
           </a>
           <ul className="mt-8 space-y-3 border-t border-linen/10 pt-6 font-body text-sm text-linen/75">
-            {["Free UK delivery on every order", "Cash on delivery, no deposit", "Most orders dispatched within 7 days"].map((t) => (
+            {["Free UK delivery on every order", "Cash on delivery, no deposit", "Most orders dispatched in 1 to 3 days"].map((t) => (
               <li key={t} className="flex items-center gap-2.5">
                 <Icon name="check" className="h-4 w-4 text-gold" strokeWidth={2.4} />
                 {t}

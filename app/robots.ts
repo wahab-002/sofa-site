@@ -5,7 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/wholesale", "/wholesale/", "/api/wholesale/"],
     },
     sitemap: "https://www.thesofahub.co.uk/sitemap.xml",
   };

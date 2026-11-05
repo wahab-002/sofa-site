@@ -15,7 +15,7 @@ const stats = [
   { value: "9", label: "Sofa collections" },
   { value: "10", label: "Colours to choose from" },
   { value: "£0", label: "Deposit, ever" },
-  { value: "7 days", label: "Typical dispatch" },
+  { value: "1 to 3 days", label: "Typical dispatch" },
 ];
 
 const values = [
