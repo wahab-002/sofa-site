@@ -23,7 +23,7 @@ const PRODUCT = {
   name: "Ashton Sofa",
   tagline: "The UK family room essential.",
   description:
-    "The Ashton Sofa is designed for real British living rooms. Generous proportions, solid hardwood frame, and durable everyday fabric make this a forever sofa. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
+    "The Ashton Sofa is designed for real British living rooms, with generous proportions. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
   base_price: 299,
   design_type: "regular",
   has_corner: true,
@@ -32,11 +32,11 @@ const PRODUCT = {
   in_stock: true,
   variants: [
     { label: "Armchair", seats: 1, price_gbp: 299, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 390, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 560, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 849, sort_order: 4 },
-    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1249, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 949, sort_order: 6 },
+    { label: "2 Seater", seats: 2, price_gbp: 409, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 589, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 899, sort_order: 4 },
+    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1149, sort_order: 5 },
+    { label: "Corner", seats: 5, price_gbp: 899, sort_order: 6 },
   ],
   colours: [
     { name: "Light Grey", hex_code: "#B0ADA8" },
@@ -50,10 +50,10 @@ const PRODUCT = {
     { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
-    { name: "Matching Footstool", price_gbp: 249 },
-    { name: "Coffee Table", price_gbp: 349 },
+    { name: "Matching Footstool", price_gbp: 149 },
+    { name: "Coffee Table", price_gbp: 199 },
   ],
 };
 
@@ -128,7 +128,7 @@ async function main() {
       })),
     ),
   );
-  await must(
+  if (PRODUCT.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       PRODUCT.fabrics.map((name) => ({

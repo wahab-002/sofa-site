@@ -329,7 +329,7 @@ export default function VeronaConfigurator({ product, style, config, children }:
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Verona Sofa" />
+          <ProductCraftsmanship productName="Verona Sofa" product={product} />
 
           {children}
         </div>

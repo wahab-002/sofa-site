@@ -1,3 +1,4 @@
+import { DELIVERY_PROMISE } from "@/lib/site";
 import { getProductBySlug, getRecommendations, getAllProductSlugs } from "@/lib/products";
 import ProductConfigurator from "@/components/ProductConfigurator";
 import ProductCard from "@/components/ProductCard";
@@ -14,7 +15,7 @@ import { getProductMedia } from "@/lib/productMedia";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: { slug: string } };
+type Props = { params: { slug: string }; searchParams?: { size?: string | string[] } };
 
 const designMeta: Record<string, { label: string; href: string; collection: string }> = {
   chesterfield: { label: "Chesterfield Sofas", href: "/shop/chesterfield-sofas", collection: "Chesterfield Collection" },
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
   if (!product) return {};
   const title = `${product.name} | The Sofa Hub — UK Sofas with Free Delivery`;
-  const description = `${product.tagline} ${product.description.slice(0, 120)}... From £${product.base_price}. Free UK delivery & cash on delivery.`;
+  const description = `${product.tagline} ${product.description.slice(0, 120)}... From £${(product.variants.length ? Math.min(...product.variants.map((v) => v.price_gbp)) : product.base_price).toLocaleString("en-GB")}. Free UK delivery & cash on delivery.`;
   const photo = product.images[0]?.image_url ?? getProductMedia(product.slug)?.cardImage;
   return {
     title,
@@ -43,7 +44,8 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductPage({ params, searchParams }: Props) {
+  const sizeParam = Array.isArray(searchParams?.size) ? searchParams?.size[0] : searchParams?.size;
   const [product, recommendations] = await Promise.all([
     getProductBySlug(params.slug),
     getRecommendations(params.slug, 4),
@@ -84,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
       title: "Delivery & payment",
       body: (
         <p>
-          Free UK delivery on every order, with most orders dispatched in 1 to 3 days. There&apos;s no deposit and nothing to pay online. You pay cash on delivery when your sofa arrives.
+          Free UK delivery on every order. {DELIVERY_PROMISE}. There&apos;s no deposit and nothing to pay online. You pay cash on delivery when your sofa arrives.
         </p>
       ),
     },
@@ -92,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
       title: "Care guide",
       body: (
         <p>
-          Plump and rotate cushions regularly to keep their shape. Vacuum fabric with a soft brush attachment and blot spills straight away with a clean, damp cloth. Wipe leather with a soft dry cloth and keep it out of direct sunlight.
+          Plump and rotate cushions regularly to keep their shape. Vacuum with a soft brush attachment and blot spills straight away with a clean, damp cloth. Keep out of direct sunlight where possible.
         </p>
       ),
     },
@@ -117,7 +119,12 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       <section className="container-site">
-        <ProductConfigurator product={product} badge={design?.collection ?? "Sofa Collection"} fromPrice={fromPrice}>
+        <ProductConfigurator
+          product={product}
+          badge={design?.collection ?? "Sofa Collection"}
+          fromPrice={fromPrice}
+          initialVariantLabel={sizeParam}
+        >
           <div className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10">
             {details.map((d) => (
               <details key={d.title} className="group py-4" open={d.open}>

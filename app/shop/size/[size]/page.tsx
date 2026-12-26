@@ -8,10 +8,10 @@ export const dynamic = "force-dynamic";
 
 const sizeMeta: Record<string, { title: string; description: string }> = {
   armchair: { title: "Armchairs UK", description: "Accent armchairs to match your sofa. Free UK delivery, cash on delivery." },
-  "2-seater": { title: "2 Seater Sofas UK",  description: "Compact 2 seater sofas at unbeatable prices. Free UK delivery, cash on delivery." },
+  "2-seater": { title: "2 Seater Sofas UK",  description: "Compact 2 seater sofas at honest prices. Free UK delivery, cash on delivery." },
   "3-seater": { title: "3 Seater Sofas UK",  description: "Classic 3 seater sofas for every home. Great prices, free UK delivery." },
   "4-seater": { title: "4 Seater Sofas UK",  description: "Generous 4 seater sofas for family living. Free UK delivery." },
-  "5-seater": { title: "5 Seater Sofas UK",  description: "5 seater sofas at the UK's best prices. Cash on delivery available." },
+  "5-seater": { title: "5 Seater Sofas UK",  description: "5 seater sofas at honest prices. Cash on delivery available." },
   "6-seater": { title: "6 Seater Sofas UK",  description: "Extra large 6 seater sofas. Free UK delivery, cash on delivery." },
 };
 

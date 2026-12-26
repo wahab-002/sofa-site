@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { ProductWithDetails, ProductExtra } from "@/lib/types";
 import type { ArmStyle, IllustrationSpec } from "@/components/SofaIllustration";
@@ -10,6 +11,8 @@ import ProductCraftsmanship from "../product/ProductCraftsmanship";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import SofaIllustration from "@/components/SofaIllustration";
+import PhotoComingSoon from "@/components/product/PhotoComingSoon";
+import { CORNER_PHOTOS } from "@/lib/cornerPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -69,6 +72,9 @@ export default function IllustrationConfigurator({
       ? configIdForVariant(activeVariant.label, config.id)
       : config.id;
   const art: IllustrationSpec = sofaConfigArt(artConfigId, arms);
+  // Corners never use a drawing: a real photo when we have one, otherwise the "Photo coming soon" note.
+  const isCorner = artConfigId === "corner";
+  const cornerPhoto = isCorner ? CORNER_PHOTOS[product.slug] ?? null : null;
 
   const setVariants = product.variants.filter((v) =>
     SOFA_CONFIGS.some((c) => c.variantLabel === v.label),
@@ -100,6 +106,20 @@ export default function IllustrationConfigurator({
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-sand to-stone/70 ring-1 ring-charcoal/5">
+            {cornerPhoto ? (
+              <Image
+                src={cornerPhoto.src}
+                alt={cornerPhoto.alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover"
+              />
+            ) : isCorner ? (
+              <div className="absolute inset-0">
+                <PhotoComingSoon />
+              </div>
+            ) : (
             <div className="absolute inset-x-[6%] bottom-[18%] top-[16%] flex items-center lg:bottom-[12%] lg:top-[20%] lg:items-end">
               <SofaIllustration
                 key={`${artConfigId}-${colour.hex_code}`}
@@ -110,6 +130,7 @@ export default function IllustrationConfigurator({
                 minCanvas={360}
               />
             </div>
+            )}
           </div>
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
             {colourOptions.map((c) => {
@@ -123,6 +144,9 @@ export default function IllustrationConfigurator({
                     active ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
                   }`}
                 >
+                  {isCorner ? (
+                    <span className="absolute inset-3 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex_code }} />
+                  ) : (
                   <span className="absolute inset-x-1 bottom-1 top-2 flex items-end">
                     <SofaIllustration
                       spec={art}
@@ -132,6 +156,7 @@ export default function IllustrationConfigurator({
                       minCanvas={240}
                     />
                   </span>
+                  )}
                 </button>
               );
             })}
@@ -293,7 +318,7 @@ export default function IllustrationConfigurator({
             </div>
           </div>
 
-          <ProductCraftsmanship productName={product.name} />
+          <ProductCraftsmanship productName={product.name} product={product} />
 
           {children}
         </div>

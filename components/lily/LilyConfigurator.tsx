@@ -278,7 +278,7 @@ export default function LilyConfigurator({ product, config, children }: Props) {
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Lily Sofa" />
+          <ProductCraftsmanship productName="Lily Sofa" product={product} />
 
           {children}
         </div>

@@ -31,19 +31,19 @@ const ATALIAN = {
   tagline: "Deep-buttoned chesterfield with slim gold feet",
   description:
     "The Atalian is a statement chesterfield — deep button tufting, soft upholstery and slim metal feet. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
-  base_price: 399,
+  base_price: 349,
   design_type: "chesterfield",
   has_corner: true,
   has_swivel_chair: true,
   featured: true,
   in_stock: true,
   variants: [
-    { label: "Armchair", seats: 1, price_gbp: 399, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 599, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 799, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 1149, sort_order: 4 },
-    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1349, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 1249, sort_order: 6 },
+    { label: "Armchair", seats: 1, price_gbp: 349, sort_order: 1 },
+    { label: "2 Seater", seats: 2, price_gbp: 449, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 649, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 999, sort_order: 4 },
+    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1299, sort_order: 5 },
+    { label: "Corner", seats: 5, price_gbp: 999, sort_order: 6 },
   ],
   colours: [
     { name: "Cream", hex_code: "#F5F0E8" },
@@ -55,7 +55,7 @@ const ATALIAN = {
     { name: "Green", hex_code: "#4A5240" },
     { name: "Pink", hex_code: "#C9A0A8" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -164,7 +164,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (ATALIAN.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       ATALIAN.fabrics.map((name) => ({

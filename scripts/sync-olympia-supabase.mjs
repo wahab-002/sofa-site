@@ -26,19 +26,19 @@ const OLYMPIA = {
   tagline: "Timeless rolled-arm chesterfield sets",
   description:
     "The Olympia is a classic chesterfield with deep buttoning and rolled arms. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
-  base_price: 499,
+  base_price: 349,
   design_type: "chesterfield",
   has_corner: true,
   has_swivel_chair: false,
   featured: true,
   in_stock: true,
   variants: [
-    { label: "Armchair", seats: 1, price_gbp: 499, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 699, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 799, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 1099, sort_order: 4 },
+    { label: "Armchair", seats: 1, price_gbp: 349, sort_order: 1 },
+    { label: "2 Seater", seats: 2, price_gbp: 449, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 649, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 999, sort_order: 4 },
     { label: "3+2+1 Full Set", seats: 6, price_gbp: 1299, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 1199, sort_order: 6 },
+    { label: "Corner", seats: 5, price_gbp: 999, sort_order: 6 },
   ],
   colours: [
     { name: "Light Grey", hex_code: "#B0ADA8" },
@@ -52,7 +52,7 @@ const OLYMPIA = {
     { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -147,7 +147,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (OLYMPIA.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       OLYMPIA.fabrics.map((name) => ({

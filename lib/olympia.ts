@@ -94,6 +94,7 @@ export function applyOlympiaListingContext<
     set_price: number | null;
     image: { url: string; alt: string | null } | null;
     href?: string | null;
+    photo_coming_soon?: boolean;
   },
 >(
   product: T,
@@ -129,9 +130,14 @@ export function applyOlympiaListingContext<
     from_price: ctx.design || ctx.size ? price : cheapest,
     set_price: configId === "3-2-set" || configId === "full-set" ? product.set_price : null,
     href: olympiaHref(configId),
-    image: {
-      url: OLYMPIA_PHOTOS[0],
-      alt: `${product.name} ${config.label}`,
-    },
+    // No real Olympia Corner photo yet: show the "Photo coming soon" note instead of the full-set photo.
+    image:
+      configId === "corner"
+        ? null
+        : {
+            url: OLYMPIA_PHOTOS[0],
+            alt: `${product.name} ${config.label}`,
+          },
+    photo_coming_soon: configId === "corner",
   };
 }

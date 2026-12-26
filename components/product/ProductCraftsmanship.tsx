@@ -1,35 +1,38 @@
 import Icon from "@/components/Icon";
+import type { Product } from "@/lib/types";
+import { DELIVERY_PLACEMENT, DELIVERY_PROMISE } from "@/lib/site";
+import { ProductMaterialsList } from "./ProductSpecDetails";
 
-export default function ProductCraftsmanship({ productName }: { productName: string }) {
+export default function ProductCraftsmanship({
+  productName,
+  product,
+}: {
+  productName: string;
+  product?: Pick<Product, "materials" | "construction">;
+}) {
+  const hasSpecs = Boolean(product && (product.materials || product.construction));
   return (
     <div className="mt-8 space-y-4 font-body">
-      <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
-        <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
-          <Icon name="check" className="h-4 w-4 text-forest" />
-          Frame &amp; Cushion Construction
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
-          Every {productName} is built using a reinforced kiln-dried hardwood timber frame, paired with heavy-duty serpentine steel springs for long-lasting resilience. Seating cushions feature high-density reflex foam wrapped in soft Dacron fibre to provide firm, supportive comfort that holds its shape over years of daily family lounging.
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
-        <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
-          <Icon name="shield" className="h-4 w-4 text-forest" />
-          Upholstery Care &amp; Fire Safety
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
-          All fabrics are rigorously tested for everyday durability and comply fully with UK Furniture &amp; Furnishings (Fire Safety) Regulations. To care for your upholstery, simply vacuum regularly with a soft brush attachment and treat minor accidental spills immediately with a damp microfibre cloth. Removable seat and back cushion covers can be unzipped for gentle care.
-        </p>
-      </div>
+      {hasSpecs && product && (
+        <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
+          <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
+            <Icon name="check" className="h-4 w-4 text-forest" />
+            {productName} materials &amp; construction
+          </h3>
+          <div className="mt-3">
+            <ProductMaterialsList product={product} />
+          </div>
+        </div>
+      )}
 
       <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
         <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
           <Icon name="truck" className="h-4 w-4 text-forest" />
-          Doorway Clearance &amp; Room of Choice Delivery
+          Delivery
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
-          Delivered by our dedicated 2-man mainland UK delivery team directly into your ground-floor room of choice. All sofa feet are detachable during transit to reduce overall frame clearance height, enabling easy maneuvering through standard British door frames (75cm+). You pay 100% Cash on Delivery after inspecting the suite.
+          Free mainland UK delivery. {DELIVERY_PROMISE}. {DELIVERY_PLACEMENT} Please check your doorways and hallway
+          before ordering, and message us on WhatsApp if you are unsure about access. You pay cash on delivery.
         </p>
       </div>
     </div>

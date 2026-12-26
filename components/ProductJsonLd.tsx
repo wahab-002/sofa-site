@@ -35,7 +35,7 @@ export default function ProductJsonLd({ product, path, image, fromPrice }: Props
         : fromPrice,
       offerCount: Math.max(product.variants.length, 1),
       availability: product.in_stock
-        ? "https://schema.org/InStock"
+        ? "https://schema.org/MadeToOrder"
         : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: SITE_NAME },
     },

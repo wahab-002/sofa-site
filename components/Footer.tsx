@@ -2,7 +2,8 @@ import Link from "next/link";
 import Logo from "./Logo";
 import Icon, { WhatsAppIcon } from "./Icon";
 import BackToTop from "./BackToTop";
-import { WHATSAPP_DISPLAY, colourCategories, designCategories, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
+import CompanyDetails from "./CompanyDetails";
+import { COMPANY, WHATSAPP_DISPLAY, colourCategories, designCategories, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -87,16 +88,23 @@ export default function Footer() {
       <div className="border-t border-linen/10">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-linen/40 md:flex-row md:items-center md:justify-between">
           <div>
-            <p>© {new Date().getFullYear()} The Sofa Hub (thesofahub.co.uk). All rights reserved.</p>
+            <p>© {new Date().getFullYear()} The Sofa Hub (thesofahub.co.uk) is a trading name of {COMPANY.registeredName}. All rights reserved.</p>
             <p className="mt-1 text-[11px] text-linen/30">
               Independent UK retailer · 100% Cash on Delivery on arrival · Not affiliated with third-party sites.
             </p>
+            <CompanyDetails
+              className="mt-3 space-y-0.5 text-[11px] leading-relaxed text-linen/55"
+              linkClassName="underline hover:text-linen"
+            />
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/delivery" className="hover:text-linen">Delivery</Link>
             <Link href="/returns" className="hover:text-linen">Returns</Link>
             <Link href="/privacy" className="hover:text-linen">Privacy</Link>
             <Link href="/terms" className="hover:text-linen">Terms</Link>
+            <button type="button" data-cookie-settings className="hover:text-linen">
+              Cookie settings
+            </button>
           </div>
         </div>
       </div>

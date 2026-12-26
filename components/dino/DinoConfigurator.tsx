@@ -280,7 +280,7 @@ export default function DinoConfigurator({ product, config, children }: Props) {
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Dino Sofa" />
+          <ProductCraftsmanship productName="Dino Sofa" product={product} />
 
           {children}
         </div>

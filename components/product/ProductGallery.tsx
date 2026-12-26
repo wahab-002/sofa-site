@@ -6,6 +6,8 @@ import type { ProductColour, ProductImage } from "@/lib/types";
 import SofaIllustration, { type IllustrationSpec } from "@/components/SofaIllustration";
 import type { MediaPhoto } from "@/lib/productMedia";
 import ProductImageViewer from "./ProductImageViewer";
+import PhotoComingSoon from "./PhotoComingSoon";
+import { isCornerLabel } from "@/lib/cornerPhotos";
 
 type Props = {
   productName: string;
@@ -63,6 +65,15 @@ export default function ProductGallery({ productName, images, media, colour, fab
   useEffect(() => setActive(0), [colour?.id, resetKey]);
 
   const hex = colour?.hex_code ?? "#B0ADA8";
+
+  // A Corner with no real photo shows a note, never a drawing or another configuration's photo.
+  if (isCornerLabel(sizeLabel) && !photos.some((p) => p.sizes?.includes(sizeLabel as string))) {
+    return (
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-[5/4]">
+        <PhotoComingSoon />
+      </div>
+    );
+  }
 
   if (photos.length > 0) {
     const current = photos[Math.min(active, photos.length - 1)];

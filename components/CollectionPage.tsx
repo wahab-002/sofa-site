@@ -4,7 +4,7 @@ import ProductGrid from "./ProductGrid";
 import Breadcrumb from "./Breadcrumb";
 import SofaIllustration, { type IllustrationSpec } from "./SofaIllustration";
 import Icon, { WhatsAppIcon } from "./Icon";
-import { colourCategories, designCategories, sizeCategories, whatsappLink } from "@/lib/site";
+import { DELIVERY_PLACEMENT, DELIVERY_PROMISE, colourCategories, designCategories, sizeCategories, whatsappLink } from "@/lib/site";
 
 type Props = {
   title: string;
@@ -143,10 +143,10 @@ export default function CollectionPage({ title, description, products, crumb, ac
             <div className="rounded-2xl bg-sand/50 p-5">
               <h3 className="font-display text-base font-semibold text-charcoal flex items-center gap-2">
                 <Icon name="truck" className="h-4 w-4 text-forest" />
-                Free 2-Man UK Delivery
+                Free UK Delivery
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-charcoal/65">
-                Every {title.toLowerCase()} order includes complimentary 2-man room of choice delivery across mainland UK. Our team brings your new suite straight into your ground-floor living area with zero hidden courier fees.
+                Every {title.toLowerCase()} order includes free mainland UK delivery with no hidden courier fees. {DELIVERY_PROMISE}. {DELIVERY_PLACEMENT}
               </p>
             </div>
             <div className="rounded-2xl bg-sand/50 p-5">
@@ -161,10 +161,13 @@ export default function CollectionPage({ title, description, products, crumb, ac
             <div className="rounded-2xl bg-sand/50 p-5">
               <h3 className="font-display text-base font-semibold text-charcoal flex items-center gap-2">
                 <Icon name="shield" className="h-4 w-4 text-forest" />
-                12-Month Guarantee
+                14-Day Cancellation
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-charcoal/65">
-                Built with reinforced timber frames, high-resilience reflex foam cushions, and durable upholstery compliant with all British Fire Safety standards. Backed by our 12-month structural warranty.
+                Changed your mind? You can cancel up to 14 days after the day you receive your sofa. Faulty items are covered by your rights under the Consumer Rights Act 2015.{" "}
+                <Link href="/returns" className="font-medium text-forest hover:underline">
+                  Returns details
+                </Link>
               </p>
             </div>
           </div>

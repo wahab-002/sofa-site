@@ -27,29 +27,29 @@ const VERONA = {
   tagline: "Timeless style. Unlimited comfort.",
   description:
     "The Verona Sofa brings classic elegance to your living room. Choose Scatter Back or High Back, in armchair, 2 seater, 3 seater, 3+2 set, full set and corner. Available with a matching swivel accent chair.",
-  base_price: 299,
+  base_price: 279,
   design_type: "regular",
   has_corner: true,
   has_swivel_chair: true,
   featured: true,
   in_stock: true,
   variants: [
-    { label: "Armchair", seats: 1, price_gbp: 299, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 390, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 560, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 849, sort_order: 4 },
-    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1249, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 949, sort_order: 6 },
+    { label: "Armchair", seats: 1, price_gbp: 279, sort_order: 1 },
+    { label: "2 Seater", seats: 2, price_gbp: 309, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 439, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 649, sort_order: 4 },
+    { label: "3+2+1 Full Set", seats: 6, price_gbp: 899, sort_order: 5 },
+    { label: "Corner", seats: 5, price_gbp: 649, sort_order: 6 },
   ],
   colours: [
     { name: "Grey", hex_code: "#8A8680" },
     { name: "Black", hex_code: "#1A1A1A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
-    { name: "Matching Footstool", price_gbp: 249 },
-    { name: "Coffee Table", price_gbp: 349 },
-    { name: "Swivel Chair", price_gbp: 379 },
+    { name: "Matching Footstool", price_gbp: 129 },
+    { name: "Coffee Table", price_gbp: 179 },
+    { name: "Swivel Chair", price_gbp: 249 },
   ],
 };
 
@@ -136,7 +136,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (VERONA.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       VERONA.fabrics.map((name) => ({

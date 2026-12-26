@@ -10,6 +10,8 @@ import ProductCraftsmanship from "../product/ProductCraftsmanship";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import ProductImageViewer from "@/components/product/ProductImageViewer";
+import PhotoComingSoon from "@/components/product/PhotoComingSoon";
+import { isCornerLabel } from "@/lib/cornerPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -66,6 +68,9 @@ export default function OlympiaConfigurator({ product, config, children }: Props
     }));
   }, [product.images, product.name, colour.name]);
 
+  // No real Olympia Corner photo yet: show the note instead of another configuration's photo.
+  const cornerWithoutPhoto = isCornerLabel(activeVariant?.label ?? config.variantLabel);
+
   const safePhotoIndex = Math.min(activePhoto, Math.max(gallery.length - 1, 0));
   const photo = gallery[safePhotoIndex]?.src ?? OLYMPIA_PHOTOS[0];
 
@@ -98,6 +103,11 @@ export default function OlympiaConfigurator({ product, config, children }: Props
     <>
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+          {cornerWithoutPhoto ? (
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
+              <PhotoComingSoon />
+            </div>
+          ) : (
           <ProductImageViewer
             key={photo}
             src={photo}
@@ -107,6 +117,8 @@ export default function OlympiaConfigurator({ product, config, children }: Props
             sizes="(max-width: 1024px) 100vw, 55vw"
             roundedClassName="rounded-[1.75rem]"
           />
+          )}
+          {!cornerWithoutPhoto && (
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
             {gallery.map((g, i) => (
               <button
@@ -121,6 +133,7 @@ export default function OlympiaConfigurator({ product, config, children }: Props
               </button>
             ))}
           </div>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -278,7 +291,7 @@ export default function OlympiaConfigurator({ product, config, children }: Props
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Olympia Chesterfield" />
+          <ProductCraftsmanship productName="Olympia Chesterfield" product={product} />
 
           {children}
         </div>
