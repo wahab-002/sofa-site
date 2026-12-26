@@ -21,7 +21,7 @@ const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshTo
 const PRODUCT = {
   slug: "harrison-sofa",
   name: "Harrison Sofa",
-  tagline: "Classic looks. Unbeatable value.",
+  tagline: "Classic looks. Great value.",
   description:
     "The Harrison Sofa offers a timeless British design at a price that makes sense. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
   base_price: 299,

@@ -1,20 +1,18 @@
 import { WhatsAppIcon } from "./Icon";
-import { WHATSAPP_NUMBER } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 
 type Props = {
   message: string;
-  phoneNumber?: string;
   label?: string;
   className?: string;
 };
 
 export default function WhatsAppButton({
   message,
-  phoneNumber = WHATSAPP_NUMBER,
   label = "Order on WhatsApp",
   className = "",
 }: Props) {
-  const href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const href = whatsappLink(message);
 
   return (
     <a

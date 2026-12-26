@@ -1,8 +1,15 @@
 export const SITE_URL = "https://www.thesofahub.co.uk";
 export const SITE_NAME = "The Sofa Hub";
 
-export const WHATSAPP_NUMBER = "447784123321";
-export const WHATSAPP_DISPLAY = "07784 123321";
+/**
+ * Single source of truth for the business phone / WhatsApp number (E.164).
+ * Every WhatsApp link and displayed number on the site is derived from this value.
+ */
+export const WHATSAPP_PHONE_E164 = "+447784347743";
+/** Digits only, for wa.me links. */
+export const WHATSAPP_NUMBER = WHATSAPP_PHONE_E164.replace(/\D/g, "");
+/** International display form, grouped as +44 XXXX XXXXXX. */
+export const WHATSAPP_DISPLAY = WHATSAPP_PHONE_E164.replace(/^\+44(\d{4})(\d{6})$/, "+44 $1 $2");
 
 /** Legal company details — shown in the footer, Contact, Terms and Privacy pages. */
 export const COMPANY = {
