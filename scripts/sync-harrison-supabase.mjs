@@ -23,7 +23,7 @@ const PRODUCT = {
   name: "Harrison Sofa",
   tagline: "Classic looks. Unbeatable value.",
   description:
-    "The Harrison Sofa offers a timeless British design at a price that makes sense. Solid frame, comfortable cushions, available in the full range of fabrics. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
+    "The Harrison Sofa offers a timeless British design at a price that makes sense. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
   base_price: 279,
   design_type: "regular",
   has_corner: true,
@@ -50,7 +50,7 @@ const PRODUCT = {
     { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Matching Footstool", price_gbp: 249 },
     { name: "Coffee Table", price_gbp: 349 },
@@ -128,7 +128,7 @@ async function main() {
       })),
     ),
   );
-  await must(
+  if (PRODUCT.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       PRODUCT.fabrics.map((name) => ({

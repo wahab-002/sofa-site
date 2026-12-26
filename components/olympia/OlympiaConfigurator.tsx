@@ -278,7 +278,7 @@ export default function OlympiaConfigurator({ product, config, children }: Props
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Olympia Chesterfield" />
+          <ProductCraftsmanship productName="Olympia Chesterfield" product={product} />
 
           {children}
         </div>

@@ -9,6 +9,8 @@ import { applyLilyListingContext, lilyHref } from "./lily";
 import { applyOlympiaListingContext, olympiaHref } from "./olympia";
 import { applyVeronaListingContext, veronaHref } from "./verona";
 import { toLocalAssetUrl } from "./site";
+import { applyGenericListingContext, withPriceLabel } from "./sofaCollection";
+import { withProductSpecs, withVariantDimensions } from "./productSpecs";
 import {
   localAllProducts,
   localAllSlugs,
@@ -30,11 +32,11 @@ function cardImage(slug: string, name: string) {
 }
 
 const SUMMARY_SELECT =
-  "*, product_colours(name, hex_code, in_stock), product_variants(label, price_gbp, in_stock), product_images(image_url, alt_text, is_primary, sort_order)";
+  "*, product_colours(name, hex_code, in_stock), product_variants(label, seats, price_gbp, in_stock), product_images(image_url, alt_text, is_primary, sort_order)";
 
 type SummaryRow = Product & {
   product_colours: { name: string; hex_code: string; in_stock: boolean }[] | null;
-  product_variants: { label: string; price_gbp: number; in_stock: boolean }[] | null;
+  product_variants: { label: string; seats?: number | null; price_gbp: number; in_stock: boolean }[] | null;
   product_images: { image_url: string; alt_text: string | null; is_primary: boolean; sort_order: number }[] | null;
 };
 
@@ -46,7 +48,7 @@ function toSummary(row: SummaryRow): ProductSummary {
     (a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order,
   );
   return {
-    ...product,
+    ...withProductSpecs(product),
     colours: mediaColours(
       product.slug,
       (product_colours ?? []).filter((c) => c.in_stock).map(({ name, hex_code }) => ({ name, hex_code, swatch_url: null })),
@@ -85,7 +87,15 @@ function withListingContext(
   summaries: ProductSummary[],
   ctx: { design?: string; size?: string; colour?: string },
 ): ProductSummary[] {
-  return summaries.map((p) => {
+  return summaries.map((p) => withPriceLabel(p, applyRowContext(rows, p, ctx), ctx));
+}
+
+function applyRowContext(
+  rows: SummaryRow[] | null | undefined,
+  p: ProductSummary,
+  ctx: { design?: string; size?: string; colour?: string },
+): ProductSummary {
+  {
     if (p.slug === "atalian-sofa") {
       const row = (rows ?? []).find((r) => r.slug === "atalian-sofa");
       const variants = (row?.product_variants ?? []).filter((v) => v.in_stock);
@@ -121,8 +131,10 @@ function withListingContext(
       const variants = (row?.product_variants ?? []).filter((v) => v.in_stock);
       return applyHarrisonListingContext(p, ctx, variants);
     }
-    return p;
-  });
+    const row = (rows ?? []).find((r) => r.slug === p.slug);
+    const variants = (row?.product_variants ?? []).filter((v) => v.in_stock);
+    return applyGenericListingContext(p, ctx, variants);
+  }
 }
 
 export async function getAllProducts(): Promise<ProductSummary[]> {
@@ -157,8 +169,8 @@ export async function getProductBySlug(slug: string): Promise<ProductWithDetails
   ]);
 
   return {
-    ...product,
-    variants: variants.data || [],
+    ...withProductSpecs(product as Product),
+    variants: withVariantDimensions(product.slug, variants.data || []),
     colours: mediaColours(product.slug, colours.data || [], (c) => ({
       id: `${product.slug}-${c.name.toLowerCase()}`,
       product_id: product.id,
@@ -232,7 +244,7 @@ export async function getProductsByColour(colour: string): Promise<ProductSummar
     "cream-sofas": ["Cream", "Beige"],
     "navy-sofas": ["Navy", "Blue"],
     "black-sofas": ["Black"],
-    "brown-sofas": ["Brown", "Brown (Tech Leather)", "Chocolate", "Tan"],
+    "brown-sofas": ["Brown", "Chocolate", "Tan"],
   };
   const names = colourMap[colour] || [];
   if (names.length === 0) return [];

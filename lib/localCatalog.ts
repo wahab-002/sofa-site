@@ -15,12 +15,15 @@ import { applyHarrisonListingContext, harrisonHref } from "./harrison";
 import { applyLilyListingContext, lilyHref } from "./lily";
 import { applyOlympiaListingContext, olympiaHref } from "./olympia";
 import { applyVeronaListingContext, veronaHref } from "./verona";
+import { applyGenericListingContext, withPriceLabel } from "./sofaCollection";
+import { withProductSpecs, withVariantDimensions } from "./productSpecs";
 
-const fabrics = (id: string): ProductFabric[] => [
-  { id: `${id}-velvet`, product_id: id, name: "Plush Velvet", in_stock: true },
-  { id: `${id}-chenille`, product_id: id, name: "Chenille", in_stock: true },
-  { id: `${id}-leather`, product_id: id, name: "Leather", in_stock: true },
-];
+// Materials are unconfirmed per model, so no shared fabric defaults are listed.
+// Add a model's confirmed material in lib/productSpecs.ts (materials field) instead.
+const fabrics = (id: string): ProductFabric[] => {
+  void id;
+  return [];
+};
 
 const standardExtras = (id: string): ProductExtra[] => [
   {
@@ -95,7 +98,7 @@ const seeds: Seed[] = [
       name: "Verona Sofa",
       tagline: "Scatter or high back — soft curves for everyday living",
       description:
-        "The Verona is our best-selling family sofa. Choose scatter back for a relaxed look or high back for extra support, in corner, 3+2 and full-set layouts.",
+        "The Verona is a family sofa. Choose scatter back for a relaxed look or high back for extra support, in corner, 3+2 and full-set layouts.",
       base_price: 299,
       design_type: "regular",
       has_corner: true,
@@ -150,9 +153,9 @@ const seeds: Seed[] = [
       id: "local-oakland",
       slug: "oakland-sofa",
       name: "Oakland Sofa",
-      tagline: "Classic studded leather look with deep cushions",
+      tagline: "Classic scroll-arm style. Effortlessly cool.",
       description:
-        "The Oakland brings a traditional scroll-arm silhouette in durable leather-look finishes. Available as corner, sets and individual pieces.",
+        "The Oakland brings a traditional scroll-arm silhouette. Available as 2 seater, 3 seater, 3+2 set, full set and corner.",
       base_price: 599,
       design_type: "regular",
       has_corner: true,
@@ -173,10 +176,7 @@ const seeds: Seed[] = [
       colour("local-oakland", "Black", "#2B2927"),
       ...standardColours("local-oakland").filter((c) => !["Black", "Brown"].includes(c.name)),
     ],
-    fabrics: [
-      { id: "local-oakland-leather", product_id: "local-oakland", name: "Leather", in_stock: true },
-      { id: "local-oakland-tech", product_id: "local-oakland", name: "Tech Leather", in_stock: true },
-    ],
+    fabrics: fabrics("local-oakland"),
     extras: standardExtras("local-oakland"),
   },
   {
@@ -298,9 +298,9 @@ const seeds: Seed[] = [
       id: "local-falcon",
       slug: "falcon-sofa",
       name: "Falcon Sofa",
-      tagline: "Tufted velvet sets with matching ottoman",
+      tagline: "Sharp lines. Deep comfort.",
       description:
-        "The Falcon pairs classic tufting with soft velvet and a matching glass-top ottoman — a complete living-room set with presence.",
+        "The Falcon Sofa is for those who want a contemporary, clean-lined look. Available as a 3+2 set or corner sofa.",
       base_price: 649,
       design_type: "chesterfield",
       has_corner: true,
@@ -357,9 +357,9 @@ const seeds: Seed[] = [
       id: "local-dino",
       slug: "dino-sofa",
       name: "Dino Sofa",
-      tagline: "Ribbed corduroy. Everyday comfort.",
+      tagline: "Everyday comfort.",
       description:
-        "The Dino brings soft corduroy texture and a contemporary silhouette. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner in Beige & Brown or Grey & Black.",
+        "The Dino brings a contemporary silhouette. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner in Beige & Brown or Grey & Black.",
       base_price: 399,
       design_type: "regular",
       has_corner: true,
@@ -418,7 +418,7 @@ const seeds: Seed[] = [
       name: "Ashton Sofa",
       tagline: "The UK family room essential.",
       description:
-        "The Ashton Sofa is designed for real British living rooms. Generous proportions, solid hardwood frame, and durable everyday fabric make this a forever sofa. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
+        "The Ashton Sofa is designed for real British living rooms, with generous proportions. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
       base_price: 299,
       design_type: "regular",
       has_corner: true,
@@ -446,7 +446,7 @@ const seeds: Seed[] = [
       name: "Harrison Sofa",
       tagline: "Classic looks. Unbeatable value.",
       description:
-        "The Harrison Sofa offers a timeless British design at a price that makes sense. Solid frame, comfortable cushions, available in the full range of fabrics. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
+        "The Harrison Sofa offers a timeless British design at a price that makes sense. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
       base_price: 279,
       design_type: "regular",
       has_corner: true,
@@ -479,7 +479,7 @@ function toSummary(seed: Seed): ProductSummary {
     (c) => ({ name: c.name, hex_code: c.hex, swatch_url: c.swatch ?? null }),
   );
   const summary: ProductSummary = {
-    ...product,
+    ...withProductSpecs(product),
     colours: mappedColours,
     from_price: prices.length ? Math.min(...prices) : product.base_price,
     set_price: vs.find((v) => v.label === "3+2 Set")?.price_gbp ?? null,
@@ -510,7 +510,11 @@ function withListingContext(
   products: ProductSummary[],
   ctx: { design?: string; size?: string; colour?: string },
 ): ProductSummary[] {
-  return products.map((p) => {
+  return products.map((p) => withPriceLabel(p, applySeedContext(p, ctx), ctx));
+}
+
+function applySeedContext(p: ProductSummary, ctx: { design?: string; size?: string; colour?: string }): ProductSummary {
+  {
     if (p.slug === "atalian-sofa") {
       const seed = seeds.find((s) => s.product.slug === "atalian-sofa");
       return applyAtalianListingContext(p, ctx, seed?.variants ?? []);
@@ -539,8 +543,9 @@ function withListingContext(
       const seed = seeds.find((s) => s.product.slug === "harrison-sofa");
       return applyHarrisonListingContext(p, ctx, seed?.variants ?? []);
     }
-    return p;
-  });
+    const seed = seeds.find((s) => s.product.slug === p.slug);
+    return applyGenericListingContext(p, ctx, seed?.variants ?? []);
+  }
 }
 
 function toDetails(seed: Seed): ProductWithDetails {
@@ -555,8 +560,8 @@ function toDetails(seed: Seed): ProductWithDetails {
     in_stock: true,
   }));
   return {
-    ...seed.product,
-    variants: seed.variants,
+    ...withProductSpecs(seed.product),
+    variants: withVariantDimensions(seed.product.slug, seed.variants),
     colours,
     fabrics: seed.fabrics,
     images: media
@@ -574,7 +579,6 @@ function toDetails(seed: Seed): ProductWithDetails {
   };
 }
 
-export const LOCAL_COLLECTION_COUNT = seeds.length;
 
 export function localAllProducts(): ProductSummary[] {
   return seeds

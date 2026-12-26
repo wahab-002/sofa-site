@@ -10,15 +10,16 @@ import HeroShowcase from "@/components/home/HeroShowcase";
 import HowToOrder from "@/components/HowToOrder";
 import Faq from "@/components/Faq";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
-import { colourCategories, formatPrice, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
-import { LOCAL_COLLECTION_COUNT } from "@/lib/localCatalog";
+import { DELIVERY_PROMISE, colourCategories, formatPrice, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
 import { getAllGuides } from "@/lib/guides";
 
-export const metadata: Metadata = {
-  title: "The Sofa Hub | Quality UK Sofas at Unbeatable Prices — Free Delivery",
-  description:
-    "Shop 12 sofa collections at The Sofa Hub. Corner sofas, 3+2 sets, chesterfields and more. Unbeatable UK prices, free delivery, cash on delivery. Order on WhatsApp today.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const count = (await getAllProducts()).length;
+  return {
+    title: "The Sofa Hub | Quality UK Sofas at Unbeatable Prices — Free Delivery",
+    description: `Shop ${count} sofa collections at The Sofa Hub. Corner sofas, 3+2 sets, chesterfields and more. Unbeatable UK prices, free delivery, cash on delivery. Order on WhatsApp today.`,
+  };
+}
 
 const reasons = [
   {
@@ -28,8 +29,8 @@ const reasons = [
   },
   {
     icon: "home",
-    title: "Built for real homes",
-    desc: "Solid hardwood frames and deep foam cushions, in fabrics that cope with kids, pets and film nights.",
+    title: "Sizes for real homes",
+    desc: "From armchairs and 2 seaters to corner and U-shape sofas, in layouts for every kind of living room.",
   },
   {
     icon: "shield",
@@ -39,14 +40,17 @@ const reasons = [
   {
     icon: "chat",
     title: "Real people, real answers",
-    desc: "No bots or call queues. Message us on WhatsApp and talk to the team directly.",
+    desc: "A real person confirms every order. Message us on WhatsApp and talk to the team directly.",
   },
 ];
 
 export default async function HomePage() {
   const products = await getAllProducts();
   const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : 350;
-  const bestSellers = products.slice(0, 8);
+  // "featured" keeps controlling homepage order; the best-seller title/badge needs isBestSeller === true.
+  const markedBestSellers = products.filter((p) => p.isBestSeller === true);
+  const hasBestSellers = markedBestSellers.length > 0;
+  const bestSellers = (hasBestSellers ? markedBestSellers : products).slice(0, 8);
 
   return (
     <>
@@ -63,7 +67,7 @@ export default async function HomePage() {
             <span className="text-forest">Honest</span> prices.
           </h1>
           <p className="mt-6 max-w-lg font-body text-lg leading-relaxed text-charcoal/65">
-            {LOCAL_COLLECTION_COUNT} collections and 10 colours, from just{" "}
+            {products.length} collections and 10 colours, from just{" "}
             <span className="font-semibold text-charcoal">{formatPrice(fromPrice)}</span>. No deposit. Order on WhatsApp and pay cash on delivery.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -77,7 +81,7 @@ export default async function HomePage() {
             </a>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-charcoal/65">
-            {["No deposit needed", "Cash on delivery", "Dispatched in 1 to 3 days"].map((t) => (
+            {["No deposit needed", "Cash on delivery", DELIVERY_PROMISE].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Icon name="check" className="h-4 w-4 text-forest" strokeWidth={2.2} />
                 {t}
@@ -116,8 +120,8 @@ export default async function HomePage() {
       {/* Best sellers */}
       <section className="container-site pb-20">
         <SectionHeading
-          eyebrow="Most loved"
-          title="Our best sellers"
+          eyebrow={hasBestSellers ? "Most loved" : "Our range"}
+          title={hasBestSellers ? "Our best sellers" : "Featured sofas"}
           subtitle="Hover the swatches to see each sofa in a different colour."
           href="/shop/all"
           linkLabel={`View all ${products.length}`}
@@ -194,7 +198,7 @@ export default async function HomePage() {
             ))}
           </div>
           <p className="mt-5 font-body text-sm text-charcoal/55">
-            Every sofa comes in Plush Velvet, Chenille or Leather, so you get the exact look you want.
+            Colour options vary by sofa. Each product page shows the colours available for that model.
           </p>
         </div>
       </section>

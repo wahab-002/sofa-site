@@ -1,4 +1,5 @@
 import Icon from "./Icon";
+import { DELIVERY_PROMISE } from "@/lib/site";
 
 export type FaqItem = { q: string; a: string };
 
@@ -17,7 +18,7 @@ export const generalFaqs: FaqItem[] = [
   },
   {
     q: "How long does delivery take?",
-    a: "Most orders are dispatched in 1 to 3 days. We’ll confirm your delivery date on WhatsApp when you place your order.",
+    a: `${DELIVERY_PROMISE}. We’ll confirm your delivery date on WhatsApp when you place your order.`,
   },
 ];
 

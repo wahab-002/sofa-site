@@ -1,4 +1,6 @@
+import Link from "next/link";
 import PolicyLayout, { policyMetadata } from "@/components/PolicyLayout";
+import CompanyDetails from "@/components/CompanyDetails";
 
 export const metadata = policyMetadata(
   "Terms of Service",
@@ -12,6 +14,15 @@ export default function TermsPage() {
       title="Terms of service"
       intro="By browsing this site or placing an order with The Sofa Hub, you agree to these terms."
       sections={[
+        {
+          heading: "Who We Are",
+          body: (
+            <>
+              <p>The Sofa Hub (thesofahub.co.uk) is run by:</p>
+              <CompanyDetails className="mt-3 space-y-1" linkClassName="font-medium text-forest hover:underline" />
+            </>
+          ),
+        },
         {
           heading: "Order Placements & WhatsApp Confirmation",
           body: (
@@ -54,6 +65,21 @@ export default function TermsPage() {
             <>
               <p>
                 It is the customer&apos;s sole responsibility to ensure that doorways, entry hallways, stairwells, and the destination room provide adequate clearance for the purchased sofa dimensions. If access proves impossible due to unmeasured restrictions, our drivers may offer ground-floor alternatives or reschedule with appropriate modular pieces.
+              </p>
+            </>
+          ),
+        },
+        {
+          heading: "Cancellations & Returns",
+          body: (
+            <>
+              <p>
+                You can cancel your order up to 14 days after the day you receive it. Faulty, damaged or not-as-described
+                goods are covered by your rights under the Consumer Rights Act 2015. Full details are on our{" "}
+                <Link href="/returns" className="font-medium text-forest hover:underline">
+                  returns page
+                </Link>
+                .
               </p>
             </>
           ),

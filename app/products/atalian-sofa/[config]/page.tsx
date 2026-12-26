@@ -1,3 +1,4 @@
+import { DELIVERY_PROMISE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -73,7 +74,7 @@ export default async function AtalianConfigPage({ params }: Props) {
       title: "Delivery & payment",
       body: (
         <p>
-          Free UK delivery on every order, with most orders dispatched in 1 to 3 days. There&apos;s no deposit and nothing to
+          Free UK delivery on every order. {DELIVERY_PROMISE}. There&apos;s no deposit and nothing to
           pay online. You pay cash on delivery when your sofa arrives.
         </p>
       ),
@@ -82,9 +83,9 @@ export default async function AtalianConfigPage({ params }: Props) {
       title: "Care guide",
       body: (
         <p>
-          Plump and rotate cushions regularly to keep their shape. Vacuum fabric with a soft brush attachment and blot
-          spills straight away with a clean, damp cloth. Wipe leather with a soft dry cloth and keep it out of direct
-          sunlight.
+          Plump and rotate cushions regularly to keep their shape. Vacuum with a soft brush attachment and blot
+          spills straight away with a clean, damp cloth. Keep out of direct
+          sunlight where possible.
         </p>
       ),
     },

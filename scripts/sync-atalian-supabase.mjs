@@ -55,7 +55,7 @@ const ATALIAN = {
     { name: "Green", hex_code: "#4A5240" },
     { name: "Pink", hex_code: "#C9A0A8" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -164,7 +164,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (ATALIAN.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       ATALIAN.fabrics.map((name) => ({

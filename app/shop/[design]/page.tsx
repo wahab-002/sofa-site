@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const designMeta: Record<string, { title: string; description: string }> = {
   "corner-sofas":       { title: "Corner Sofas UK",        description: "Shop our range of corner sofas. L-shaped designs built for UK living rooms. Free delivery & cash on delivery." },
-  "chesterfield-sofas": { title: "Chesterfield Sofas UK",  description: "Classic hand-tufted chesterfield sofas in fabric and leather. Timeless British design delivered to your door." },
+  "chesterfield-sofas": { title: "Chesterfield Sofas UK",  description: "Classic tufted chesterfield sofas. Timeless British design delivered to your door." },
   "u-shape-sofas":      { title: "U-Shape Sofas UK",       description: "Generous U-shape sofas for the whole family. Maximum seating, maximum comfort." },
   "3-2-sofa-sets":      { title: "3+2 Sofa Sets UK",       description: "Matching 3 seater and 2 seater sofa sets. Great value, great style." },
   "3-2-1-full-sets":    { title: "3+2+1 Full Sofa Sets UK",description: "Complete sofa sets with 3 seater, 2 seater, and armchair. Everything you need." },

@@ -52,7 +52,7 @@ const OLYMPIA = {
     { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -147,7 +147,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (OLYMPIA.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       OLYMPIA.fabrics.map((name) => ({

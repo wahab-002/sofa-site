@@ -45,7 +45,7 @@ const VERONA = {
     { name: "Grey", hex_code: "#8A8680" },
     { name: "Black", hex_code: "#1A1A1A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Matching Footstool", price_gbp: 249 },
     { name: "Coffee Table", price_gbp: 349 },
@@ -136,7 +136,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (VERONA.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       VERONA.fabrics.map((name) => ({

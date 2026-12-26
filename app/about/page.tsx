@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import SofaIllustration from "@/components/SofaIllustration";
 import HowToOrder from "@/components/HowToOrder";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
-import { whatsappLink } from "@/lib/site";
+import { DELIVERY_TIMEFRAME, whatsappLink } from "@/lib/site";
+import { getAllProducts } from "@/lib/products";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us | Quality Sofas UK — Cash on Delivery",
@@ -11,11 +14,10 @@ export const metadata: Metadata = {
     "We're a UK sofa specialist delivering quality corner sofas, 3 seater sofas, and sofa sets across the UK with cash on delivery. Order via WhatsApp today.",
 };
 
-const stats = [
-  { value: "9", label: "Sofa collections" },
+const staticStats = [
   { value: "10", label: "Colours to choose from" },
   { value: "£0", label: "Deposit, ever" },
-  { value: "1 to 3 days", label: "Typical dispatch" },
+  { value: DELIVERY_TIMEFRAME, label: "Delivery time" },
 ];
 
 const values = [
@@ -26,8 +28,8 @@ const values = [
   },
   {
     icon: "home",
-    title: "Built for family life",
-    desc: "Solid hardwood frames, deep foam cushioning and durable, everyday fabrics that stand up to kids, dogs and all.",
+    title: "Built around family life",
+    desc: "Corner sofas, 3+2 sets and full suites in sizes for busy family living rooms, with a real person to help you choose.",
   },
   {
     icon: "cash",
@@ -36,7 +38,9 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const collectionCount = (await getAllProducts()).length;
+  const stats = [{ value: String(collectionCount), label: "Sofa collections" }, ...staticStats];
   return (
     <>
       <section className="container-site grid items-center gap-10 pt-10 md:pt-16 lg:grid-cols-2">
@@ -68,7 +72,7 @@ export default function AboutPage() {
 
       <section className="container-site mt-20">
         <p className="eyebrow">What we stand for</p>
-        <h2 className="section-title mt-2 max-w-xl">Simple, honest and built to last</h2>
+        <h2 className="section-title mt-2 max-w-xl">Simple, honest and easy</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {values.map((v) => (
             <div key={v.title} className="rounded-3xl bg-sand p-7">

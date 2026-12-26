@@ -23,7 +23,7 @@ const PRODUCT = {
   name: "Ashton Sofa",
   tagline: "The UK family room essential.",
   description:
-    "The Ashton Sofa is designed for real British living rooms. Generous proportions, solid hardwood frame, and durable everyday fabric make this a forever sofa. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
+    "The Ashton Sofa is designed for real British living rooms, with generous proportions. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner.",
   base_price: 299,
   design_type: "regular",
   has_corner: true,
@@ -50,7 +50,7 @@ const PRODUCT = {
     { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Matching Footstool", price_gbp: 249 },
     { name: "Coffee Table", price_gbp: 349 },
@@ -128,7 +128,7 @@ async function main() {
       })),
     ),
   );
-  await must(
+  if (PRODUCT.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       PRODUCT.fabrics.map((name) => ({

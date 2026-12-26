@@ -45,7 +45,7 @@ const LILY = {
     { name: "Black", hex_code: "#1A1A1A" },
     { name: "Blue", hex_code: "#3A4F6A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -135,7 +135,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (LILY.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       LILY.fabrics.map((name) => ({

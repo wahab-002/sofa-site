@@ -23,9 +23,9 @@ const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshTo
 const DINO = {
   slug: "dino-sofa",
   name: "Dino Sofa",
-  tagline: "Ribbed corduroy. Everyday comfort.",
+  tagline: "Everyday comfort.",
   description:
-    "The Dino brings soft corduroy texture and a contemporary silhouette. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner in Beige & Brown or Grey & Black.",
+    "The Dino brings a contemporary silhouette. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner in Beige & Brown or Grey & Black.",
   base_price: 399,
   design_type: "regular",
   has_corner: true,
@@ -44,7 +44,7 @@ const DINO = {
     { name: "Beige & Brown", hex_code: "#C4A882" },
     { name: "Grey & Black", hex_code: "#4A4A4A" },
   ],
-  fabrics: ["Plush Velvet", "Chenille", "Leather"],
+  fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
     { name: "Footstool", price_gbp: 199 },
     { name: "Coffee Table", price_gbp: 249 },
@@ -134,7 +134,7 @@ async function main() {
     ),
   );
 
-  await must(
+  if (DINO.fabrics.length) await must(
     "insert fabrics",
     sb.from("product_fabrics").insert(
       DINO.fabrics.map((name) => ({

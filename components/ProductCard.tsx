@@ -61,7 +61,7 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
         )}
 
         <div className="absolute left-2.5 top-2.5 flex gap-1.5 whitespace-nowrap md:left-3 md:top-3">
-          {product.featured && (
+          {product.isBestSeller === true && (
             <span className="rounded-full bg-charcoal px-2 py-0.5 font-body text-[10px] font-semibold uppercase tracking-wider text-linen md:px-2.5 md:py-1 md:text-[11px]">
               Best seller
             </span>
@@ -106,7 +106,7 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-4">
           <div>
-            <p className="font-body text-[11px] uppercase tracking-wider text-charcoal/45">From</p>
+            <p className="font-body text-[11px] uppercase tracking-wider text-charcoal/45">{product.price_label ?? "From"}</p>
             <p className="font-display text-2xl font-semibold leading-none text-charcoal">{formatPrice(product.from_price)}</p>
           </div>
           {product.set_price && (

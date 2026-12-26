@@ -278,7 +278,7 @@ export default function AtalianConfigurator({ product, config, children }: Props
             </div>
           </div>
 
-          <ProductCraftsmanship productName="Atalian Chesterfield" />
+          <ProductCraftsmanship productName="Atalian Chesterfield" product={product} />
 
           {children}
         </div>

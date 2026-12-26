@@ -37,7 +37,7 @@ export const GUIDES: Guide[] = [
       {
         name: "Dino Jumbo Cord",
         href: "/products/dino-sofa",
-        reason: "Our classic deep-seat scatter back sofa with textured cord fabric.",
+        reason: "Our classic deep-seat scatter back sofa.",
       },
     ],
     faqs: [
@@ -105,7 +105,7 @@ export const GUIDES: Guide[] = [
       {
         name: "Atalian Chesterfield",
         href: "/products/atalian-sofa",
-        reason: "Available as matching 3+2 sets or luxury corner suites in velvet and chenille.",
+        reason: "Available as matching 3+2 sets or corner suites.",
       },
       {
         name: "Lily Sofa",
@@ -165,19 +165,19 @@ export const GUIDES: Guide[] = [
       {
         name: "Bishop U-Shape Sofa",
         href: "/products/bishop-u-shape",
-        reason: "Delivered in modular sections designed to pass through standard UK door frames.",
+        reason: "Available in standard and large U-shape sizes for big family rooms.",
       },
     ],
     faqs: [
       {
         question: "What is the minimum door width needed for sofa delivery in the UK?",
         answer:
-          "Most UK interior doors are between 75cm and 82cm wide. If your sofa's packaged depth or height is under 75cm, it will pass through easily. Most large sofas feature removable feet to reduce clearance height.",
+          "Most UK interior doors are between 75cm and 82cm wide. Compare your narrowest doorway with the sofa's packaged size, and message us on WhatsApp before ordering if you are unsure.",
       },
       {
         question: "What if the sofa does not fit on delivery day?",
         answer:
-          "Because The Sofa Hub operates on 100% Cash on Delivery, you never risk money upfront. If access is impossible, our 2-man team can advise on modular alternatives.",
+          "Because The Sofa Hub operates on 100% Cash on Delivery, you never risk money upfront. If access is impossible, our team can advise on alternatives.",
       },
     ],
     sections: [
@@ -185,7 +185,7 @@ export const GUIDES: Guide[] = [
         heading: "The Golden Rule: Measure the Delivery Path, Not Just the Lounge",
         content: [
           "The number one reason for failed furniture deliveries across the UK is not that the sofa doesn't fit in the living room — it's that it cannot navigate the front porch, tight stairwell, or hallway turn.",
-          "Follow this simple 4-step checklist before confirming your order on WhatsApp.",
+          "Follow this simple checklist before confirming your order on WhatsApp.",
         ],
       },
       {
@@ -199,13 +199,13 @@ export const GUIDES: Guide[] = [
         heading: "Step 2: Check Hallways and Stair Turns",
         content: [
           "If your entry features a 90-degree turn immediately behind the door, check the diagonal clearance. Long 3-seater sofas require pivot space to rotate through the entrance.",
-          "For first-floor apartments or townhouses, measure stairwell ceiling height and banister clearance.",
+          "Our drivers bring your sofa into your chosen ground-floor room, so measure every doorway and turn on the route to that room.",
         ],
       },
       {
-        heading: "Step 3: Removable Sofa Feet",
+        heading: "Step 3: Ask Us Before You Order",
         content: [
-          "All sofas at The Sofa Hub come with detachable feet, which lowers the overall height by 8cm to 12cm during transit. This allows even deep luxury frames to slide through standard UK doorways safely.",
+          "Send your doorway and hallway measurements (or a few photos) to our team on WhatsApp before ordering. We will check them against the sofa you have chosen.",
         ],
       },
     ],

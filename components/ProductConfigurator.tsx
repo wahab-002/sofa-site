@@ -15,13 +15,19 @@ type Props = {
   product: ProductWithDetails;
   badge: string;
   fromPrice: number;
+  /** Preselect a configuration (e.g. from a /shop category card link ?size=Corner). */
+  initialVariantLabel?: string;
   children?: React.ReactNode;
 };
 
-export default function ProductConfigurator({ product, badge, fromPrice, children }: Props) {
+export default function ProductConfigurator({ product, badge, fromPrice, initialVariantLabel, children }: Props) {
   const { name: productName, variants, colours, extras, base_price: basePrice } = product;
 
-  const defaultVariant = variants.find((v) => v.label === "3+2 Set") ?? variants[0] ?? null;
+  const defaultVariant =
+    (initialVariantLabel ? variants.find((v) => v.label === initialVariantLabel) : undefined) ??
+    variants.find((v) => v.label === "3+2 Set") ??
+    variants[0] ??
+    null;
   const [selectedVariant, setSelectedVariant] = useState(defaultVariant);
   const media = getProductMedia(product.slug);
   const photographedColour = colours.find((c) => c.name === media?.photos[0]?.colour);
@@ -304,7 +310,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, childre
             </div>
           </div>
 
-          <ProductCraftsmanship productName={productName} />
+          <ProductCraftsmanship productName={productName} product={product} />
 
           {children}
         </div>

@@ -293,7 +293,7 @@ export default function IllustrationConfigurator({
             </div>
           </div>
 
-          <ProductCraftsmanship productName={product.name} />
+          <ProductCraftsmanship productName={product.name} product={product} />
 
           {children}
         </div>

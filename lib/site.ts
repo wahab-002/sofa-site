@@ -4,6 +4,24 @@ export const SITE_NAME = "The Sofa Hub";
 export const WHATSAPP_NUMBER = "447784123321";
 export const WHATSAPP_DISPLAY = "07784 123321";
 
+/** Legal company details — shown in the footer, Contact, Terms and Privacy pages. */
+export const COMPANY = {
+  registeredName: "THESOFAHUB LTD",
+  companyNumber: "16619787",
+  registeredIn: "England and Wales",
+  registeredOffice: "201 Catrin House, Trawler Road, Maritime Quarter, Swansea, Wales, SA1 1XW",
+  email: "thesofahub.co@gmail.com",
+} as const;
+
+/** Single source for the delivery timeframe used across the site. */
+export const DELIVERY_TIMEFRAME = "3-5 working days";
+export const DELIVERY_PROMISE = `Delivered in ${DELIVERY_TIMEFRAME}`;
+/** Approved wording wherever delivery placement is described. */
+export const DELIVERY_PLACEMENT = "Our drivers bring your sofa into your chosen ground-floor room.";
+
+/** GA4 measurement ID (e.g. G-XXXXXXX). Analytics only load after cookie consent. */
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
+
 /** Rewrite absolute own-host asset URLs to relative paths so local + prod both work. */
 export function toLocalAssetUrl(url: string): string {
   if (!url || url.startsWith("/")) return url;
@@ -116,13 +134,6 @@ export const colourCategories = [
   { slug: "black-sofas", label: "Black", hex: "#1A1A1A", hexes: ["#1A1A1A"] },
   { slug: "brown-sofas", label: "Brown", hex: "#6B3A2A", hexes: ["#6B3A2A", "#3D1C02"] },
 ];
-
-export const fabricInfo: Record<string, string> = {
-  "Plush Velvet": "Soft, rich sheen",
-  Chenille: "Textured & hard-wearing",
-  Leather: "Wipe-clean & durable",
-  "Tech Leather": "Leather look, fabric feel",
-};
 
 export const trustPoints = [
   { icon: "truck", title: "Free UK Delivery", desc: "On every single order" },

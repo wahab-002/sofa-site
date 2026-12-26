@@ -84,23 +84,23 @@ export const productMedia: Record<string, ProductMedia> = {
     ],
     cardImage: oakland("room-corner-tan"),
     photos: [
-      { src: oakland("room-corner-tan"), alt: "Oakland corner sofa in tan leather in a bright living room", sizes: ["Corner"], colour: "Tan" },
-      { src: oakland("studio-32-tan"), alt: "Oakland 3+2 sofa set in tan leather", sizes: ["3+2 Set"], colour: "Tan" },
-      { src: oakland("studio-3seater-tan"), alt: "Oakland 3 seater sofa in tan leather", sizes: ["3 Seater"], colour: "Tan" },
-      { src: oakland("studio-2seater-tan"), alt: "Oakland 2 seater sofa in tan leather", sizes: ["2 Seater"], colour: "Tan" },
-      { src: oakland("studio-321-tan"), alt: "Oakland 3+2+1 sofa set in tan leather", sizes: ["3+2+1 Full Set"], colour: "Tan" },
-      { src: oakland("studio-corner-tan"), alt: "Oakland corner sofa in tan leather", sizes: ["Corner"], colour: "Tan" },
-      { src: oakland("room-corner-tan-2"), alt: "Oakland corner sofa in tan leather by a fireplace", sizes: ["Corner"], colour: "Tan" },
-      { src: oakland("studio-armchair-tan"), alt: "Oakland armchair in tan leather", sizes: ["3+2+1 Full Set"], colour: "Tan" },
+      { src: oakland("room-corner-tan"), alt: "Oakland corner sofa in tan in a bright living room", sizes: ["Corner"], colour: "Tan" },
+      { src: oakland("studio-32-tan"), alt: "Oakland 3+2 sofa set in tan", sizes: ["3+2 Set"], colour: "Tan" },
+      { src: oakland("studio-3seater-tan"), alt: "Oakland 3 seater sofa in tan", sizes: ["3 Seater"], colour: "Tan" },
+      { src: oakland("studio-2seater-tan"), alt: "Oakland 2 seater sofa in tan", sizes: ["2 Seater"], colour: "Tan" },
+      { src: oakland("studio-321-tan"), alt: "Oakland 3+2+1 sofa set in tan", sizes: ["3+2+1 Full Set"], colour: "Tan" },
+      { src: oakland("studio-corner-tan"), alt: "Oakland corner sofa in tan", sizes: ["Corner"], colour: "Tan" },
+      { src: oakland("room-corner-tan-2"), alt: "Oakland corner sofa in tan by a fireplace", sizes: ["Corner"], colour: "Tan" },
+      { src: oakland("studio-armchair-tan"), alt: "Oakland armchair in tan", sizes: ["3+2+1 Full Set"], colour: "Tan" },
 
-      { src: oakland("room-2seater-black"), alt: "Oakland 2 seater sofa in black leather in a living room", sizes: ["2 Seater"], colour: "Black" },
-      { src: oakland("studio-32-black"), alt: "Oakland 3+2 sofa set in black leather", sizes: ["3+2 Set"], colour: "Black" },
-      { src: oakland("studio-3seater-black"), alt: "Oakland 3 seater sofa in black leather", sizes: ["3 Seater"], colour: "Black" },
-      { src: oakland("studio-2seater-black"), alt: "Oakland 2 seater sofa in black leather", sizes: ["2 Seater"], colour: "Black" },
-      { src: oakland("studio-321-black"), alt: "Oakland 3+2+1 sofa set in black leather", sizes: ["3+2+1 Full Set"], colour: "Black" },
-      { src: oakland("studio-corner-black"), alt: "Oakland corner sofa in black leather", sizes: ["Corner"], colour: "Black" },
-      { src: oakland("room-2seater-black-2"), alt: "Oakland 2 seater sofa in black leather, front view", sizes: ["2 Seater"], colour: "Black" },
-      { src: oakland("studio-armchair-black"), alt: "Oakland armchair in black leather", sizes: ["3+2+1 Full Set"], colour: "Black" },
+      { src: oakland("room-2seater-black"), alt: "Oakland 2 seater sofa in black in a living room", sizes: ["2 Seater"], colour: "Black" },
+      { src: oakland("studio-32-black"), alt: "Oakland 3+2 sofa set in black", sizes: ["3+2 Set"], colour: "Black" },
+      { src: oakland("studio-3seater-black"), alt: "Oakland 3 seater sofa in black", sizes: ["3 Seater"], colour: "Black" },
+      { src: oakland("studio-2seater-black"), alt: "Oakland 2 seater sofa in black", sizes: ["2 Seater"], colour: "Black" },
+      { src: oakland("studio-321-black"), alt: "Oakland 3+2+1 sofa set in black", sizes: ["3+2+1 Full Set"], colour: "Black" },
+      { src: oakland("studio-corner-black"), alt: "Oakland corner sofa in black", sizes: ["Corner"], colour: "Black" },
+      { src: oakland("room-2seater-black-2"), alt: "Oakland 2 seater sofa in black, front view", sizes: ["2 Seater"], colour: "Black" },
+      { src: oakland("studio-armchair-black"), alt: "Oakland armchair in black", sizes: ["3+2+1 Full Set"], colour: "Black" },
 
       { src: oakland("detail-studs-tan"), alt: "Close-up of the Oakland's studded scroll arm", colour: "Tan", detail: true },
       { src: oakland("detail-seat-tan"), alt: "Close-up of the Oakland's seat cushions and button-tufted front", colour: "Tan", detail: true },
@@ -146,7 +146,7 @@ export const productMedia: Record<string, ProductMedia> = {
       "Olive",
     ).map((p, i) =>
       i === 0
-        ? { ...p, sizes: ["U-Shape"], alt: "Bishop U-Shape sofa in emerald green corduroy" }
+        ? { ...p, sizes: ["U-Shape"], alt: "Bishop U-Shape sofa in emerald green" }
         : p,
     ),
   },
@@ -174,7 +174,7 @@ export const productMedia: Record<string, ProductMedia> = {
       "Dark Grey",
     ).map((p, i) =>
       i === 0
-        ? { ...p, sizes: ["3+2 Set", "3 Seater"], alt: "Falcon tufted sofa set in grey velvet with matching ottoman" }
+        ? { ...p, sizes: ["3+2 Set", "3 Seater"], alt: "Falcon tufted sofa set in grey with matching ottoman" }
         : p,
     ),
   },

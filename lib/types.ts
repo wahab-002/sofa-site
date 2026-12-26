@@ -8,9 +8,34 @@ export type Product = {
   design_type: string;
   has_corner: boolean;
   has_swivel_chair: boolean;
+  /** Controls homepage ordering (kept as-is). Not a "best seller" claim. */
   featured: boolean;
+  /** Show the "Best seller" badge only when explicitly true. Defaults to false. */
+  isBestSeller?: boolean;
   in_stock: boolean;
   created_at: string;
+  /** Optional per-product material (confirmed with supplier). Hidden on product pages when empty. */
+  materials?: string | null;
+  /** Optional construction details. Each field is hidden when empty. */
+  construction?: ProductConstruction | null;
+  /** Optional model-level dimensions. Each field is hidden when empty. */
+  dimensions?: ProductDimensions | null;
+};
+
+/** Free-text values including units, e.g. "210 cm". Leave empty ("") until confirmed. */
+export type ProductDimensions = {
+  width?: string;
+  depth?: string;
+  height?: string;
+  seatHeight?: string;
+  boxSize?: string;
+};
+
+export type ProductConstruction = {
+  frame?: string;
+  springs?: string;
+  foam?: string;
+  removableCovers?: string;
 };
 
 export type ProductVariant = {
@@ -21,6 +46,8 @@ export type ProductVariant = {
   price_gbp: number;
   in_stock: boolean;
   sort_order: number;
+  /** Optional per-combination dimensions. Hidden when empty. */
+  dimensions?: ProductDimensions | null;
 };
 
 export type ProductFabric = {
@@ -74,6 +101,8 @@ export type ProductSummary = Product & {
   image: { url: string; alt: string | null } | null;
   /** Override product card link (e.g. Atalian size/config pages). */
   href?: string | null;
+  /** Label shown above the card price when it is a specific configuration's price (e.g. "Corner"). Defaults to "From". */
+  price_label?: string | null;
 };
 
 export type Category = {

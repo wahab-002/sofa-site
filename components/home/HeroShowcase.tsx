@@ -102,7 +102,7 @@ export default function HeroShowcase() {
         href={`/products/${item.slug}`}
         className="group absolute left-5 top-5 z-20 rounded-2xl bg-white/95 p-4 shadow-soft backdrop-blur transition-transform hover:-translate-y-0.5 md:left-8 md:top-8"
       >
-        <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-clay">Best seller</p>
+        <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-clay">Featured</p>
         <p className="mt-0.5 font-display text-lg font-semibold text-charcoal">{item.name}</p>
         <p className="font-body text-sm text-charcoal/60">
           {item.label} · <span className="font-medium text-charcoal">{item.colour}</span> ·{" "}

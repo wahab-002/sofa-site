@@ -1,3 +1,4 @@
+import { DELIVERY_PROMISE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -68,7 +69,7 @@ export default async function HarrisonConfigPage({ params }: Props) {
       title: "Delivery & payment",
       body: (
         <p>
-          Free UK delivery on every order, with most orders dispatched in 1 to 3 days. There&apos;s no deposit and nothing to
+          Free UK delivery on every order. {DELIVERY_PROMISE}. There&apos;s no deposit and nothing to
           pay online. You pay cash on delivery when your sofa arrives.
         </p>
       ),
