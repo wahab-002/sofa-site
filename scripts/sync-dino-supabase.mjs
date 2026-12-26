@@ -26,19 +26,19 @@ const DINO = {
   tagline: "Everyday comfort.",
   description:
     "The Dino brings a contemporary silhouette. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner in Beige & Brown or Grey & Black.",
-  base_price: 399,
+  base_price: 279,
   design_type: "regular",
   has_corner: true,
   has_swivel_chair: false,
   featured: true,
   in_stock: true,
   variants: [
-    { label: "Armchair", seats: 1, price_gbp: 399, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 579, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 679, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 749, sort_order: 4 },
+    { label: "Armchair", seats: 1, price_gbp: 279, sort_order: 1 },
+    { label: "2 Seater", seats: 2, price_gbp: 309, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 439, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 649, sort_order: 4 },
     { label: "3+2+1 Full Set", seats: 6, price_gbp: 899, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 849, sort_order: 6 },
+    { label: "Corner", seats: 5, price_gbp: 649, sort_order: 6 },
   ],
   colours: [
     { name: "Beige & Brown", hex_code: "#C4A882" },
@@ -46,8 +46,8 @@ const DINO = {
   ],
   fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
-    { name: "Footstool", price_gbp: 199 },
-    { name: "Coffee Table", price_gbp: 249 },
+    { name: "Footstool", price_gbp: 129 },
+    { name: "Coffee Table", price_gbp: 179 },
   ],
 };
 

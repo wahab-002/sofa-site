@@ -9,6 +9,7 @@ import Icon from "./Icon";
 import { cardColour, cardIllustration } from "@/lib/illustration";
 import { formatPrice } from "@/lib/site";
 import { swatchStyle } from "./product/ProductGallery";
+import PhotoComingSoon from "./product/PhotoComingSoon";
 
 const designLabel: Record<string, string> = {
   chesterfield: "Chesterfield",
@@ -54,6 +55,10 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
+        ) : product.photo_coming_soon ? (
+          <div className="absolute inset-0">
+            <PhotoComingSoon compact />
+          </div>
         ) : (
           <div className="absolute inset-x-[9%] bottom-[12%] top-[22%] flex items-end transition-transform duration-700 group-hover:scale-[1.04]">
             <SofaIllustration spec={cardIllustration(product)} colour={colour} className="h-full w-full" title={product.name} />

@@ -175,7 +175,11 @@ export const productMedia: Record<string, ProductMedia> = {
     ).map((p, i) =>
       i === 0
         ? { ...p, sizes: ["3+2 Set", "3 Seater"], alt: "Falcon tufted sofa set in grey with matching ottoman" }
-        : p,
+        : i === 3
+          ? { ...p, sizes: ["Corner"], colour: "Navy", alt: "Falcon corner sofa in navy with tufted footstools" }
+          : i === 4
+            ? { ...p, sizes: ["Corner"], colour: "Navy", alt: "Falcon corner sofa in navy" }
+            : p,
     ),
   },
 
@@ -253,4 +257,18 @@ export function rankPhotos(
     .map((p, i) => ({ p, s: score(p), i }))
     .sort((a, b) => b.s - a.s || a.i - b.i)
     .map(({ p }) => p);
+}
+
+/**
+ * Corner cards on listing pages: use a real Corner photo when the model has one,
+ * otherwise show the "Photo coming soon" note (never another configuration's photo or a drawing).
+ */
+export function withCornerCardPhoto<
+  T extends { slug: string; image: { url: string; alt: string | null } | null; price_label?: string | null; photo_coming_soon?: boolean },
+>(product: T): T {
+  if (product.price_label !== "Corner") return product;
+  const photo = productMedia[product.slug]?.photos.find((p) => p.sizes?.includes("Corner"));
+  return photo
+    ? { ...product, image: { url: photo.src, alt: photo.alt }, photo_coming_soon: false }
+    : { ...product, image: null, photo_coming_soon: true };
 }

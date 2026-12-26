@@ -12,12 +12,13 @@ import Faq from "@/components/Faq";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import { DELIVERY_PROMISE, colourCategories, formatPrice, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
 import { getAllGuides } from "@/lib/guides";
+import { HERO_SLIDES } from "@/lib/heroShowcase";
 
 export async function generateMetadata(): Promise<Metadata> {
   const count = (await getAllProducts()).length;
   return {
-    title: "The Sofa Hub | Quality UK Sofas at Unbeatable Prices — Free Delivery",
-    description: `Shop ${count} sofa collections at The Sofa Hub. Corner sofas, 3+2 sets, chesterfields and more. Unbeatable UK prices, free delivery, cash on delivery. Order on WhatsApp today.`,
+    title: "The Sofa Hub | Quality UK Sofas at Honest Prices — Free Delivery",
+    description: `Shop ${count} sofa collections at The Sofa Hub. Corner sofas, 3+2 sets, chesterfields and more. Honest UK prices, free delivery, cash on delivery. Order on WhatsApp today.`,
   };
 }
 
@@ -46,7 +47,12 @@ const reasons = [
 
 export default async function HomePage() {
   const products = await getAllProducts();
-  const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : 350;
+  const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : null;
+  // Carousel prices come from the same database rows as the product pages (no hardcoded prices).
+  const heroItems = HERO_SLIDES.map((slide) => ({
+    ...slide,
+    price: products.find((p) => p.slug === slide.productSlug)?.variant_prices?.[slide.variantLabel] ?? null,
+  }));
   // "featured" keeps controlling homepage order; the best-seller title/badge needs isBestSeller === true.
   const markedBestSellers = products.filter((p) => p.isBestSeller === true);
   const hasBestSellers = markedBestSellers.length > 0;
@@ -67,8 +73,13 @@ export default async function HomePage() {
             <span className="text-forest">Honest</span> prices.
           </h1>
           <p className="mt-6 max-w-lg font-body text-lg leading-relaxed text-charcoal/65">
-            {products.length} collections and 10 colours, from just{" "}
-            <span className="font-semibold text-charcoal">{formatPrice(fromPrice)}</span>. No deposit. Order on WhatsApp and pay cash on delivery.
+            {products.length} collections and 10 colours
+            {fromPrice !== null && (
+              <>
+                , from just <span className="font-semibold text-charcoal">{formatPrice(fromPrice)}</span>
+              </>
+            )}
+            . No deposit. Order on WhatsApp and pay cash on delivery.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/shop/all" className="btn btn-primary btn-lg">
@@ -90,7 +101,7 @@ export default async function HomePage() {
           </ul>
         </div>
         <div className="animate-fade-up [animation-delay:120ms]">
-          <HeroShowcase />
+          <HeroShowcase items={heroItems} />
         </div>
       </section>
 

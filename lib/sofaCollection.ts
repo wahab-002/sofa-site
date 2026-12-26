@@ -1,4 +1,5 @@
 import type { ArmStyle, IllustrationSpec } from "@/components/SofaIllustration";
+import { CORNER_PHOTOS } from "./cornerPhotos";
 
 export type SofaConfigId =
   | "armchair"
@@ -140,6 +141,7 @@ export function applySofaListingContext<
     set_price: number | null;
     image: { url: string; alt: string | null } | null;
     href?: string | null;
+    photo_coming_soon?: boolean;
   },
 >(
   product: T,
@@ -175,6 +177,8 @@ export function applySofaListingContext<
     from_price: ctx.design || ctx.size ? price : cheapest,
     set_price: configId === "3-2-set" || configId === "full-set" ? product.set_price : null,
     href: hrefFor(configId),
-    image: null,
+    // Corner cards use a real photo when there is one, otherwise the "Photo coming soon" note (never a drawing).
+    image: configId === "corner" && CORNER_PHOTOS[slug] ? { url: CORNER_PHOTOS[slug].src, alt: CORNER_PHOTOS[slug].alt } : null,
+    photo_coming_soon: configId === "corner" && !CORNER_PHOTOS[slug],
   };
 }

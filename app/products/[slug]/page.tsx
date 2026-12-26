@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
   if (!product) return {};
   const title = `${product.name} | The Sofa Hub — UK Sofas with Free Delivery`;
-  const description = `${product.tagline} ${product.description.slice(0, 120)}... From £${product.base_price}. Free UK delivery & cash on delivery.`;
+  const description = `${product.tagline} ${product.description.slice(0, 120)}... From £${(product.variants.length ? Math.min(...product.variants.map((v) => v.price_gbp)) : product.base_price).toLocaleString("en-GB")}. Free UK delivery & cash on delivery.`;
   const photo = product.images[0]?.image_url ?? getProductMedia(product.slug)?.cardImage;
   return {
     title,

@@ -139,5 +139,5 @@ export const trustPoints = [
   { icon: "truck", title: "Free UK Delivery", desc: "On every single order" },
   { icon: "cash", title: "Cash on Delivery", desc: "Pay when it arrives" },
   { icon: "chat", title: "Order on WhatsApp", desc: "Talk to a real person" },
-  { icon: "tag", title: "Unbeatable Prices", desc: "No showroom mark-ups" },
+  { icon: "tag", title: "Honest Prices", desc: "No showroom mark-ups" },
 ] as const;

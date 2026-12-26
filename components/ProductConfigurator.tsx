@@ -129,11 +129,6 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                           active ? "border-charcoal bg-white shadow-soft ring-1 ring-charcoal" : "border-charcoal/12 bg-white/60 hover:border-charcoal/40"
                         } ${!v.in_stock ? "cursor-not-allowed opacity-40" : ""}`}
                       >
-                        {v.label === "3+2 Set" && (
-                          <span className="absolute -top-2.5 right-3 rounded-full bg-clay px-2 py-0.5 font-body text-[10px] font-semibold uppercase tracking-wider text-linen">
-                            Popular
-                          </span>
-                        )}
                         <span className="block font-body text-sm font-semibold text-charcoal">{v.label}</span>
                         <span className="mt-0.5 block font-body text-sm text-charcoal/60">{formatPrice(v.price_gbp)}</span>
                       </button>

@@ -2,8 +2,7 @@ import Link from "next/link";
 import PolicyLayout, { policyMetadata } from "@/components/PolicyLayout";
 import { COMPANY, whatsappLink } from "@/lib/site";
 
-// DRAFT — pending solicitor review. Keep the [TODO: amount] placeholder visible until the
-// collection charge is confirmed.
+// DRAFT — pending solicitor review.
 export const metadata = policyMetadata(
   "Returns & Cancellations",
   "Cancel within 14 days of receiving your sofa. Your rights under the Consumer Rights Act 2015. Contact us on WhatsApp or email.",
@@ -34,9 +33,8 @@ export default function ReturnsPage() {
                 <a href={`mailto:${COMPANY.email}`} className="font-medium text-forest hover:underline">
                   email
                 </a>
-                . You then have 14 days to return the sofa or make it available for collection. The collection charge
-                is [TODO: amount]. We refund you within 14 days of receiving the sofa back, or proof that you have sent
-                it. We may reduce the refund if the sofa has been used or handled more than needed to check it.
+                . You then have 14 days to return the sofa or make it available for collection. We refund you within 14
+                days of receiving the sofa back, or proof that you have sent it. We may reduce the refund if the sofa has been used or handled more than needed to check it.
               </p>
             </>
           ),

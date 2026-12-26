@@ -32,11 +32,11 @@ const PRODUCT = {
   in_stock: true,
   variants: [
     { label: "Armchair", seats: 1, price_gbp: 299, sort_order: 1 },
-    { label: "2 Seater", seats: 2, price_gbp: 390, sort_order: 2 },
-    { label: "3 Seater", seats: 3, price_gbp: 560, sort_order: 3 },
-    { label: "3+2 Set", seats: 5, price_gbp: 849, sort_order: 4 },
-    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1249, sort_order: 5 },
-    { label: "Corner", seats: 5, price_gbp: 949, sort_order: 6 },
+    { label: "2 Seater", seats: 2, price_gbp: 409, sort_order: 2 },
+    { label: "3 Seater", seats: 3, price_gbp: 589, sort_order: 3 },
+    { label: "3+2 Set", seats: 5, price_gbp: 899, sort_order: 4 },
+    { label: "3+2+1 Full Set", seats: 6, price_gbp: 1149, sort_order: 5 },
+    { label: "Corner", seats: 5, price_gbp: 899, sort_order: 6 },
   ],
   colours: [
     { name: "Light Grey", hex_code: "#B0ADA8" },
@@ -52,8 +52,8 @@ const PRODUCT = {
   ],
   fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts
   extras: [
-    { name: "Matching Footstool", price_gbp: 249 },
-    { name: "Coffee Table", price_gbp: 349 },
+    { name: "Matching Footstool", price_gbp: 149 },
+    { name: "Coffee Table", price_gbp: 199 },
   ],
 };
 

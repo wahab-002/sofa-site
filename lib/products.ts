@@ -1,6 +1,6 @@
 import { isSupabaseConfigured, supabase } from "./supabase";
 import type { Product, ProductSummary, ProductWithDetails } from "./types";
-import { getProductMedia, mediaColours, productMedia } from "./productMedia";
+import { getProductMedia, mediaColours, productMedia, withCornerCardPhoto } from "./productMedia";
 import { applyAtalianListingContext } from "./atalian";
 import { applyAshtonListingContext, ashtonHref } from "./ashton";
 import { applyDinoListingContext, dinoHref } from "./dino";
@@ -56,6 +56,7 @@ function toSummary(row: SummaryRow): ProductSummary {
     ),
     from_price: prices.length ? Math.min(...prices) : product.base_price,
     set_price: variants.find((v) => v.label === "3+2 Set")?.price_gbp ?? null,
+    variant_prices: Object.fromEntries(variants.map((v) => [v.label, v.price_gbp])),
     image: images[0]
       ? { url: toLocalAssetUrl(images[0].image_url), alt: images[0].alt_text }
       : cardImage(product.slug, product.name),
@@ -133,7 +134,7 @@ function applyRowContext(
     }
     const row = (rows ?? []).find((r) => r.slug === p.slug);
     const variants = (row?.product_variants ?? []).filter((v) => v.in_stock);
-    return applyGenericListingContext(p, ctx, variants);
+    return withCornerCardPhoto(applyGenericListingContext(p, ctx, variants));
   }
 }
 

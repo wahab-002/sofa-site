@@ -103,6 +103,10 @@ export type ProductSummary = Product & {
   href?: string | null;
   /** Label shown above the card price when it is a specific configuration's price (e.g. "Corner"). Defaults to "From". */
   price_label?: string | null;
+  /** In-stock seating variant prices keyed by label, straight from the database. */
+  variant_prices?: Record<string, number>;
+  /** True when the card shows a configuration with no real photo yet (shows the "Photo coming soon" note). */
+  photo_coming_soon?: boolean;
 };
 
 export type Category = {
