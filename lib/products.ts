@@ -9,6 +9,7 @@ import { applyLilyListingContext, lilyHref } from "./lily";
 import { applyOlympiaListingContext, olympiaHref } from "./olympia";
 import { applyVeronaListingContext, veronaHref } from "./verona";
 import { toLocalAssetUrl } from "./site";
+import { MAIN_PHOTOS, mainPhotoFor } from "./cornerPhotos";
 import { applyGenericListingContext, withPriceLabel } from "./sofaCollection";
 import { withProductSpecs, withVariantDimensions } from "./productSpecs";
 import {
@@ -28,7 +29,10 @@ function db() {
 
 function cardImage(slug: string, name: string) {
   const media = getProductMedia(slug);
-  return media ? { url: media.cardImage, alt: name } : null;
+  if (media) return { url: media.cardImage, alt: name };
+  // Models with a real photo of one configuration (e.g. Ashton 3+2) use it as their card image.
+  const main = mainPhotoFor(MAIN_PHOTOS[slug]);
+  return main ? { url: main.src, alt: main.alt } : null;
 }
 
 const SUMMARY_SELECT =

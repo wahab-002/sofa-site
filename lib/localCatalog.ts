@@ -8,6 +8,7 @@ import type {
   ProductWithDetails,
 } from "./types";
 import { getProductMedia, mediaColours, withCornerCardPhoto } from "./productMedia";
+import { MAIN_PHOTOS, mainPhotoFor } from "./cornerPhotos";
 import { applyAtalianListingContext } from "./atalian";
 import { applyAshtonListingContext, ashtonHref } from "./ashton";
 import { applyDinoListingContext, dinoHref } from "./dino";
@@ -643,6 +644,11 @@ const seeds: Seed[] = [
   },
 ];
 
+function mainCardImage(slug: string) {
+  const main = mainPhotoFor(MAIN_PHOTOS[slug]);
+  return main ? { url: main.src, alt: main.alt } : null;
+}
+
 function toSummary(seed: Seed): ProductSummary {
   const { product, variants: vs, colours } = seed;
   const prices = vs.map((v) => v.price_gbp);
@@ -660,7 +666,7 @@ function toSummary(seed: Seed): ProductSummary {
     variant_prices: Object.fromEntries(vs.filter((v) => v.in_stock).map((v) => [v.label, v.price_gbp])),
     image: media
       ? { url: media.cardImage, alt: product.name }
-      : null,
+      : mainCardImage(product.slug),
     href:
       product.slug === "atalian-sofa"
         ? "/products/atalian-sofa/full-set"
