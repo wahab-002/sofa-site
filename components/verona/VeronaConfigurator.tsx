@@ -11,6 +11,7 @@ import ProductCraftsmanship from "../product/ProductCraftsmanship";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import ProductImageViewer from "@/components/product/ProductImageViewer";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -62,14 +63,19 @@ export default function VeronaConfigurator({ product, style, config, children }:
     config.mode === "set" && activeVariant
       ? configIdForVariant(activeVariant.label, config.id)
       : config.id;
-  const photo = veronaPhoto(style.id, photoConfigId, colour.file);
+  const photoLabel = VERONA_CONFIGS.find((c) => c.id === photoConfigId)?.variantLabel ?? config.variantLabel;
+  // Live Supabase photo for this exact back style + combination + colour first, then the bundled photo.
+  const photoSrc = (s: { id: string; label: string }, c: { name: string; file: string }) =>
+    dbPhotoFor(product.images, { variantLabel: photoLabel, style: s.label, colour: c.name })?.src ??
+    veronaPhoto(s.id as typeof style.id, photoConfigId, c.file);
+  const photo = photoSrc(style, colour);
   const gallery = useMemo(
     () =>
       colourOptions.map((c) => ({
-        src: veronaPhoto(style.id, photoConfigId, c.file),
+        src: photoSrc(style, c),
         alt: `Verona ${style.label} ${activeVariant?.label ?? config.label} in ${c.name}`,
       })),
-    [colourOptions, style.id, style.label, photoConfigId, activeVariant?.label, config.label],
+    [colourOptions, style.id, style.label, photoConfigId, activeVariant?.label, config.label, photoLabel, product.images],
   );
 
   const setVariants = product.variants.filter((v) =>
@@ -122,7 +128,7 @@ export default function VeronaConfigurator({ product, style, config, children }:
                 }`}
               >
                 <Image
-                  src={veronaPhoto(style.id, photoConfigId, c.file)}
+                  src={photoSrc(style, c)}
                   alt=""
                   fill
                   sizes="64px"
@@ -230,7 +236,7 @@ export default function VeronaConfigurator({ product, style, config, children }:
                     >
                       <span className="relative block aspect-[4/3] bg-sand">
                         <Image
-                          src={veronaPhoto(s.id, photoConfigId, colour.file)}
+                          src={photoSrc(s, colour)}
                           alt={`${s.label} Verona`}
                           fill
                           sizes="(max-width: 1024px) 45vw, 200px"

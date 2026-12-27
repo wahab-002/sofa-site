@@ -46,7 +46,6 @@ const PRODUCT = {
     { name: "Black", hex_code: "#1A1A1A" },
     { name: "Brown", hex_code: "#6B3A2A" },
     { name: "Olive", hex_code: "#4A5240" },
-    { name: "Chocolate", hex_code: "#3D1C02" },
     { name: "Orange", hex_code: "#D4774A" },
   ],
   fabrics: [], // materials unconfirmed per model — record confirmed material in lib/productSpecs.ts

@@ -13,6 +13,7 @@ import ProductCard from "@/components/ProductCard";
 import ProductJsonLd from "@/components/ProductJsonLd";
 import ServerProductDescription from "@/components/product/ServerProductDescription";
 import Icon from "@/components/Icon";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 
 export const dynamic = "force-dynamic";
 
@@ -87,7 +88,12 @@ export default async function HarrisonConfigPage({ params }: Props) {
 
   return (
     <div className="pb-24 lg:pb-0">
-      <ProductJsonLd product={product} path={harrisonHref(config.id)} fromPrice={fromPrice} />
+      <ProductJsonLd
+        product={product}
+        path={harrisonHref(config.id)}
+        fromPrice={fromPrice}
+        image={dbPhotoFor(product.images, { variantLabel: config.variantLabel })?.src ?? null}
+      />
       <div className="container-site pb-6 pt-6">
         <Breadcrumb
           items={[

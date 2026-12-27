@@ -1,4 +1,5 @@
 import { DELIVERY_PROMISE } from "@/lib/site";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   const title = `${product.name} ${config.label} | The Sofa Hub`;
   const description = `${config.label} Lily sofa in Beige, Black and Blue. ${product.tagline} Free UK delivery and cash on delivery.`;
-  const image = lilyPhoto(config.id, "beige");
+  const image = (dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Beige" })?.src ?? lilyPhoto(config.id, "beige"));
   return {
     title,
     description,
@@ -95,7 +96,7 @@ export default async function LilyConfigPage({ params }: Props) {
       <ProductJsonLd
         product={product}
         path={lilyHref(config.id)}
-        image={lilyPhoto(config.id, "beige")}
+        image={(dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Beige" })?.src ?? lilyPhoto(config.id, "beige"))}
         fromPrice={fromPrice}
       />
       <div className="container-site pb-6 pt-6">

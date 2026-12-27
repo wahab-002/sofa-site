@@ -13,6 +13,7 @@ import Icon, { WhatsAppIcon } from "@/components/Icon";
 import SofaIllustration from "@/components/SofaIllustration";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
 import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
+import { dbColourPhotoFor, dbPhotoFor } from "@/lib/dbPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -78,10 +79,18 @@ export default function IllustrationConfigurator({
   const art: IllustrationSpec = sofaConfigArt(artConfigId, arms);
   // Corners never use a drawing: a real photo when we have one, otherwise the "Photo coming soon" note.
   const isCorner = artConfigId === "corner";
-  const cornerPhoto = isCorner ? CORNER_PHOTOS[product.slug] ?? null : null;
+  const photoLabel = SOFA_CONFIGS.find((c) => c.id === artConfigId)?.variantLabel ?? config.variantLabel;
+  // Live Supabase photo of this exact configuration + colour first (a Corner only ever uses rows labelled Corner).
+  const livePhoto = dbPhotoFor(
+    product.images,
+    { variantLabel: photoLabel, colour: colour.name },
+    `${product.name} ${photoLabel} in ${colour.name}`,
+  );
+  const cornerPhoto = isCorner ? livePhoto ?? CORNER_PHOTOS[product.slug] ?? null : null;
   // Real photos of this exact configuration, one per colour: the photo follows the chosen colour.
   const photoSetActive = photoSet && photoSet.configId === artConfigId ? photoSet : undefined;
-  const mainPhoto = photoSetActive ? mainPhotoFor(photoSetActive, colour.name) : null;
+  const bundledMainPhoto = photoSetActive ? mainPhotoFor(photoSetActive, colour.name) : null;
+  const mainPhoto = isCorner ? null : livePhoto ?? bundledMainPhoto;
   const displayPhoto = cornerPhoto ?? mainPhoto;
 
   const setVariants = product.variants.filter((v) =>
@@ -140,7 +149,7 @@ export default function IllustrationConfigurator({
               />
             </div>
             )}
-            {mainPhoto && displayPhoto === mainPhoto && (
+            {bundledMainPhoto && displayPhoto === bundledMainPhoto && (
               <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 font-body text-xs font-medium text-charcoal/70 backdrop-blur">
                 Footstool sold separately
               </span>
@@ -149,7 +158,9 @@ export default function IllustrationConfigurator({
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
             {colourOptions.map((c) => {
               const active = colour.id === c.id;
-              const swatchPhoto = photoSetActive ? mainPhotoFor(photoSetActive, c.name) : null;
+              const swatchPhoto =
+                dbColourPhotoFor(product.images, { variantLabel: photoLabel, colour: c.name }) ??
+                (photoSetActive ? mainPhotoFor(photoSetActive, c.name) : null);
               return (
                 <button
                   key={c.id}

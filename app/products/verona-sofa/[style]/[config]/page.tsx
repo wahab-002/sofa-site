@@ -1,4 +1,5 @@
 import { DELIVERY_PROMISE } from "@/lib/site";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   const title = `${product.name} ${style.label} ${config.label} | The Sofa Hub`;
   const description = `${style.label} ${config.label} Verona sofa in Grey and Black. ${product.tagline} Free UK delivery and cash on delivery.`;
-  const image = veronaPhoto(style.id, config.id, "grey");
+  const image = (dbPhotoFor(product.images, { variantLabel: config.variantLabel, style: style.label, colour: "Grey" })?.src ?? veronaPhoto(style.id, config.id, "grey"));
   return {
     title,
     description,
@@ -115,7 +116,7 @@ export default async function VeronaConfigPage({ params }: Props) {
       <ProductJsonLd
         product={product}
         path={veronaHref(style.id, config.id)}
-        image={veronaPhoto(style.id, config.id, "grey")}
+        image={(dbPhotoFor(product.images, { variantLabel: config.variantLabel, style: style.label, colour: "Grey" })?.src ?? veronaPhoto(style.id, config.id, "grey"))}
         fromPrice={fromPrice}
       />
       <div className="container-site pb-6 pt-6">

@@ -12,6 +12,7 @@ import Icon, { WhatsAppIcon } from "@/components/Icon";
 import ProductImageViewer from "@/components/product/ProductImageViewer";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
 import { isCornerLabel } from "@/lib/cornerPhotos";
+import { dbGeneralPhotos, dbPhotosFor } from "@/lib/dbPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -53,23 +54,25 @@ export default function OlympiaConfigurator({ product, config, children }: Props
   const extrasTotal = selectedExtras.reduce((sum, e) => sum + e.price_gbp, 0);
   const price = basePrice + extrasTotal;
 
+  const photoLabel = activeVariant?.label ?? config.variantLabel;
+  const isCorner = isCornerLabel(photoLabel);
+
+  // Live Supabase photos: rows for this exact combination + colour first, then general photos
+  // (no variant_label); a Corner only ever uses rows labelled Corner. Bundled photos are the fallback.
   const gallery = useMemo(() => {
-    const fromProduct = product.images
-      .slice()
-      .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order)
-      .map((img) => ({
-        src: img.image_url,
-        alt: img.alt_text ?? `${product.name} in ${colour.name}`,
-      }));
-    if (fromProduct.length > 0) return fromProduct;
+    const alt = `${product.name} in ${colour.name}`;
+    const exact = dbPhotosFor(product.images, { variantLabel: photoLabel, colour: colour.name }, alt);
+    const fromProduct = isCorner ? exact : [...exact, ...dbGeneralPhotos(product.images, { colour: colour.name }, alt)];
+    if (fromProduct.length > 0) return fromProduct.map((p) => ({ src: p.src, alt: p.alt }));
+    if (isCorner) return [];
     return OLYMPIA_PHOTOS.map((src, i) => ({
       src,
       alt: `${product.name} — photo ${i + 1}`,
     }));
-  }, [product.images, product.name, colour.name]);
+  }, [product.images, product.name, colour.name, photoLabel, isCorner]);
 
-  // No real Olympia Corner photo yet: show the note instead of another configuration's photo.
-  const cornerWithoutPhoto = isCornerLabel(activeVariant?.label ?? config.variantLabel);
+  // A Corner with no live Corner photo shows the note instead of another configuration's photo.
+  const cornerWithoutPhoto = isCorner && gallery.length === 0;
 
   const safePhotoIndex = Math.min(activePhoto, Math.max(gallery.length - 1, 0));
   const photo = gallery[safePhotoIndex]?.src ?? OLYMPIA_PHOTOS[0];

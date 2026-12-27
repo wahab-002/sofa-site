@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { getProductMedia, rankPhotos, type BackStyle } from "@/lib/productMedia";
+import { dbPhotosFor, dbToMediaPhoto } from "@/lib/dbPhotos";
 import type { ProductWithDetails, ProductExtra } from "@/lib/types";
 import WhatsAppButton from "./WhatsAppButton";
 import ProductGallery, { swatchStyle } from "./product/ProductGallery";
@@ -37,17 +38,24 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
   const styles = media?.styles ?? [];
   const [selectedStyle, setSelectedStyle] = useState<BackStyle | null>(styles[0] ?? null);
 
-  const galleryPhotos = useMemo(
-    () =>
-      media
-        ? rankPhotos(media.photos, {
-            style: selectedStyle?.id,
-            size: selectedVariant?.label,
-            colour: selectedColour?.name,
-          })
-        : undefined,
-    [media, selectedStyle, selectedVariant, selectedColour],
-  );
+  // Live Supabase photos of the exact size / style / colour come first, then the bundled photos.
+  const galleryPhotos = useMemo(() => {
+    const live = dbPhotosFor(
+      product.images,
+      { variantLabel: selectedVariant?.label, style: selectedStyle?.name, colour: selectedColour?.name },
+      `${productName} ${selectedVariant?.label ?? ""}`.trim(),
+    ).map((p) => dbToMediaPhoto(p, selectedVariant?.label));
+    const local = media
+      ? rankPhotos(media.photos, {
+          style: selectedStyle?.id,
+          size: selectedVariant?.label,
+          colour: selectedColour?.name,
+        })
+      : [];
+    const seen = new Set<string>();
+    const merged = [...live, ...local].filter((p) => (seen.has(p.src) ? false : (seen.add(p.src), true)));
+    return merged.length > 0 ? merged : undefined;
+  }, [media, product.images, productName, selectedStyle, selectedVariant, selectedColour]);
 
   const totalPrice = useMemo(() => {
     let total = selectedVariant?.price_gbp ?? basePrice;

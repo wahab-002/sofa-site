@@ -10,6 +10,7 @@ import ProductCraftsmanship from "../product/ProductCraftsmanship";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import ProductImageViewer from "@/components/product/ProductImageViewer";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -61,14 +62,18 @@ export default function DinoConfigurator({ product, config, children }: Props) {
     config.mode === "set" && activeVariant
       ? configIdForVariant(activeVariant.label, config.id)
       : config.id;
-  const photo = dinoPhoto(photoConfigId, colour.file);
+  const photoLabel = DINO_CONFIGS.find((c) => c.id === photoConfigId)?.variantLabel ?? config.variantLabel;
+  // Live Supabase photo for this exact combination + colour first, then the bundled photo.
+  const photoSrc = (c: { name: string; file: string }) =>
+    dbPhotoFor(product.images, { variantLabel: photoLabel, colour: c.name })?.src ?? dinoPhoto(photoConfigId, c.file);
+  const photo = photoSrc(colour);
   const gallery = useMemo(
     () =>
       colourOptions.map((c) => ({
-        src: dinoPhoto(photoConfigId, c.file),
+        src: photoSrc(c),
         alt: `Dino Sofa ${activeVariant?.label ?? config.label} in ${c.name}`,
       })),
-    [colourOptions, photoConfigId, activeVariant?.label, config.label],
+    [colourOptions, photoConfigId, activeVariant?.label, config.label, photoLabel, product.images],
   );
 
   const setVariants = product.variants.filter((v) =>
@@ -119,7 +124,7 @@ export default function DinoConfigurator({ product, config, children }: Props) {
                   colour.file === c.file ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
                 }`}
               >
-                <Image src={dinoPhoto(photoConfigId, c.file)} alt="" fill sizes="64px" className="object-cover" />
+                <Image src={photoSrc(c)} alt="" fill sizes="64px" className="object-cover" />
               </button>
             ))}
           </div>

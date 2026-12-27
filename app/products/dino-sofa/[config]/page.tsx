@@ -1,4 +1,5 @@
 import { DELIVERY_PROMISE } from "@/lib/site";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   const title = `${product.name} ${config.label} | The Sofa Hub`;
   const description = `${config.label} Dino sofa in Beige & Brown and Grey & Black. ${product.tagline} Free UK delivery and cash on delivery.`;
-  const image = dinoPhoto(config.id, "beige-brown");
+  const image = (dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Beige & Brown" })?.src ?? dinoPhoto(config.id, "beige-brown"));
   return {
     title,
     description,
@@ -95,7 +96,7 @@ export default async function DinoConfigPage({ params }: Props) {
       <ProductJsonLd
         product={product}
         path={dinoHref(config.id)}
-        image={dinoPhoto(config.id, "beige-brown")}
+        image={(dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Beige & Brown" })?.src ?? dinoPhoto(config.id, "beige-brown"))}
         fromPrice={fromPrice}
       />
       <div className="container-site pb-6 pt-6">

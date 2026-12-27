@@ -54,12 +54,17 @@ export function fabricTexture(fabric: string | null, hex: string): React.CSSProp
 export default function ProductGallery({ productName, images, media, colour, fabric, spec, sizeLabel, resetKey }: Props) {
   const photos = useMemo<MediaPhoto[]>(() => {
     if (media && media.length > 0) return media;
-    const matching = colour ? images.filter((img) => img.colour_id === colour.id || img.colour_id === null) : images;
-    return (matching.length > 0 ? matching : images).map((img) => ({
+    // Never show a photo labelled for another configuration (e.g. a Corner photo on a 2 Seater).
+    const forSize = images.filter((img) => !img.variant_label || img.variant_label === sizeLabel);
+    const matching = colour
+      ? forSize.filter((img) => img.colour_id === null || img.colour_id === colour.id || img.colour_name === colour.name)
+      : forSize;
+    return (matching.length > 0 ? matching : forSize).map((img) => ({
       src: img.image_url,
       alt: img.alt_text ?? `${productName}${colour ? ` in ${colour.name}` : ""}`,
+      sizes: img.variant_label ? [img.variant_label] : undefined,
     }));
-  }, [media, images, colour, productName]);
+  }, [media, images, colour, productName, sizeLabel]);
 
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [colour?.id, resetKey]);

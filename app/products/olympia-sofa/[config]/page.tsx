@@ -1,4 +1,5 @@
 import { DELIVERY_PROMISE } from "@/lib/site";
+import { dbGeneralPhotos, dbPhotoFor } from "@/lib/dbPhotos";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   const title = `${product.name} ${config.label} | The Sofa Hub`;
   const description = `${config.label} Olympia Chesterfield. ${product.tagline} Free UK delivery and cash on delivery.`;
-  const image = OLYMPIA_PHOTOS[0];
+  const image = (dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Cream" }) ?? dbGeneralPhotos(product.images, { colour: "Cream" })[0])?.src ?? OLYMPIA_PHOTOS[0];
   return {
     title,
     description,
@@ -95,7 +96,7 @@ export default async function OlympiaConfigPage({ params }: Props) {
       <ProductJsonLd
         product={product}
         path={olympiaHref(config.id)}
-        image={OLYMPIA_PHOTOS[0]}
+        image={(dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: "Cream" }) ?? dbGeneralPhotos(product.images, { colour: "Cream" })[0])?.src ?? OLYMPIA_PHOTOS[0]}
         fromPrice={fromPrice}
       />
       <div className="container-site pb-6 pt-6">

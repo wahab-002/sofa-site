@@ -14,6 +14,7 @@ import ProductJsonLd from "@/components/ProductJsonLd";
 import ServerProductDescription from "@/components/product/ServerProductDescription";
 import Icon from "@/components/Icon";
 import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
+import { dbPhotoFor } from "@/lib/dbPhotos";
 
 export const dynamic = "force-dynamic";
 
@@ -93,11 +94,12 @@ export default async function AshtonConfigPage({ params }: Props) {
         path={ashtonHref(config.id)}
         fromPrice={fromPrice}
         image={
-          config.id === "corner"
+          dbPhotoFor(product.images, { variantLabel: config.variantLabel, colour: MAIN_PHOTOS["ashton-sofa"]?.defaultColour })?.src ??
+          (config.id === "corner"
             ? CORNER_PHOTOS["ashton-sofa"]?.src
             : MAIN_PHOTOS["ashton-sofa"]?.configId === config.id
               ? mainPhotoFor(MAIN_PHOTOS["ashton-sofa"])?.src
-              : null
+              : null)
         }
       />
       <div className="container-site pb-6 pt-6">

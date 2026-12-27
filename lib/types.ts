@@ -75,6 +75,12 @@ export type ProductImage = {
   sort_order: number;
   is_primary: boolean;
   alt_text: string | null;
+  /** Exact variant label this photo shows (e.g. "3+2 Set", "Corner"); null = general photo. */
+  variant_label?: string | null;
+  /** Back style this photo shows (e.g. "High Back"); null = any style. */
+  style?: string | null;
+  /** Colour name for colour_id, resolved from product_colours on the server. */
+  colour_name?: string | null;
 };
 
 export type ProductExtra = {

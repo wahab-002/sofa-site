@@ -35,7 +35,6 @@ export const MAIN_PHOTOS: Record<string, MainPhotoSet> = {
       Black: "/products/ashton/ashton-3plus2-black.jpg",
       Brown: "/products/ashton/ashton-3plus2-brown.jpg",
       Olive: "/products/ashton/ashton-3plus2-olive.jpg",
-      Chocolate: "/products/ashton/ashton-3plus2-chocolate.jpg",
       Orange: "/products/ashton/ashton-3plus2-orange.jpg",
     },
   },
