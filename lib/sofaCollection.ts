@@ -1,5 +1,5 @@
 import type { ArmStyle, IllustrationSpec } from "@/components/SofaIllustration";
-import { CORNER_PHOTOS } from "./cornerPhotos";
+import { CORNER_PHOTOS, MAIN_PHOTOS } from "./cornerPhotos";
 
 export type SofaConfigId =
   | "armchair"
@@ -153,6 +153,7 @@ export function applySofaListingContext<
 ): T {
   if (product.slug !== slug) return product;
 
+  const main = MAIN_PHOTOS[slug];
   const cheapest =
     variants.length > 0 ? Math.min(...variants.map((v) => v.price_gbp)) : product.from_price;
 
@@ -161,7 +162,7 @@ export function applySofaListingContext<
       ...product,
       href: hrefFor(defaultConfig),
       from_price: cheapest,
-      image: null,
+      image: main && main.configId === defaultConfig ? { url: main.src, alt: main.alt } : null,
     };
   }
 
@@ -178,7 +179,12 @@ export function applySofaListingContext<
     set_price: configId === "3-2-set" || configId === "full-set" ? product.set_price : null,
     href: hrefFor(configId),
     // Corner cards use a real photo when there is one, otherwise the "Photo coming soon" note (never a drawing).
-    image: configId === "corner" && CORNER_PHOTOS[slug] ? { url: CORNER_PHOTOS[slug].src, alt: CORNER_PHOTOS[slug].alt } : null,
+    image:
+      configId === "corner" && CORNER_PHOTOS[slug]
+        ? { url: CORNER_PHOTOS[slug].src, alt: CORNER_PHOTOS[slug].alt }
+        : main && configId === main.configId && (!ctx.colour || ctx.colour.toLowerCase().includes(main.colour))
+          ? { url: main.src, alt: main.alt }
+          : null,
     photo_coming_soon: configId === "corner" && !CORNER_PHOTOS[slug],
   };
 }

@@ -12,7 +12,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import SofaIllustration from "@/components/SofaIllustration";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
-import { CORNER_PHOTOS } from "@/lib/cornerPhotos";
+import { CORNER_PHOTOS, MAIN_PHOTOS } from "@/lib/cornerPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -75,6 +75,11 @@ export default function IllustrationConfigurator({
   // Corners never use a drawing: a real photo when we have one, otherwise the "Photo coming soon" note.
   const isCorner = artConfigId === "corner";
   const cornerPhoto = isCorner ? CORNER_PHOTOS[product.slug] ?? null : null;
+  // A real photo of this exact configuration, shown first; picking a colour switches to the drawing in that colour.
+  const mainPhotoDef = MAIN_PHOTOS[product.slug];
+  const mainPhoto = mainPhotoDef && mainPhotoDef.configId === artConfigId ? mainPhotoDef : null;
+  const [showPhoto, setShowPhoto] = useState(true);
+  const displayPhoto = cornerPhoto ?? (mainPhoto && showPhoto ? mainPhoto : null);
 
   const setVariants = product.variants.filter((v) =>
     SOFA_CONFIGS.some((c) => c.variantLabel === v.label),
@@ -106,10 +111,10 @@ export default function IllustrationConfigurator({
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-sand to-stone/70 ring-1 ring-charcoal/5">
-            {cornerPhoto ? (
+            {displayPhoto ? (
               <Image
-                src={cornerPhoto.src}
-                alt={cornerPhoto.alt}
+                src={displayPhoto.src}
+                alt={displayPhoto.alt}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
@@ -131,14 +136,33 @@ export default function IllustrationConfigurator({
               />
             </div>
             )}
+            {mainPhoto && displayPhoto === mainPhoto && (
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 font-body text-xs font-medium text-charcoal/70 backdrop-blur">
+                Pictured in grey with footstool (sold separately)
+              </span>
+            )}
           </div>
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
+            {mainPhoto && (
+              <button
+                onClick={() => setShowPhoto(true)}
+                aria-label="Show photo"
+                className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl ring-2 transition ${
+                  showPhoto ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
+                }`}
+              >
+                <Image src={mainPhoto.src} alt="" fill sizes="64px" className="object-cover" />
+              </button>
+            )}
             {colourOptions.map((c) => {
-              const active = colour.id === c.id;
+              const active = colour.id === c.id && !(mainPhoto && showPhoto);
               return (
                 <button
                   key={c.id}
-                  onClick={() => setColour(c)}
+                  onClick={() => {
+                    setColour(c);
+                    setShowPhoto(false);
+                  }}
                   aria-label={`Show ${c.name}`}
                   className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-sand to-stone/60 ring-2 transition ${
                     active ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
