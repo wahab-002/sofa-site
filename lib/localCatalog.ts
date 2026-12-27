@@ -571,7 +571,11 @@ const seeds: Seed[] = [
       { label: "3+2+1 Full Set", seats: 6, price: 1149, order: 5 },
       { label: "Corner", seats: 5, price: 899, order: 6 },
     ]),
-    colours: standardColours("local-ashton"),
+    // Ashton comes in one Grey (matches the real 3+2 photo), not Light/Dark Grey.
+    colours: [
+      colour("local-ashton", "Grey", "#7A7879"),
+      ...standardColours("local-ashton").filter((c) => !["Light Grey", "Dark Grey"].includes(c.name)),
+    ],
     fabrics: fabrics("local-ashton"),
     extras: [
       {

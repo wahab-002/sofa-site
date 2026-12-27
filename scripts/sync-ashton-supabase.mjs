@@ -39,8 +39,7 @@ const PRODUCT = {
     { label: "Corner", seats: 5, price_gbp: 899, sort_order: 6 },
   ],
   colours: [
-    { name: "Light Grey", hex_code: "#B0ADA8" },
-    { name: "Dark Grey", hex_code: "#3D3D3D" },
+    { name: "Grey", hex_code: "#7A7879" },
     { name: "Navy", hex_code: "#1E3A5F" },
     { name: "Beige", hex_code: "#C9B99A" },
     { name: "Cream", hex_code: "#F5F0E8" },

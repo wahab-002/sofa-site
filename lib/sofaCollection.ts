@@ -1,5 +1,5 @@
 import type { ArmStyle, IllustrationSpec } from "@/components/SofaIllustration";
-import { CORNER_PHOTOS, MAIN_PHOTOS } from "./cornerPhotos";
+import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoColourForSlug, mainPhotoFor } from "./cornerPhotos";
 
 export type SofaConfigId =
   | "armchair"
@@ -131,6 +131,10 @@ export function withPriceLabel<T extends { tagline: string; from_price: number; 
   return prefix && prefix !== after.tagline ? { ...after, price_label: prefix } : after;
 }
 
+function toImage(p: { src: string; alt: string } | null) {
+  return p ? { url: p.src, alt: p.alt } : null;
+}
+
 export function applySofaListingContext<
   T extends {
     id: string;
@@ -162,7 +166,7 @@ export function applySofaListingContext<
       ...product,
       href: hrefFor(defaultConfig),
       from_price: cheapest,
-      image: main && main.configId === defaultConfig ? { url: main.src, alt: main.alt } : null,
+      image: main && main.configId === defaultConfig ? toImage(mainPhotoFor(main)) : null,
     };
   }
 
@@ -182,8 +186,8 @@ export function applySofaListingContext<
     image:
       configId === "corner" && CORNER_PHOTOS[slug]
         ? { url: CORNER_PHOTOS[slug].src, alt: CORNER_PHOTOS[slug].alt }
-        : main && configId === main.configId && (!ctx.colour || ctx.colour.toLowerCase().includes(main.colour))
-          ? { url: main.src, alt: main.alt }
+        : main && configId === main.configId
+          ? toImage(ctx.colour ? mainPhotoFor(main, mainPhotoColourForSlug(main, ctx.colour) ?? "") : mainPhotoFor(main))
           : null,
     photo_coming_soon: configId === "corner" && !CORNER_PHOTOS[slug],
   };

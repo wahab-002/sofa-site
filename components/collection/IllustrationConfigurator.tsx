@@ -12,7 +12,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import SofaIllustration from "@/components/SofaIllustration";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
-import { CORNER_PHOTOS, MAIN_PHOTOS } from "@/lib/cornerPhotos";
+import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -54,7 +54,11 @@ export default function IllustrationConfigurator({
     [product.colours],
   );
 
+  const photoSet = MAIN_PHOTOS[product.slug];
   const [colour, setColour] = useState(
+    (photoSet && photoSet.configId === config.id
+      ? colourOptions.find((c) => c.name === photoSet.defaultColour)
+      : undefined) ??
     colourOptions.find((c) => c.name === "Navy") ??
       colourOptions.find((c) => c.name === "Dark Grey") ??
       colourOptions.find((c) => c.name === "Cream") ??
@@ -75,11 +79,10 @@ export default function IllustrationConfigurator({
   // Corners never use a drawing: a real photo when we have one, otherwise the "Photo coming soon" note.
   const isCorner = artConfigId === "corner";
   const cornerPhoto = isCorner ? CORNER_PHOTOS[product.slug] ?? null : null;
-  // A real photo of this exact configuration, shown first; picking a colour switches to the drawing in that colour.
-  const mainPhotoDef = MAIN_PHOTOS[product.slug];
-  const mainPhoto = mainPhotoDef && mainPhotoDef.configId === artConfigId ? mainPhotoDef : null;
-  const [showPhoto, setShowPhoto] = useState(true);
-  const displayPhoto = cornerPhoto ?? (mainPhoto && showPhoto ? mainPhoto : null);
+  // Real photos of this exact configuration, one per colour: the photo follows the chosen colour.
+  const photoSetActive = photoSet && photoSet.configId === artConfigId ? photoSet : undefined;
+  const mainPhoto = photoSetActive ? mainPhotoFor(photoSetActive, colour.name) : null;
+  const displayPhoto = cornerPhoto ?? mainPhoto;
 
   const setVariants = product.variants.filter((v) =>
     SOFA_CONFIGS.some((c) => c.variantLabel === v.label),
@@ -113,6 +116,7 @@ export default function IllustrationConfigurator({
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-sand to-stone/70 ring-1 ring-charcoal/5">
             {displayPhoto ? (
               <Image
+                key={displayPhoto.src}
                 src={displayPhoto.src}
                 alt={displayPhoto.alt}
                 fill
@@ -138,37 +142,26 @@ export default function IllustrationConfigurator({
             )}
             {mainPhoto && displayPhoto === mainPhoto && (
               <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 font-body text-xs font-medium text-charcoal/70 backdrop-blur">
-                Pictured in grey with footstool (sold separately)
+                Footstool sold separately
               </span>
             )}
           </div>
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
-            {mainPhoto && (
-              <button
-                onClick={() => setShowPhoto(true)}
-                aria-label="Show photo"
-                className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl ring-2 transition ${
-                  showPhoto ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
-                }`}
-              >
-                <Image src={mainPhoto.src} alt="" fill sizes="64px" className="object-cover" />
-              </button>
-            )}
             {colourOptions.map((c) => {
-              const active = colour.id === c.id && !(mainPhoto && showPhoto);
+              const active = colour.id === c.id;
+              const swatchPhoto = photoSetActive ? mainPhotoFor(photoSetActive, c.name) : null;
               return (
                 <button
                   key={c.id}
-                  onClick={() => {
-                    setColour(c);
-                    setShowPhoto(false);
-                  }}
+                  onClick={() => setColour(c)}
                   aria-label={`Show ${c.name}`}
                   className={`relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-sand to-stone/60 ring-2 transition ${
                     active ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
                   }`}
                 >
-                  {isCorner ? (
+                  {swatchPhoto ? (
+                    <Image src={swatchPhoto.src} alt="" fill sizes="64px" className="object-cover" />
+                  ) : isCorner ? (
                     <span className="absolute inset-3 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex_code }} />
                   ) : (
                   <span className="absolute inset-x-1 bottom-1 top-2 flex items-end">

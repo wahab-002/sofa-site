@@ -13,7 +13,7 @@ import ProductCard from "@/components/ProductCard";
 import ProductJsonLd from "@/components/ProductJsonLd";
 import ServerProductDescription from "@/components/product/ServerProductDescription";
 import Icon from "@/components/Icon";
-import { CORNER_PHOTOS, MAIN_PHOTOS } from "@/lib/cornerPhotos";
+import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
 
 export const dynamic = "force-dynamic";
 
@@ -96,7 +96,7 @@ export default async function AshtonConfigPage({ params }: Props) {
           config.id === "corner"
             ? CORNER_PHOTOS["ashton-sofa"]?.src
             : MAIN_PHOTOS["ashton-sofa"]?.configId === config.id
-              ? MAIN_PHOTOS["ashton-sofa"].src
+              ? mainPhotoFor(MAIN_PHOTOS["ashton-sofa"])?.src
               : null
         }
       />
