@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { ProductWithDetails, ProductExtra } from "@/lib/types";
 import type { ArmStyle, IllustrationSpec } from "@/components/SofaIllustration";
 import type { SofaConfig, SofaConfigId } from "@/lib/sofaCollection";
@@ -57,9 +57,8 @@ export default function IllustrationConfigurator({
 
   const photoSet = MAIN_PHOTOS[product.slug];
   const [colour, setColour] = useState(
-    (photoSet && photoSet.configId === config.id
-      ? colourOptions.find((c) => c.name === photoSet.defaultColour)
-      : undefined) ??
+    // The model's photo default colour (Ashton: Grey) on every configuration, not only the 3+2 page.
+    (photoSet ? colourOptions.find((c) => c.name === photoSet.defaultColour) : undefined) ??
     colourOptions.find((c) => c.name === "Navy") ??
       colourOptions.find((c) => c.name === "Dark Grey") ??
       colourOptions.find((c) => c.name === "Cream") ??
@@ -270,6 +269,11 @@ export default function IllustrationConfigurator({
                 <div className="space-y-2">
                   {product.extras.map((e) => {
                     const isSelected = !!selectedExtras.find((s) => s.id === e.id);
+                    // Add-on photo: a product_images row labelled with the add-on's name (e.g. "Matching Footstool")
+                    // in the chosen colour, else the extra's own image_url. No photo = text-only row as before.
+                    const extraPhoto =
+                      dbPhotoFor(product.images, { variantLabel: e.name, colour: colour.name }) ??
+                      (e.image_url ? { src: e.image_url } : null);
                     return (
                       <button
                         key={e.id}
@@ -289,6 +293,9 @@ export default function IllustrationConfigurator({
                           >
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
+                          {extraPhoto && (
+                            <ExtraThumb key={extraPhoto.src} src={extraPhoto.src} alt={`${e.name} in ${colour.name}`} />
+                          )}
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
                         </span>
                         <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>
@@ -367,6 +374,17 @@ export default function IllustrationConfigurator({
         </div>
       </div>
     </>
+  );
+}
+
+/** Small add-on thumbnail; hides itself if the image fails to load, so no broken-image icon shows. */
+function ExtraThumb({ src, alt }: { src: string; alt: string }): ReactNode {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <span className="relative block h-14 w-[4.5rem] flex-shrink-0 overflow-hidden rounded-xl bg-sand ring-1 ring-charcoal/10">
+      <Image src={src} alt={alt} fill sizes="72px" className="object-cover" onError={() => setFailed(true)} />
+    </span>
   );
 }
 
