@@ -24,6 +24,24 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
   const [megaOpen, setMegaOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [showAnnouncement, setShowAnnouncement] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("tsh-announcement-closed") === "1") setShowAnnouncement(false);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  const dismissAnnouncement = () => {
+    setShowAnnouncement(false);
+    try {
+      sessionStorage.setItem("tsh-announcement-closed", "1");
+    } catch {
+      /* storage unavailable */
+    }
+  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -51,26 +69,36 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
 
   return (
     <>
-      {/* Announcement bar */}
-      <div className="border-b border-white/[0.07] bg-navy-deep text-white">
-        <div className="container-site flex h-9 items-center justify-center gap-8 font-body text-[12px] tracking-[0.02em] md:justify-between">
-          <div className="hidden items-center gap-8 md:flex">
-            {trustPoints.slice(0, 3).map((t) => (
-              <span key={t.title} className="flex items-center gap-2 text-white/75">
-                <Icon name={t.icon} className="h-3.5 w-3.5 text-coral" />
-                {t.title}
-              </span>
-            ))}
+      {/* Announcement bar (Signature Coral, dismissible from the right) */}
+      {showAnnouncement && (
+        <div className="bg-coral text-white">
+          <div className="container-site relative flex h-9 items-center justify-center gap-8 px-12 font-body text-[12px] font-medium tracking-[0.02em] md:justify-between md:pl-8 md:pr-24 lg:pl-10 lg:pr-28">
+            <div className="hidden items-center gap-8 md:flex">
+              {trustPoints.slice(0, 3).map((t) => (
+                <span key={t.title} className="flex items-center gap-2 text-white">
+                  <Icon name={t.icon} className="h-3.5 w-3.5 text-white" />
+                  {t.title}
+                </span>
+              ))}
+            </div>
+            <p className="text-white md:hidden">
+              <span className="font-semibold">Free UK delivery</span> · Cash on delivery
+            </p>
+            <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-white underline-offset-4 transition-colors hover:underline md:flex">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-white" />
+              Questions? Message us
+            </a>
+            <button
+              type="button"
+              onClick={dismissAnnouncement}
+              aria-label="Close announcement"
+              className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[3px] border border-white/40 text-white transition-colors hover:bg-white/15 md:right-8 lg:right-10"
+            >
+              <Icon name="close" className="h-4 w-4" />
+            </button>
           </div>
-          <p className="text-white/80 md:hidden">
-            <span className="font-semibold text-coral">Free UK delivery</span> · Cash on delivery
-          </p>
-          <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-white/75 transition-colors hover:text-coral md:flex">
-            <WhatsAppIcon className="h-3.5 w-3.5 text-whatsapp" />
-            Questions? Message us
-          </a>
         </div>
-      </div>
+      )}
 
       <header
         className={`sticky top-0 z-50 border-b bg-navy text-white transition-shadow duration-300 ${
