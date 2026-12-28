@@ -76,7 +76,11 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             <div className="hidden items-center justify-center gap-10 md:flex">
               {trustPoints.slice(0, 3).map((t) => (
                 <span key={t.title} className="flex items-center gap-2 text-navy">
-                  <Icon name={t.icon} className="h-3.5 w-3.5 text-coral" />
+                  {t.title === "Order on WhatsApp" ? (
+                    <WhatsAppIcon className="h-4 w-4 flex-shrink-0 text-coral" />
+                  ) : (
+                    <Icon name={t.icon} className="h-4 w-4 flex-shrink-0 text-coral" />
+                  )}
                   {t.title}
                 </span>
               ))}
