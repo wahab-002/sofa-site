@@ -6,6 +6,7 @@ import Breadcrumb from "./Breadcrumb";
 import type { IllustrationSpec } from "./SofaIllustration";
 import Icon, { WhatsAppIcon } from "./Icon";
 import { DELIVERY_PLACEMENT, DELIVERY_PROMISE, colourCategories, designCategories, sizeCategories, whatsappLink } from "@/lib/site";
+import { collectionHeroImage } from "@/lib/collectionHero";
 
 type Props = {
   title: string;
@@ -19,8 +20,9 @@ type Props = {
 
 export default function CollectionPage({ title, description, products, crumb, activeHref, illustration, swatch }: Props) {
   const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : null;
-  // Collection hero photo for design pages (size/colour pages stay typographic).
-  const heroImage = designCategories.find((d) => `/shop/${d.slug}` === activeHref)?.image ?? null;
+  // Hero photo: curated style photo on style pages, otherwise a matching live product photo from this collection.
+  const hero = collectionHeroImage(activeHref, products);
+  const heroSrc = hero.src.startsWith("/shop/design/") ? `${hero.src}?v=12` : hero.src;
   void illustration;
 
   const filters = [
@@ -30,34 +32,45 @@ export default function CollectionPage({ title, description, products, crumb, ac
 
   return (
     <>
-      <section className="container-site pt-6">
-        <div className={`relative grid overflow-hidden rounded-[4px] border border-stone bg-white ${heroImage ? "md:grid-cols-[1.1fr_1fr]" : ""}`}>
-          <div className="relative z-10 max-w-xl px-6 py-10 md:px-12 md:py-16">
+      <section className="container-site pt-4 md:pt-6">
+        <div className="relative isolate flex min-h-[200px] overflow-hidden rounded-[24px] bg-porcelain ring-1 ring-stone md:min-h-[272px] md:rounded-[28px]">
+          {/* Photo on the right, fading softly into the porcelain panel behind the text. */}
+          <div className="absolute inset-y-0 right-0 w-[58%] sm:w-[56%] md:w-[58%]">
+            <Image
+              src={heroSrc}
+              alt={hero.alt}
+              fill
+              priority
+              sizes="(max-width: 768px) 58vw, (max-width: 1320px) 58vw, 760px"
+              className="object-cover object-[62%_center] md:object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_right,#F7F7F5_0%,rgba(247,247,245,0.92)_22%,rgba(247,247,245,0.45)_40%,rgba(247,247,245,0)_58%)] md:bg-[linear-gradient(to_right,#F7F7F5_0%,rgba(247,247,245,0.85)_14%,rgba(247,247,245,0.35)_30%,rgba(247,247,245,0)_46%)]"
+            />
+          </div>
+
+          <div className="relative z-10 flex w-[70%] flex-col justify-center px-5 py-6 sm:w-[64%] sm:px-8 md:w-[56%] md:px-12 md:py-9">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Sofas", href: "/shop/all" }, { label: crumb }]} />
-            <div className="mt-5 flex items-center gap-4">
+            <div className="mt-3 flex items-center gap-3 md:mt-4 md:gap-4">
               {swatch && (
-                <span className="flex h-12 w-12 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-white">
+                <span className="flex h-8 w-8 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-white md:h-11 md:w-11">
                   {swatch.map((h) => (
                     <span key={h} className="h-full flex-1" style={{ backgroundColor: h }} />
                   ))}
                 </span>
               )}
-              <h1 className="font-display text-[2.75rem] font-medium leading-[1] text-navy md:text-[4rem]">{title}</h1>
+              <h1 className="font-display text-[2rem] font-medium leading-[1.02] text-navy sm:text-[2.5rem] md:text-[3.25rem]">{title}</h1>
             </div>
-            <p className="mt-5 font-body text-[17px] leading-relaxed text-graphite/75">{description}</p>
+            <p className="mt-3 max-w-md font-body text-[14px] leading-relaxed text-graphite/75 md:mt-4 md:text-[16px]">{description}</p>
             {fromPrice !== null && (
-              <p className="mt-6 inline-flex items-center gap-2 rounded-[3px] bg-blush px-4 py-2 font-body text-sm text-graphite/80">
+              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 font-body text-[13px] text-graphite/80 ring-1 ring-stone md:mt-5 md:text-sm">
                 <Icon name="tag" className="h-4 w-4 text-clay" />
                 {products.length} {title.toLowerCase().includes("armchair") ? "armchairs" : "sofas"} from{" "}
                 <span className="font-semibold text-coral-deep">£{fromPrice.toLocaleString("en-GB")}</span>
               </p>
             )}
           </div>
-          {heroImage && (
-            <div className="relative hidden min-h-[300px] md:block">
-              <Image src={`${heroImage}?v=12`} alt={title} fill priority sizes="(max-width: 1320px) 45vw, 600px" className="object-cover" />
-            </div>
-          )}
         </div>
       </section>
 
