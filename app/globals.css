@@ -159,3 +159,67 @@ details > summary::-webkit-details-marker {
     scroll-behavior: auto !important;
   }
 }
+
+/* Sofia chat widget (components/SofiaChatWidget.tsx) */
+/* Lock page scroll while the mobile chat sheet is open */
+html.chat-open,
+body.chat-open {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+.sofia-panel {
+  /* Height overridden by JS from visualViewport so it sits flush on the keyboard */
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.sofia-composer {
+  padding-bottom: 0.5rem;
+}
+
+/* Home-indicator padding only when the keyboard is closed */
+.sofia-composer[data-keyboard="closed"] {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes sofia-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sofia-panel-enter {
+  animation: sofia-slide-up 0.2s ease-out;
+}
+
+@keyframes sofia-bounce-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.sofia-typing-dot {
+  animation: sofia-bounce-dot 1.2s infinite ease-in-out;
+}
+
+.sofia-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.sofia-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
