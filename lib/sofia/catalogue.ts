@@ -26,10 +26,14 @@ const gbp = (n: number) => "£" + Math.round(n).toLocaleString("en-GB");
 function filledDimensions(d: ProductDimensions | null | undefined): string | null {
   if (!d) return null;
   const labels: [keyof ProductDimensions, string][] = [
-    ["width", "width"],
+    ["width", "width/length"],
     ["depth", "depth"],
     ["height", "height"],
     ["seatHeight", "seat height"],
+    ["seatDepth", "seat depth"],
+    ["backRest", "back rest"],
+    ["armHeight", "arm height"],
+    ["notes", "other"],
     ["boxSize", "box size"],
   ];
   const parts = labels
@@ -93,6 +97,14 @@ async function buildCatalogue(): Promise<string> {
     const modelDims = filledDimensions(d?.dimensions ?? p.dimensions);
     if (modelDims) lines.push("- Dimensions: " + modelDims);
 
+    const listed = d?.variants?.filter((v) => v.in_stock) ?? [];
+    const unlisted = listed.filter((v) => !filledDimensions(v.dimensions)).map((v) => v.label);
+    if (!modelDims && listed.length > 0 && unlisted.length === listed.length) {
+      lines.push("- Dimensions: not confirmed yet. Do not quote or guess measurements; our team confirms exact dimensions on WhatsApp " + WHATSAPP_DISPLAY + ".");
+    } else if (unlisted.length > 0 && (listed.length > unlisted.length || modelDims)) {
+      lines.push("- Dimensions not confirmed for: " + unlisted.join(", ") + ". Do not quote or guess these; our team confirms them on WhatsApp " + WHATSAPP_DISPLAY + ".");
+    }
+
     const specs = getProductSpecs(p.slug);
     const materials = specs?.materials?.trim();
     if (materials) lines.push("- Materials: " + materials);
@@ -108,7 +120,9 @@ async function buildCatalogue(): Promise<string> {
   lines.push("");
   lines.push(
     anyDims
-      ? "Only quote dimensions that are listed above for that model or configuration."
+      ? "All dimensions are in centimetres (cm). Only quote dimensions that are listed above for that model or configuration. For any model or configuration whose dimensions are not listed, never guess; say our team confirms exact dimensions on WhatsApp " +
+        WHATSAPP_DISPLAY +
+        "."
       : "No dimensions are listed for any model. Never quote or guess measurements; our team confirms exact dimensions on WhatsApp."
   );
 

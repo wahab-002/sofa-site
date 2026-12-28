@@ -24,10 +24,16 @@ export type Product = {
 
 /** Free-text values including units, e.g. "210 cm". Leave empty ("") until confirmed. */
 export type ProductDimensions = {
+  /** Width, or overall length for corner / U-shape pieces (e.g. "240 × 240 cm"). */
   width?: string;
   depth?: string;
   height?: string;
   seatHeight?: string;
+  seatDepth?: string;
+  backRest?: string;
+  armHeight?: string;
+  /** Extra confirmed measurements, e.g. "Seat width 58 cm; back cushion 35 cm". */
+  notes?: string;
   boxSize?: string;
 };
 

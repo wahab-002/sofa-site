@@ -1,6 +1,7 @@
 // components/product/ServerProductDescription.tsx
 // Server-rendered product copy for crawlers & buyers. Only states facts we hold in product data;
-// optional materials / construction / dimensions render only when filled in (lib/productSpecs.ts).
+// optional materials / construction render only when filled in (lib/productSpecs.ts).
+// Dimensions always shows: a table of confirmed figures, or a WhatsApp invitation when none are confirmed.
 import Icon from "@/components/Icon";
 import type { ProductWithDetails } from "@/lib/types";
 import { DELIVERY_PLACEMENT, DELIVERY_PROMISE } from "@/lib/site";
@@ -14,8 +15,6 @@ type Props = {
 export default function ServerProductDescription({ product, configLabel }: Props) {
   const name = configLabel ? `${product.name} (${configLabel})` : product.name;
   const hasMaterials = Boolean(product.materials || product.construction);
-  const hasDims =
-    Boolean(product.dimensions) || product.variants.some((v) => Boolean(v.dimensions));
 
   return (
     <section className="container-site mt-14 border-t border-stone pt-12">
@@ -40,17 +39,15 @@ export default function ServerProductDescription({ product, configLabel }: Props
           </div>
         )}
 
-        {hasDims && (
-          <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
-            <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
-              <Icon name="home" className="h-5 w-5 text-forest" />
-              Dimensions
-            </h3>
-            <div className="mt-4">
-              <ProductDimensionsTable product={product} variants={product.variants} />
-            </div>
+        <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
+          <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
+            <Icon name="home" className="h-5 w-5 text-forest" />
+            Dimensions
+          </h3>
+          <div className="mt-4">
+            <ProductDimensionsTable product={product} variants={product.variants} />
           </div>
-        )}
+        </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">

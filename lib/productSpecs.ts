@@ -7,6 +7,9 @@ import type { Product, ProductConstruction, ProductDimensions, ProductVariant } 
  * - materials / construction / dimensions: leave as "" until confirmed with the supplier.
  *   Empty values are hidden on product pages. Never fill these with guesses.
  * - combinationDimensions: keyed by the exact variant label (e.g. "3+2 Set").
+ *   Filled with the supplier-confirmed measurements supplied by the owner (all in cm).
+ *   Sizes or models without confirmed figures stay "" and are hidden; the page then
+ *   invites customers to ask for exact measurements on WhatsApp.
  * - copy: approved tagline/description that replaces the stored text (removes unverified
  *   material/construction claims). Remove an entry once Supabase holds the same text.
  */
@@ -14,13 +17,13 @@ export type ProductSpecs = {
   isBestSeller: boolean;
   materials: string;
   construction: Required<ProductConstruction>;
-  dimensions: Required<ProductDimensions>;
-  combinationDimensions: Record<string, Required<ProductDimensions>>;
+  dimensions: ProductDimensions;
+  combinationDimensions: Record<string, ProductDimensions>;
   copy?: { tagline?: string; description?: string };
 };
 
 const emptyConstruction = (): Required<ProductConstruction> => ({ frame: "", springs: "", foam: "", removableCovers: "" });
-const emptyDimensions = (): Required<ProductDimensions> => ({ width: "", depth: "", height: "", seatHeight: "", boxSize: "" });
+const emptyDimensions = (): ProductDimensions => ({ width: "", depth: "", height: "", seatHeight: "", boxSize: "" });
 
 export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
   "ashton-sofa": {
@@ -29,12 +32,12 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Armchair": { width: "135 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm", backRest: "50 cm" },
+      "2 Seater": { width: "170 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm", backRest: "50 cm" },
+      "3 Seater": { width: "190 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm", backRest: "50 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "240 × 240 cm", depth: "93 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm", backRest: "50 cm" },
     },
     copy: {
       "description": "The Ashton Sofa is designed for real British living rooms, with generous proportions. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner."
@@ -46,12 +49,12 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Armchair": { width: "126 cm", depth: "98 cm", height: "75 cm", seatHeight: "50 cm", seatDepth: "65 cm", notes: "Seat width 58 cm; back cushion 35 cm" },
+      "2 Seater": { width: "185 cm", depth: "98 cm", height: "75 cm", seatHeight: "50 cm", seatDepth: "65 cm", notes: "Seat width 116 cm; back cushion 35 cm" },
+      "3 Seater": { width: "202 cm", depth: "98 cm", height: "75 cm", seatHeight: "50 cm", seatDepth: "65 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "240 × 240 cm", depth: "85 cm", height: "95 cm" },
     },
   },
   "bishop-u-shape": {
@@ -60,7 +63,7 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Standard U-Shape": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Standard U-Shape": { width: "330 cm", depth: "200 cm", height: "72 cm", notes: "Middle section 124 cm; footstool 88 × 95 cm" },
       "Large U-Shape": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
     },
   },
@@ -70,9 +73,9 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Armchair": { width: "100 cm", depth: "85 cm", height: "95 cm" },
+      "2 Seater": { width: "160 cm", depth: "85 cm", height: "95 cm" },
+      "3 Seater": { width: "195 cm", depth: "85 cm", height: "95 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
@@ -106,11 +109,11 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     dimensions: emptyDimensions(),
     combinationDimensions: {
       "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "2 Seater": { width: "170 cm", depth: "90 cm", height: "85 cm" },
+      "3 Seater": { width: "195 cm", depth: "90 cm", height: "85 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "240 × 240 cm", depth: "90 cm", height: "85 cm" },
     },
     copy: {
       "description": "The Harrison Sofa offers a timeless British design at a price that makes sense. Available as armchair, 2 seater, 3 seater, 3+2 set, full set and corner."
@@ -122,12 +125,12 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Armchair": { width: "100 cm", depth: "90 cm", height: "85 cm" },
+      "2 Seater": { width: "160 cm", depth: "90 cm", height: "85 cm" },
+      "3 Seater": { width: "200 cm", depth: "90 cm", height: "85 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "240 × 240 cm", depth: "90 cm", height: "85 cm", seatHeight: "45 cm", armHeight: "65 cm" },
     },
   },
   "malibu-sofa": {
@@ -149,11 +152,11 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "2 Seater": { width: "160 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", backRest: "60 cm" },
+      "3 Seater": { width: "210 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", backRest: "60 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "230 × 230 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", backRest: "60 cm" },
     },
     copy: {
       "tagline": "Classic scroll-arm style. Effortlessly cool.",
@@ -199,12 +202,12 @@ export const PRODUCT_SPECS: Record<string, ProductSpecs> = {
     construction: emptyConstruction(),
     dimensions: emptyDimensions(),
     combinationDimensions: {
-      "Armchair": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "2 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "3 Seater": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Armchair": { width: "113 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm" },
+      "2 Seater": { width: "169 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm" },
+      "3 Seater": { width: "194 cm", depth: "90 cm", height: "90 cm", seatHeight: "45 cm", seatDepth: "60 cm" },
       "3+2 Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
       "3+2+1 Full Set": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
-      "Corner": { width: "", depth: "", height: "", seatHeight: "", boxSize: "" },
+      "Corner": { width: "240 × 240 cm", depth: "85 cm", height: "95 cm" },
     },
   },
 };
