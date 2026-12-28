@@ -3,7 +3,7 @@ import type { Config } from "tailwindcss";
 /**
  * The Sofa Hub design system.
  * Brand palette (exact):
- *   Signature Coral #FF594F · Midnight Navy #151D32 · Warm Ivory #F4F0E9 · Pure White #FFFFFF
+ *   Signature Coral #FF594F · Midnight Navy #151D32 · Soft Porcelain #F7F7F5 · Pure White #FFFFFF
  *   Graphite #292D38 · Soft Blush #FCE5E0 · Stone Grey #E7E2DA
  * Legacy token names (charcoal, linen, sand, stone, forest, clay, gold) are mapped onto the
  * new palette so every existing component picks up the brand consistently.
@@ -14,7 +14,7 @@ const brand = {
   navy: "#151D32",
   navyDeep: "#0E1426",
   navySoft: "#232C45",
-  ivory: "#F4F0E9",
+  ivory: "#F7F7F5", // Soft Porcelain (token name kept for compatibility)
   white: "#FFFFFF",
   graphite: "#292D38",
   blush: "#FCE5E0",
@@ -29,6 +29,7 @@ const config: Config = {
         coral: { DEFAULT: brand.coral, deep: brand.coralDeep, blush: brand.blush },
         navy: { DEFAULT: brand.navy, deep: brand.navyDeep, soft: brand.navySoft },
         ivory: brand.ivory,
+        porcelain: brand.ivory,
         graphite: brand.graphite,
         blush: brand.blush,
         stone: brand.stone,
