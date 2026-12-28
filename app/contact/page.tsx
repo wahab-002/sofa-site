@@ -34,7 +34,7 @@ export default function ContactPage() {
                 href={whatsappLink(t.message)}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-charcoal/5 transition-all hover:shadow-soft hover:ring-charcoal/15"
+                className="group flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-stone transition-all hover:shadow-soft hover:ring-charcoal/15"
               >
                 <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-sand text-forest">
                   <Icon name={t.icon} className="h-5 w-5" />
@@ -46,8 +46,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] bg-forest p-8 text-linen md:p-10 lg:self-start">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-whatsapp text-white">
+        <div className="rounded-md bg-forest p-8 text-linen md:p-10 lg:self-start">
+          <span className="flex h-14 w-14 items-center justify-center rounded-[3px] bg-coral text-white">
             <WhatsAppIcon className="h-8 w-8" />
           </span>
           <p className="mt-6 font-body text-sm text-linen/60">WhatsApp us on</p>
@@ -59,7 +59,7 @@ export default function ContactPage() {
               {COMPANY.email}
             </a>
           </p>
-          <a href={whatsappLink("Hi, I have a question.")} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-lg mt-8 w-full bg-whatsapp text-charcoal hover:brightness-95">
+          <a href={whatsappLink("Hi, I have a question.")} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary btn-lg mt-8 w-full">
             <WhatsAppIcon className="h-5 w-5" />
             Start a chat
           </a>
@@ -75,7 +75,7 @@ export default function ContactPage() {
       </section>
 
       <section className="container-site mt-16">
-        <div className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/5 md:p-8">
+        <div className="rounded-[4px] bg-white p-6 ring-1 ring-stone md:p-8">
           <p className="eyebrow">Company details</p>
           <CompanyDetails
             className="mt-3 space-y-1.5 font-body text-sm text-charcoal/70"

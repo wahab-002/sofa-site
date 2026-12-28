@@ -2,64 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------
+   The Sofa Hub — design tokens
+   60% warm neutrals · 25% Midnight Navy · 15% Signature Coral
+---------------------------------------------------------------- */
+:root {
+  --tsh-coral: #FF594F;
+  --tsh-coral-deep: #E54940;
+  --tsh-navy: #151D32;
+  --tsh-navy-deep: #0E1426;
+  --tsh-ivory: #F4F0E9;
+  --tsh-white: #FFFFFF;
+  --tsh-graphite: #292D38;
+  --tsh-blush: #FCE5E0;
+  --tsh-stone: #E7E2DA;
+
+  --tsh-radius: 3px;
+  --tsh-radius-card: 4px;
+  --tsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tsh-section-y: clamp(4rem, 8vw, 6.5rem);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #FAF7F2;
-  color: #1C1B1A;
+  background-color: var(--tsh-ivory);
+  color: var(--tsh-graphite);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: #2F3E33;
-  color: #FAF7F2;
+  background-color: var(--tsh-coral);
+  color: var(--tsh-white);
 }
 
 :focus-visible {
-  outline: 2px solid #2F3E33;
+  outline: 2px solid var(--tsh-coral);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 @layer base {
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display;
+    letter-spacing: -0.01em;
+    font-feature-settings: "lnum" 1, "pnum" 1;
+  }
+  .font-display {
+    font-feature-settings: "lnum" 1, "pnum" 1;
   }
 }
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-8 lg:px-10;
   }
 
+  .section {
+    padding-top: var(--tsh-section-y);
+    padding-bottom: var(--tsh-section-y);
+  }
+
+  /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-medium transition-all duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] font-body font-semibold tracking-[0.02em] transition-colors duration-200;
   }
   .btn-md {
     @apply px-6 py-3 text-sm;
   }
   .btn-lg {
-    @apply px-7 py-4 text-base;
+    @apply px-8 py-4 text-[15px];
   }
   .btn-primary {
-    @apply bg-forest text-linen hover:bg-forest-dark shadow-soft;
+    @apply bg-coral text-white hover:bg-coral-deep;
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-soft;
   }
   .btn-secondary {
-    @apply border border-charcoal/15 bg-white text-charcoal hover:border-charcoal/40;
+    @apply border border-navy/20 bg-white text-navy hover:border-navy;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 text-white hover:border-white hover:bg-white/5;
   }
   .btn-light {
-    @apply bg-linen text-charcoal hover:bg-white;
+    @apply bg-ivory text-navy hover:bg-white;
   }
 
+  /* Type */
   .eyebrow {
-    @apply font-body text-xs font-semibold uppercase tracking-[0.16em] text-clay;
+    @apply font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-coral-deep;
+  }
+  .section-title {
+    @apply font-display text-[2.25rem] font-medium leading-[1.05] text-navy md:text-[3rem];
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 border-b border-navy/25 pb-0.5 font-body text-sm font-semibold text-navy transition-colors hover:border-coral hover:text-coral-deep;
   }
 
-  .section-title {
-    @apply font-display text-3xl font-semibold text-charcoal md:text-4xl;
+  /* Surfaces */
+  .card {
+    @apply rounded-[4px] border border-stone bg-white;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-[2px] px-2 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em];
+  }
+  .badge-coral {
+    @apply bg-coral text-white;
+  }
+  .badge-blush {
+    @apply bg-blush text-coral-deep;
+  }
+  .price {
+    @apply font-display font-semibold text-navy;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+  .price-sale {
+    @apply font-display font-semibold text-coral-deep;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+  .promo-band {
+    @apply bg-blush text-navy;
   }
 }
 
@@ -82,4 +149,12 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

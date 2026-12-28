@@ -5,14 +5,14 @@ import { designCategories } from "@/lib/site";
 
 export default function DesignTiles() {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
       {designCategories.map((d, i) => (
         <Link
           key={d.slug}
           href={`/shop/${d.slug}`}
-          className="group flex flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_18px_40px_-28px_rgba(28,27,26,0.45)] ring-1 ring-charcoal/[0.06] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_32px_56px_-30px_rgba(28,27,26,0.5)]"
+          className="group flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white transition-colors duration-500 hover:border-navy/25"
         >
-          <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+          <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
             <Image
               src={`${d.image}?v=12`}
               alt={d.label}
@@ -21,23 +21,19 @@ export default function DesignTiles() {
               className="object-cover object-center transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               priority={i < 3}
             />
-            <div
-              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/20"
-              aria-hidden="true"
-            />
           </div>
 
-          <div className="flex flex-1 items-center justify-between gap-4 px-5 py-4 md:px-6 md:py-5">
+          <div className="flex flex-1 items-end justify-between gap-4 px-5 py-5 md:px-6">
             <div className="min-w-0">
-              <p className="font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-clay">
+              <p className="font-body text-[10px] font-semibold uppercase tracking-[0.22em] text-coral-deep">
                 Collection
               </p>
-              <h3 className="mt-1 font-display text-[1.35rem] font-semibold tracking-tight text-charcoal md:text-[1.55rem]">
+              <h3 className="mt-1.5 font-display text-[1.6rem] font-semibold leading-tight text-navy md:text-[1.85rem]">
                 {d.label}
               </h3>
-              <p className="mt-1 font-body text-sm text-charcoal/50">{d.desc}</p>
+              <p className="mt-1 font-body text-sm text-graphite/60">{d.desc}</p>
             </div>
-            <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-forest text-linen transition-all duration-300 group-hover:translate-x-1 group-hover:bg-forest-dark">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[3px] border border-navy/15 text-navy transition-all duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-white">
               <Icon name="arrow" className="h-4 w-4" />
             </span>
           </div>

@@ -134,7 +134,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                         onClick={() => setSelectedVariant(v)}
                         disabled={!v.in_stock}
                         className={`relative rounded-2xl border p-3.5 text-left transition-all ${
-                          active ? "border-charcoal bg-white shadow-soft ring-1 ring-charcoal" : "border-charcoal/12 bg-white/60 hover:border-charcoal/40"
+                          active ? "border-navy bg-white ring-1 ring-navy" : "border-stone bg-white hover:border-navy/40"
                         } ${!v.in_stock ? "cursor-not-allowed opacity-40" : ""}`}
                       >
                         <span className="block font-body text-sm font-semibold text-charcoal">{v.label}</span>
@@ -161,14 +161,14 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                         onClick={() => setSelectedStyle(s)}
                         aria-pressed={active}
                         className={`overflow-hidden rounded-2xl border text-left transition-all ${
-                          active ? "border-charcoal bg-white shadow-soft ring-1 ring-charcoal" : "border-charcoal/12 bg-white/60 hover:border-charcoal/40"
+                          active ? "border-navy bg-white ring-1 ring-navy" : "border-stone bg-white hover:border-navy/40"
                         }`}
                       >
                         {preview && (
                           <span className="relative block aspect-[16/9] bg-sand">
                             <Image src={preview.src} alt="" fill sizes="(max-width: 1024px) 45vw, 20vw" className="object-cover" />
                             {active && (
-                              <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-charcoal text-linen">
+                              <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-navy text-white">
                                 <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.8} />
                               </span>
                             )}
@@ -197,7 +197,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                           onClick={() => setSelectedColour(c)}
                           aria-pressed={active}
                           className={`flex items-center gap-3 rounded-2xl border py-2 pl-2 pr-4 text-left transition-all ${
-                            active ? "border-charcoal bg-white shadow-soft ring-1 ring-charcoal" : "border-charcoal/12 bg-white/60 hover:border-charcoal/40"
+                            active ? "border-navy bg-white ring-1 ring-navy" : "border-stone bg-white hover:border-navy/40"
                           }`}
                         >
                           <span className="relative h-11 w-11 flex-shrink-0 rounded-xl ring-1 ring-inset ring-charcoal/15" style={swatchStyle(c)}>
@@ -214,7 +214,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                         title={c.name}
                         aria-label={c.name}
                         className={`group relative h-10 w-10 rounded-full transition-transform ${
-                          active ? "ring-2 ring-charcoal ring-offset-2 ring-offset-linen" : "hover:scale-110"
+                          active ? "ring-2 ring-coral ring-offset-2 ring-offset-ivory" : "hover:scale-110"
                         }`}
                       >
                         <span className="absolute inset-0 rounded-full ring-1 ring-inset ring-charcoal/15" style={{ backgroundColor: c.hex_code }} />
@@ -243,13 +243,13 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                         onClick={() => toggleExtra(e)}
                         aria-pressed={isSelected}
                         className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all ${
-                          isSelected ? "border-forest bg-forest/5 ring-1 ring-forest" : "border-charcoal/12 bg-white/60 hover:border-charcoal/40"
+                          isSelected ? "border-navy bg-white ring-1 ring-navy" : "border-stone bg-white hover:border-navy/40"
                         }`}
                       >
                         <span className="flex items-center gap-3">
                           <span
                             className={`flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
-                              isSelected ? "border-forest bg-forest text-linen" : "border-charcoal/25 bg-white"
+                              isSelected ? "border-navy bg-navy text-white" : "border-charcoal/25 bg-white"
                             }`}
                           >
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
@@ -266,7 +266,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
           </div>
 
           {/* Summary */}
-          <div id="order" className="mt-8 rounded-3xl bg-white p-5 ring-1 ring-charcoal/10 md:p-6">
+          <div id="order" className="mt-8 rounded-[4px] bg-white p-5 ring-1 ring-stone md:p-6">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-charcoal/45">Your total</p>
@@ -276,7 +276,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                 Pay today <span className="block font-semibold text-forest">£0</span>
               </p>
             </div>
-            <ul className="mt-4 space-y-1 border-t border-charcoal/10 pt-4 font-body text-sm text-charcoal/65">
+            <ul className="mt-4 space-y-1 border-t border-stone pt-4 font-body text-sm text-charcoal/65">
               <li className="flex justify-between">
                 <span>
                   {selectedVariant?.label ?? productName}
@@ -305,7 +305,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                 { icon: "cash", label: "Cash on delivery" },
                 { icon: "shield", label: "No deposit" },
               ].map((t) => (
-                <span key={t.label} className="flex flex-col items-center gap-1.5 rounded-xl bg-sand/70 px-2 py-2.5">
+                <span key={t.label} className="flex flex-col items-center gap-1.5 rounded-xl bg-ivory px-2 py-2.5">
                   <Icon name={t.icon} className="h-5 w-5 text-forest" />
                   {t.label}
                 </span>
@@ -320,7 +320,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
       </div>
 
       {/* Mobile sticky order bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal/10 bg-linen/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-body text-xs text-charcoal/55">
@@ -343,8 +343,8 @@ function Section({ step, title, value, children }: { step: number; title: string
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <p className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-charcoal font-body text-xs font-semibold text-linen">{step}</span>
+        <p className="flex items-center gap-2.5 font-display text-xl font-semibold text-navy">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy font-body text-xs font-semibold text-linen">{step}</span>
           {title}
         </p>
         {value && <span className="font-body text-sm text-charcoal/55">{value}</span>}

@@ -48,7 +48,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-2xl bg-white p-5 font-body text-sm text-charcoal shadow-lift ring-1 ring-charcoal/10 md:bottom-6 md:p-6"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-2xl bg-white p-5 font-body text-sm text-charcoal shadow-lift ring-1 ring-stone md:bottom-6 md:p-6"
     >
       <p className="font-display text-base font-semibold">Cookies</p>
       <p className="mt-1.5 leading-relaxed text-charcoal/70">

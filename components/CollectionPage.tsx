@@ -1,8 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ProductSummary } from "@/lib/types";
 import ProductGrid from "./ProductGrid";
 import Breadcrumb from "./Breadcrumb";
-import SofaIllustration, { type IllustrationSpec } from "./SofaIllustration";
+import type { IllustrationSpec } from "./SofaIllustration";
 import Icon, { WhatsAppIcon } from "./Icon";
 import { DELIVERY_PLACEMENT, DELIVERY_PROMISE, colourCategories, designCategories, sizeCategories, whatsappLink } from "@/lib/site";
 
@@ -18,6 +19,9 @@ type Props = {
 
 export default function CollectionPage({ title, description, products, crumb, activeHref, illustration, swatch }: Props) {
   const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : null;
+  // Collection hero photo for design pages (size/colour pages stay typographic).
+  const heroImage = designCategories.find((d) => `/shop/${d.slug}` === activeHref)?.image ?? null;
+  void illustration;
 
   const filters = [
     { label: "All", href: "/shop/all" },
@@ -27,8 +31,8 @@ export default function CollectionPage({ title, description, products, crumb, ac
   return (
     <>
       <section className="container-site pt-6">
-        <div className="relative overflow-hidden rounded-[2rem] bg-sand px-6 py-10 md:px-12 md:py-14">
-          <div className="relative z-10 max-w-xl">
+        <div className={`relative grid overflow-hidden rounded-[4px] border border-stone bg-white ${heroImage ? "md:grid-cols-[1.1fr_1fr]" : ""}`}>
+          <div className="relative z-10 max-w-xl px-6 py-10 md:px-12 md:py-16">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Sofas", href: "/shop/all" }, { label: crumb }]} />
             <div className="mt-5 flex items-center gap-4">
               {swatch && (
@@ -38,20 +42,20 @@ export default function CollectionPage({ title, description, products, crumb, ac
                   ))}
                 </span>
               )}
-              <h1 className="font-display text-4xl font-bold text-charcoal md:text-5xl">{title}</h1>
+              <h1 className="font-display text-[2.75rem] font-medium leading-[1] text-navy md:text-[4rem]">{title}</h1>
             </div>
-            <p className="mt-4 font-body text-lg leading-relaxed text-charcoal/65">{description}</p>
+            <p className="mt-5 font-body text-[17px] leading-relaxed text-graphite/75">{description}</p>
             {fromPrice !== null && (
-              <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-body text-sm text-charcoal/70">
+              <p className="mt-6 inline-flex items-center gap-2 rounded-[3px] bg-blush px-4 py-2 font-body text-sm text-graphite/80">
                 <Icon name="tag" className="h-4 w-4 text-clay" />
                 {products.length} {title.toLowerCase().includes("armchair") ? "armchairs" : "sofas"} from{" "}
-                <span className="font-semibold text-charcoal">£{fromPrice.toLocaleString("en-GB")}</span>
+                <span className="font-semibold text-coral-deep">£{fromPrice.toLocaleString("en-GB")}</span>
               </p>
             )}
           </div>
-          {illustration && (
-            <div className="pointer-events-none absolute -bottom-2 right-[-4%] hidden w-[46%] md:block">
-              <SofaIllustration spec={illustration.spec} colour={illustration.colour} className="w-full" />
+          {heroImage && (
+            <div className="relative hidden min-h-[300px] md:block">
+              <Image src={`${heroImage}?v=12`} alt={title} fill priority sizes="(max-width: 1320px) 45vw, 600px" className="object-cover" />
             </div>
           )}
         </div>
@@ -63,10 +67,10 @@ export default function CollectionPage({ title, description, products, crumb, ac
             <Link
               key={f.href}
               href={f.href}
-              className={`flex-shrink-0 rounded-full px-4 py-2 font-body text-sm ring-1 transition-colors ${
+              className={`flex-shrink-0 rounded-[3px] px-4 py-2 font-body text-sm ring-1 transition-colors ${
                 f.href === activeHref
-                  ? "bg-charcoal text-linen ring-charcoal"
-                  : "bg-white text-charcoal/75 ring-charcoal/10 hover:ring-charcoal/30"
+                  ? "bg-navy text-white ring-navy"
+                  : "bg-white text-charcoal/75 ring-stone hover:ring-charcoal/30"
               }`}
             >
               {f.label}
@@ -77,7 +81,7 @@ export default function CollectionPage({ title, description, products, crumb, ac
 
       <section className="container-site mt-8">
         {products.length === 0 ? (
-          <div className="rounded-3xl bg-white p-12 text-center ring-1 ring-charcoal/5">
+          <div className="rounded-[4px] bg-white p-12 text-center ring-1 ring-stone">
             <p className="font-display text-2xl font-semibold text-charcoal">Nothing here just yet</p>
             <p className="mt-2 font-body text-charcoal/60">New sofas are on the way. Browse the full range in the meantime.</p>
             <Link href="/shop/all" className="btn btn-primary btn-md mt-6">
@@ -92,8 +96,8 @@ export default function CollectionPage({ title, description, products, crumb, ac
         )}
       </section>
 
-      <section className="container-site mt-16 grid gap-5 md:grid-cols-2">
-        <div className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/5 md:p-8">
+      <section className="container-site mt-16">
+        <div className="rounded-[4px] bg-white p-6 ring-1 ring-stone md:p-8">
           <p className="eyebrow">Shop by size</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {sizeCategories.map((s) => {
@@ -102,8 +106,8 @@ export default function CollectionPage({ title, description, products, crumb, ac
                 <Link
                   key={s.slug}
                   href={href}
-                  className={`rounded-full px-4 py-2 font-body text-sm ${
-                    href === activeHref ? "bg-charcoal text-linen" : "bg-sand text-charcoal hover:bg-stone"
+                  className={`rounded-[3px] px-4 py-2 font-body text-sm ${
+                    href === activeHref ? "bg-navy text-white" : "bg-sand text-charcoal hover:bg-stone"
                   }`}
                 >
                   {s.label}
@@ -119,8 +123,8 @@ export default function CollectionPage({ title, description, products, crumb, ac
                 <Link
                   key={c.slug}
                   href={href}
-                  className={`flex items-center gap-2 rounded-full px-3 py-2 font-body text-sm ${
-                    href === activeHref ? "bg-charcoal text-linen" : "bg-sand text-charcoal hover:bg-stone"
+                  className={`flex items-center gap-2 rounded-[3px] px-3 py-2 font-body text-sm ${
+                    href === activeHref ? "bg-navy text-white" : "bg-sand text-charcoal hover:bg-stone"
                   }`}
                 >
                   <span className="h-4 w-4 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex }} />
@@ -134,13 +138,13 @@ export default function CollectionPage({ title, description, products, crumb, ac
 
       {/* Buying Advice & FAQ Accordion for Category SEO */}
       <section className="container-site mt-14 mb-8">
-        <div className="rounded-3xl border border-charcoal/10 bg-white p-6 md:p-10">
-          <span className="eyebrow text-forest">Shopping Advice</span>
+        <div className="rounded-[4px] border border-stone bg-white p-6 md:p-10">
+          <span className="eyebrow">Shopping Advice</span>
           <h2 className="mt-2 font-display text-2xl font-bold text-charcoal md:text-3xl">
             Ordering Your {title} with Confidence
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3 font-body text-sm text-charcoal/75">
-            <div className="rounded-2xl bg-sand/50 p-5">
+            <div className="rounded-2xl bg-ivory p-5">
               <h3 className="font-display text-base font-semibold text-charcoal flex items-center gap-2">
                 <Icon name="truck" className="h-4 w-4 text-forest" />
                 Free UK Delivery
@@ -149,7 +153,7 @@ export default function CollectionPage({ title, description, products, crumb, ac
                 Every {title.toLowerCase()} order includes free mainland UK delivery with no hidden courier fees. {DELIVERY_PROMISE}. {DELIVERY_PLACEMENT}
               </p>
             </div>
-            <div className="rounded-2xl bg-sand/50 p-5">
+            <div className="rounded-2xl bg-ivory p-5">
               <h3 className="font-display text-base font-semibold text-charcoal flex items-center gap-2">
                 <Icon name="cash" className="h-4 w-4 text-forest" />
                 100% Cash on Delivery
@@ -158,7 +162,7 @@ export default function CollectionPage({ title, description, products, crumb, ac
                 Zero deposit required when ordering online or on WhatsApp. You inspect the sofa upholstery, stitching, firmness, and dimensions in your home before handing over payment to our drivers.
               </p>
             </div>
-            <div className="rounded-2xl bg-sand/50 p-5">
+            <div className="rounded-2xl bg-ivory p-5">
               <h3 className="font-display text-base font-semibold text-charcoal flex items-center gap-2">
                 <Icon name="shield" className="h-4 w-4 text-forest" />
                 14-Day Cancellation

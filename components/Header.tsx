@@ -52,20 +52,20 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
   return (
     <>
       {/* Announcement bar */}
-      <div className="bg-charcoal text-linen">
-        <div className="container-site flex h-9 items-center justify-center gap-8 font-body text-xs md:justify-between">
+      <div className="border-b border-white/[0.07] bg-navy-deep text-white">
+        <div className="container-site flex h-9 items-center justify-center gap-8 font-body text-[12px] tracking-[0.02em] md:justify-between">
           <div className="hidden items-center gap-8 md:flex">
             {trustPoints.slice(0, 3).map((t) => (
-              <span key={t.title} className="flex items-center gap-2 text-linen/80">
-                <Icon name={t.icon} className="h-4 w-4 text-gold" />
+              <span key={t.title} className="flex items-center gap-2 text-white/75">
+                <Icon name={t.icon} className="h-3.5 w-3.5 text-coral" />
                 {t.title}
               </span>
             ))}
           </div>
-          <p className="md:hidden">
-            <span className="text-gold">Free UK delivery</span> · Cash on delivery
+          <p className="text-white/80 md:hidden">
+            <span className="font-semibold text-coral">Free UK delivery</span> · Cash on delivery
           </p>
-          <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-linen/80 hover:text-linen md:flex">
+          <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-white/75 transition-colors hover:text-coral md:flex">
             <WhatsAppIcon className="h-3.5 w-3.5 text-whatsapp" />
             Questions? Message us
           </a>
@@ -73,20 +73,20 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
       </div>
 
       <header
-        className={`sticky top-0 z-50 border-b bg-linen/90 backdrop-blur-md transition-shadow ${
-          scrolled ? "border-charcoal/10 shadow-soft" : "border-transparent"
+        className={`sticky top-0 z-50 border-b bg-navy text-white transition-shadow duration-300 ${
+          scrolled ? "border-white/10 shadow-[0_8px_24px_-16px_rgba(14,20,38,0.6)]" : "border-white/[0.06]"
         }`}
       >
         <div className="container-site flex h-16 items-center justify-between gap-6 md:h-20">
-          <Logo priority />
+          <Logo light priority />
 
-          <nav className="hidden flex-1 items-center justify-center gap-0 whitespace-nowrap font-body text-[15px] text-charcoal/80 lg:flex xl:gap-1">
-            <div onMouseEnter={openMega} onMouseLeave={closeMega}>
+          <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 lg:flex xl:gap-1">
+            <div className="flex" onMouseEnter={openMega} onMouseLeave={closeMega}>
               <button
                 onClick={() => setMegaOpen((v) => !v)}
                 aria-expanded={megaOpen}
-                className={`flex items-center gap-1 rounded-full px-3 py-2 transition-colors xl:px-4 ${
-                  megaOpen ? "bg-charcoal/[0.06] text-charcoal" : "hover:text-charcoal"
+                className={`relative flex items-center gap-1 px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 xl:px-4 ${
+                  megaOpen ? "text-white after:scale-x-100" : "after:scale-x-0 hover:text-coral"
                 }`}
               >
                 Shop Sofas
@@ -97,8 +97,8 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`rounded-full px-3 py-2 transition-colors hover:text-charcoal xl:px-4 ${
-                  pathname === l.href ? "text-charcoal" : ""
+                className={`relative flex items-center px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-coral xl:px-4 ${
+                  pathname === l.href ? "text-white after:scale-x-100" : "after:scale-x-0"
                 }`}
               >
                 {l.label}
@@ -107,7 +107,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact" className="hidden px-3 font-body text-sm text-charcoal/70 hover:text-charcoal md:block lg:hidden xl:block">
+            <Link href="/contact" className="hidden px-3 font-body text-sm font-medium text-white/75 transition-colors hover:text-coral md:block lg:hidden xl:block">
               Contact
             </Link>
             <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex">
@@ -115,7 +115,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               Order on WhatsApp
             </a>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-charcoal/5 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-[3px] text-white transition-colors hover:bg-white/10 hover:text-coral lg:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
             >
@@ -127,7 +127,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
         {/* Mega menu */}
         {megaOpen && (
           <div
-            className="absolute inset-x-0 top-full hidden animate-fade-in border-t border-charcoal/5 bg-white shadow-lift lg:block"
+            className="absolute inset-x-0 top-full hidden animate-fade-in border-t-2 border-coral bg-white text-graphite shadow-lift lg:block"
             onMouseEnter={openMega}
             onMouseLeave={closeMega}
           >
@@ -139,13 +139,13 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                     <Link
                       key={d.slug}
                       href={`/shop/${d.slug}`}
-                      className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-sand"
+                      className="group flex items-center gap-3 rounded-[3px] p-2 transition-colors hover:bg-ivory"
                     >
-                      <span className="relative flex h-12 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-sand xl:h-14 xl:w-20">
+                      <span className="relative flex h-12 w-16 flex-shrink-0 overflow-hidden rounded-[2px] bg-ivory xl:h-14 xl:w-20">
                         <Image src={d.image} alt="" fill sizes="80px" className="object-cover" />
                       </span>
                       <span>
-                        <span className="block font-body text-sm font-semibold text-charcoal">{d.label}</span>
+                        <span className="block font-body text-sm font-semibold text-navy transition-colors group-hover:text-coral-deep">{d.label}</span>
                         <span className="block font-body text-xs text-charcoal/50">{d.desc}</span>
                       </span>
                     </Link>
@@ -158,7 +158,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                 <ul className="space-y-1">
                   {sizeCategories.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/shop/size/${s.slug}`} className="block rounded-lg py-1.5 font-body text-sm text-charcoal/80 hover:text-forest">
+                      <Link href={`/shop/size/${s.slug}`} className="block rounded-lg py-1.5 font-body text-sm text-charcoal/80 hover:text-coral-deep">
                         {s.linkLabel}
                       </Link>
                     </li>
@@ -171,7 +171,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                 <ul className="space-y-1">
                   {colourCategories.map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/shop/colour/${c.slug}`} className="flex items-center gap-2.5 py-1.5 font-body text-sm text-charcoal/80 hover:text-forest">
+                      <Link href={`/shop/colour/${c.slug}`} className="flex items-center gap-2.5 py-1.5 font-body text-sm text-charcoal/80 hover:text-coral-deep">
                         <span className="h-4 w-4 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex }} />
                         {c.label} Sofas
                       </Link>
@@ -187,7 +187,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                     <li key={s.href}>
                       <Link
                         href={s.href}
-                        className="block rounded-lg py-1.5 font-body text-sm text-charcoal/80 transition-colors hover:text-forest"
+                        className="block rounded-lg py-1.5 font-body text-sm text-charcoal/80 transition-colors hover:text-coral-deep"
                       >
                         {s.name}
                       </Link>
@@ -196,12 +196,12 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                 </ul>
               </div>
             </div>
-            <div className="border-t border-charcoal/5 bg-sand/60">
+            <div className="border-t border-stone bg-ivory">
               <div className="container-site flex items-center justify-between py-3 font-body text-sm">
                 <span className="text-charcoal/60">
                   {sofas.length} sofa{sofas.length === 1 ? "" : "s"} · {colourCategories.length} colours
                 </span>
-                <Link href="/shop/all" className="inline-flex items-center gap-1.5 font-medium text-forest hover:underline">
+                <Link href="/shop/all" className="link-arrow">
                   View all sofas <Icon name="arrow" className="h-4 w-4" />
                 </Link>
               </div>
@@ -213,12 +213,12 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
       {/* Mobile drawer */}
       {menuOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-charcoal/40" onClick={() => setMenuOpen(false)} />
-          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm animate-fade-in flex-col bg-linen shadow-lift">
-            <div className="flex h-16 items-center justify-between border-b border-charcoal/10 px-5">
-              <Logo />
+          <div className="absolute inset-0 animate-fade-in bg-navy-deep/60" onClick={() => setMenuOpen(false)} />
+          <div className="absolute inset-y-0 right-0 flex w-full max-w-sm animate-slide-in flex-col bg-ivory shadow-lift">
+            <div className="flex h-16 items-center justify-between bg-navy px-5 text-white">
+              <Logo light />
               <button
-                className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-charcoal/5"
+                className="flex h-10 w-10 items-center justify-center rounded-[3px] transition-colors hover:bg-white/10 hover:text-coral"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
               >
@@ -230,11 +230,11 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               <p className="eyebrow mb-3">Shop by design</p>
               <div className="grid grid-cols-2 gap-2">
                 {designCategories.map((d) => (
-                  <Link key={d.slug} href={`/shop/${d.slug}`} className="rounded-2xl bg-white p-3 ring-1 ring-charcoal/5">
-                    <span className="relative flex h-16 overflow-hidden rounded-xl">
+                  <Link key={d.slug} href={`/shop/${d.slug}`} className="rounded-[3px] border border-stone bg-white p-2">
+                    <span className="relative flex h-16 overflow-hidden rounded-[2px]">
                       <Image src={d.image} alt="" fill sizes="160px" className="object-cover" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent" />
-                      <span className="absolute bottom-1.5 left-2 z-10 text-xs font-semibold text-linen">{d.label}</span>
+                      </span>
+                    <span className="mt-2 block px-0.5 text-xs font-semibold text-navy">{d.label}
                     </span>
                   </Link>
                 ))}
@@ -243,7 +243,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               <p className="eyebrow mb-3 mt-8">By size</p>
               <div className="flex flex-wrap gap-2">
                 {sizeCategories.map((s) => (
-                  <Link key={s.slug} href={`/shop/size/${s.slug}`} className="rounded-full border border-charcoal/15 bg-white px-4 py-2 text-sm">
+                  <Link key={s.slug} href={`/shop/size/${s.slug}`} className="rounded-[3px] border border-stone bg-white px-4 py-2 text-sm text-navy transition-colors hover:border-coral">
                     {s.label}
                   </Link>
                 ))}
@@ -252,7 +252,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               <p className="eyebrow mb-3 mt-8">By colour</p>
               <div className="flex flex-wrap gap-2">
                 {colourCategories.map((c) => (
-                  <Link key={c.slug} href={`/shop/colour/${c.slug}`} className="flex items-center gap-2 rounded-full border border-charcoal/15 bg-white px-3 py-2 text-sm">
+                  <Link key={c.slug} href={`/shop/colour/${c.slug}`} className="flex items-center gap-2 rounded-[3px] border border-stone bg-white px-3 py-2 text-sm text-navy transition-colors hover:border-coral">
                     <span className="h-4 w-4 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex }} />
                     {c.label}
                   </Link>
@@ -262,10 +262,10 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               {sofas.length > 0 && (
                 <>
                   <p className="eyebrow mb-3 mt-8">All sofas A–Z</p>
-                  <ul className="divide-y divide-charcoal/10 rounded-2xl bg-white ring-1 ring-charcoal/5">
+                  <ul className="divide-y divide-stone rounded-[3px] border border-stone bg-white">
                     {sofas.map((s) => (
                       <li key={s.href}>
-                        <Link href={s.href} className="flex items-center justify-between px-4 py-3 text-sm text-charcoal hover:text-forest">
+                        <Link href={s.href} className="flex items-center justify-between px-4 py-3 text-sm text-charcoal hover:text-coral-deep">
                           {s.name}
                           <Icon name="arrow" className="h-3.5 w-3.5 text-charcoal/35" />
                         </Link>
@@ -275,14 +275,14 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                 </>
               )}
 
-              <div className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10 text-base">
+              <div className="mt-8 divide-y divide-stone border-y border-stone font-display text-xl font-semibold">
                 {[
                   { href: "/shop/all", label: "All Sofas" },
                   { href: "/guides", label: "Buying Guides" },
                   { href: "/about", label: "About Us" },
                   { href: "/contact", label: "Contact" },
                 ].map((l) => (
-                  <Link key={l.href} href={l.href} className="flex items-center justify-between py-4 text-charcoal">
+                  <Link key={l.href} href={l.href} className="flex items-center justify-between py-3.5 text-navy transition-colors hover:text-coral-deep">
                     {l.label}
                     <Icon name="arrow" className="h-4 w-4 text-charcoal/40" />
                   </Link>
@@ -290,7 +290,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
               </div>
             </div>
 
-            <div className="border-t border-charcoal/10 p-5">
+            <div className="border-t border-stone bg-white p-5">
               <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary btn-lg w-full">
                 <WhatsAppIcon className="h-5 w-5" />
                 Order on WhatsApp

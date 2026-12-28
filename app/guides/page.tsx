@@ -45,7 +45,7 @@ export default function GuidesPage() {
         {guides.map((g) => (
           <article
             key={g.slug}
-            className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-charcoal/10 transition-shadow hover:shadow-lift"
+            className="group flex flex-col overflow-hidden rounded-[4px] bg-white ring-1 ring-stone transition-shadow hover:shadow-lift"
           >
             <div className="relative aspect-[16/10] w-full bg-sand">
               <Image
@@ -55,7 +55,7 @@ export default function GuidesPage() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-charcoal/80 px-3 py-1 font-body text-xs font-semibold text-linen backdrop-blur">
+              <span className="absolute left-4 top-4 rounded-full bg-navy/80 px-3 py-1 font-body text-xs font-semibold text-linen backdrop-blur">
                 {g.category}
               </span>
             </div>

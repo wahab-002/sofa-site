@@ -60,7 +60,7 @@ export default async function DinoConfigPage({ params }: Props) {
       body: (
         <ul className="space-y-1.5">
           {product.variants.map((v) => (
-            <li key={v.id} className="flex justify-between border-b border-charcoal/5 pb-1.5">
+            <li key={v.id} className="flex justify-between border-b border-stone pb-1.5">
               <span>{v.label}</span>
               <span className="font-medium text-charcoal">£{v.price_gbp.toLocaleString("en-GB")}</span>
             </li>
@@ -113,7 +113,7 @@ export default async function DinoConfigPage({ params }: Props) {
 
       <section className="container-site">
         <DinoConfigurator product={product} config={config}>
-          <div className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10">
+          <div className="mt-8 divide-y divide-stone border-y border-stone">
             {details.map((d) => (
               <details key={d.title} className="group py-4" open={d.open}>
                 <summary className="flex cursor-pointer items-center justify-between font-display text-lg font-semibold text-charcoal">

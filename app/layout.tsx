@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { getAllProducts } from "@/lib/products";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const outfit = Outfit({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF7F2",
+  themeColor: "#151D32",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -34,8 +36,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     }));
 
   return (
-    <html lang="en-GB" className={`${outfit.variable} ${inter.variable}`}>
-      <body className="font-body">
+    <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
+      <body className="bg-ivory font-body text-graphite">
         <SiteShell sofas={sofas}>{children}</SiteShell>
       </body>
     </html>

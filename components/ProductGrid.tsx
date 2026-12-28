@@ -68,7 +68,7 @@ export default function ProductGrid({
               <ul
                 role="listbox"
                 aria-label="Sort products"
-                className="absolute right-0 z-30 mt-2 min-w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-white py-1.5 font-body text-sm shadow-soft"
+                className="absolute right-0 z-30 mt-2 min-w-full overflow-hidden rounded-2xl border border-stone bg-white py-1.5 font-body text-sm shadow-soft"
               >
                 {(Object.keys(sorts) as SortKey[]).map((key) => {
                   const active = key === sort;
@@ -83,7 +83,7 @@ export default function ProductGrid({
                         className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors ${
                           active
                             ? "bg-sand font-medium text-charcoal"
-                            : "text-charcoal/75 hover:bg-sand/70 hover:text-charcoal"
+                            : "text-charcoal/75 hover:bg-ivory hover:text-charcoal"
                         }`}
                       >
                         {sorts[key].label}

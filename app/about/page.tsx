@@ -53,7 +53,7 @@ export default async function AboutPage() {
             We&apos;re a UK sofa specialist focused on one thing: getting quality sofas into British living rooms without the fuss. No showroom mark-ups and no pushy salespeople. Just great sofas, delivered to your door, with cash on delivery nationwide.
           </p>
         </div>
-        <div className="relative overflow-hidden rounded-[2rem] bg-sand p-8 md:p-12">
+        <div className="relative overflow-hidden rounded-md bg-sand p-8 md:p-12">
           <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-[#E4DBCD] to-[#DAD0BF]" />
           <SofaIllustration spec={{ design: "sofa", pieces: [3, 2, 1], arms: "round" }} colour="#4A5240" className="relative w-full" />
         </div>
@@ -62,7 +62,7 @@ export default async function AboutPage() {
       <section className="container-site mt-16">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/5">
+            <div key={s.label} className="rounded-[4px] bg-white p-6 ring-1 ring-stone">
               <p className="font-display text-4xl font-bold text-forest">{s.value}</p>
               <p className="mt-1 font-body text-sm text-charcoal/60">{s.label}</p>
             </div>

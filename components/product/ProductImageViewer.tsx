@@ -86,7 +86,7 @@ export default function ProductImageViewer({
         role="dialog"
         aria-modal="true"
         aria-label={activeSlide.alt}
-        className="fixed inset-0 z-[200] flex flex-col bg-charcoal"
+        className="fixed inset-0 z-[200] flex flex-col bg-navy"
       >
         {/* Close — always on top of everything */}
         <button
@@ -166,7 +166,7 @@ export default function ProductImageViewer({
         onMouseMove={onMove}
         onMouseLeave={() => setZooming(false)}
         aria-label={`View larger image: ${alt}`}
-        className={`group relative block w-full cursor-zoom-in overflow-hidden bg-sand text-left ring-1 ring-charcoal/5 ${roundedClassName} ${className}`}
+        className={`group relative block w-full cursor-zoom-in overflow-hidden bg-sand text-left ring-1 ring-stone ${roundedClassName} ${className}`}
       >
         <span className="relative block aspect-[4/3] md:aspect-[5/4]">
           <Image

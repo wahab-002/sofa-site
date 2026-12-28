@@ -42,7 +42,7 @@ export default function PolicyLayout({
         ))}
       </div>
 
-      <p className="mt-14 border-t border-charcoal/10 pt-8 font-body text-sm text-charcoal/55">
+      <p className="mt-14 border-t border-stone pt-8 font-body text-sm text-charcoal/55">
         Questions?{" "}
         <a
           href={whatsappLink("Hi, I have a question about your policies.")}

@@ -5,7 +5,7 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="group absolute right-6 top-[-3rem] z-[2] flex h-28 w-28 cursor-pointer flex-col items-center justify-center rounded-full bg-charcoal text-center md:right-8"
+      className="group absolute right-6 top-[-3rem] z-[2] flex h-28 w-28 cursor-pointer flex-col items-center justify-center rounded-full bg-coral text-center transition-colors hover:bg-coral-deep md:right-8"
       aria-label="Back to top"
     >
       <svg
@@ -20,7 +20,7 @@ export default function BackToTop() {
         <circle cx="13.4784" cy="13.2001" r="13.0087" fill="white" />
         <path
           d="M13.4785 17.9297V8.46882M13.4785 8.46882L8.74811 12.9365M13.4785 8.46882L18.209 12.9365"
-          stroke="#1C1B1A"
+          stroke="#151D32"
           strokeWidth="0.887"
           strokeLinecap="round"
           strokeLinejoin="round"

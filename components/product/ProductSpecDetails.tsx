@@ -29,7 +29,7 @@ export function ProductMaterialsList({ product }: { product: Pick<Product, "mate
   return (
     <dl className="grid gap-x-6 gap-y-2 font-body text-sm sm:grid-cols-2">
       {rows.map((r) => (
-        <div key={r.label} className="flex justify-between gap-3 border-b border-charcoal/5 pb-1.5">
+        <div key={r.label} className="flex justify-between gap-3 border-b border-stone pb-1.5">
           <dt className="text-charcoal/55">{r.label}</dt>
           <dd className="text-right font-medium text-charcoal">{r.value}</dd>
         </div>
@@ -56,7 +56,7 @@ export function ProductDimensionsTable({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[420px] text-left font-body text-sm">
         <thead>
-          <tr className="border-b border-charcoal/10 text-charcoal/55">
+          <tr className="border-b border-stone text-charcoal/55">
             <th className="py-2 pr-4 font-medium">Size</th>
             {cols.map((c) => (
               <th key={c.key} className="py-2 pr-4 font-medium">{c.label}</th>
@@ -65,7 +65,7 @@ export function ProductDimensionsTable({
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} className="border-b border-charcoal/5">
+            <tr key={r.id} className="border-b border-stone">
               <td className="py-2 pr-4 font-medium text-charcoal">{r.label}</td>
               {cols.map((c) => (
                 <td key={c.key} className="py-2 pr-4 text-charcoal/75">{filled(r.dims[c.key]) ? r.dims[c.key] : "–"}</td>

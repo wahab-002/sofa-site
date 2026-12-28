@@ -127,7 +127,7 @@ export default function ProductGallery({ productName, images, media, colour, fab
   void fabric;
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-b from-sand to-stone md:aspect-[5/4]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-ivory md:aspect-[5/4]">
         <div className="absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-b from-[#E4DBCD] to-[#DAD0BF]" />
         <div className="absolute inset-x-[7%] bottom-[16%] top-[22%] flex items-end">
           <SofaIllustration spec={spec} colour={hex} minCanvas={560} className="h-full w-full" title={`${productName} preview`} />
@@ -142,7 +142,7 @@ export default function ProductGallery({ productName, images, media, colour, fab
             {colour?.name ?? "Colour"}
           </span>
         </div>
-        <p className="absolute bottom-4 right-4 rounded-full bg-charcoal/70 px-3 py-1 font-body text-[11px] text-linen backdrop-blur">
+        <p className="absolute bottom-4 right-4 rounded-full bg-navy/70 px-3 py-1 font-body text-[11px] text-linen backdrop-blur">
           Colour preview · photos coming soon
         </p>
       </div>

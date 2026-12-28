@@ -110,7 +110,7 @@ export default function GuideDetailPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-3xl bg-sand ring-1 ring-charcoal/10">
+      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-3xl bg-sand ring-1 ring-stone">
         <Image
           src={guide.featuredImage}
           alt={guide.title}
@@ -139,13 +139,13 @@ export default function GuideDetailPage({ params }: Props) {
 
           {/* FAQs Section */}
           {guide.faqs.length > 0 && (
-            <section className="border-t border-charcoal/10 pt-10">
+            <section className="border-t border-stone pt-10">
               <h2 className="font-display text-2xl font-semibold text-charcoal">
                 Frequently Asked Questions
               </h2>
               <div className="mt-6 space-y-4">
                 {guide.faqs.map((faq, i) => (
-                  <div key={i} className="rounded-2xl bg-white p-5 ring-1 ring-charcoal/10">
+                  <div key={i} className="rounded-2xl bg-white p-5 ring-1 ring-stone">
                     <h3 className="font-display text-base font-semibold text-charcoal">
                       {faq.question}
                     </h3>
@@ -161,14 +161,14 @@ export default function GuideDetailPage({ params }: Props) {
 
         {/* Sidebar: Recommended Sofas & WhatsApp Help */}
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/10">
+          <div className="rounded-[4px] bg-white p-6 ring-1 ring-stone">
             <p className="eyebrow">Featured Models</p>
             <h3 className="mt-1 font-display text-lg font-semibold text-charcoal">
               Related Sofas
             </h3>
             <div className="mt-4 space-y-4">
               {guide.relatedProducts.map((p) => (
-                <div key={p.href} className="rounded-2xl bg-sand/60 p-4">
+                <div key={p.href} className="rounded-2xl bg-ivory p-4">
                   <Link
                     href={p.href}
                     className="font-display text-sm font-semibold text-charcoal hover:text-forest"

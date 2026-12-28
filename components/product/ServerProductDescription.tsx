@@ -18,7 +18,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
     Boolean(product.dimensions) || product.variants.some((v) => Boolean(v.dimensions));
 
   return (
-    <section className="container-site mt-14 border-t border-charcoal/10 pt-12">
+    <section className="container-site mt-14 border-t border-stone pt-12">
       <div className="mx-auto max-w-4xl space-y-10">
         <div>
           <span className="eyebrow text-forest">Product Details</span>
@@ -29,7 +29,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
         </div>
 
         {hasMaterials && (
-          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-soft">
+          <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
             <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
               <Icon name="check" className="h-5 w-5 text-forest" />
               Materials &amp; Construction
@@ -41,7 +41,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
         )}
 
         {hasDims && (
-          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-soft">
+          <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
             <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
               <Icon name="home" className="h-5 w-5 text-forest" />
               Dimensions
@@ -53,7 +53,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
         )}
 
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-soft">
+          <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
             <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
               <Icon name="truck" className="h-5 w-5 text-forest" />
               Delivery &amp; Room Access
@@ -64,7 +64,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
             </p>
           </div>
 
-          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-soft">
+          <div className="rounded-2xl border border-stone bg-white p-6 shadow-soft">
             <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-charcoal">
               <Icon name="cash" className="h-5 w-5 text-forest" />
               100% Cash on Delivery — £0 Deposit
@@ -76,7 +76,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
           </div>
         </div>
 
-        <div className="rounded-3xl bg-sand/60 p-6 md:p-8">
+        <div className="rounded-3xl bg-ivory p-6 md:p-8">
           <h3 className="font-display text-xl font-semibold text-charcoal">Care tips</h3>
           <p className="mt-3 font-body text-sm leading-relaxed text-charcoal/70">
             To keep your {product.name} looking its best, plump and rotate cushions regularly and lightly vacuum with a

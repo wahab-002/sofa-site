@@ -4,7 +4,7 @@ import { PHOTO_COMING_SOON } from "@/lib/cornerPhotos";
 export default function PhotoComingSoon({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
   return (
     <div
-      className={`flex h-full w-full items-center justify-center bg-gradient-to-b from-sand to-stone/70 text-center ${
+      className={`flex h-full w-full items-center justify-center bg-ivory text-center ${
         compact ? "p-4" : "p-8"
       } ${className}`}
     >

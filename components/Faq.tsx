@@ -24,7 +24,7 @@ export const generalFaqs: FaqItem[] = [
 
 export default function Faq({ items = generalFaqs }: { items?: FaqItem[] }) {
   return (
-    <div className="divide-y divide-charcoal/10 border-y border-charcoal/10">
+    <div className="divide-y divide-stone border-y border-stone">
       {items.map((item) => (
         <details key={item.q} className="group py-5">
           <summary className="flex cursor-pointer items-center justify-between gap-6 font-display text-lg font-semibold text-charcoal">

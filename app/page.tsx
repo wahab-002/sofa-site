@@ -1,16 +1,16 @@
 export const dynamic = "force-dynamic";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getAllProducts } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
-import SofaIllustration from "@/components/SofaIllustration";
 import DesignTiles from "@/components/home/DesignTiles";
 import HeroShowcase from "@/components/home/HeroShowcase";
 import HowToOrder from "@/components/HowToOrder";
 import Faq from "@/components/Faq";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
-import { DELIVERY_PROMISE, colourCategories, formatPrice, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
+import { DELIVERY_PLACEMENT, DELIVERY_PROMISE, colourCategories, designCategories, formatPrice, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
 import { getAllGuides } from "@/lib/guides";
 import { HERO_SLIDES } from "@/lib/heroShowcase";
 
@@ -61,27 +61,28 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="container-site grid items-center gap-10 pb-12 pt-8 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+      <section className="border-b border-stone bg-ivory">
+      <div className="container-site grid items-center gap-10 pb-14 pt-10 md:pt-16 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:pb-20">
         <div className="animate-fade-up">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-body text-xs font-medium text-charcoal/70 ring-1 ring-charcoal/10">
-            <span className="h-2 w-2 rounded-full bg-whatsapp" />
+          <p className="eyebrow flex items-center gap-3">
+            <span className="h-px w-10 bg-coral" aria-hidden="true" />
             Free UK delivery on every order
           </p>
-          <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] text-charcoal md:text-6xl xl:text-7xl">
+          <h1 className="mt-6 font-display text-[3.4rem] font-medium leading-[0.95] text-navy sm:text-7xl xl:text-[5.75rem]">
             Quality sofas.
             <br />
-            <span className="text-forest">Honest</span> prices.
+            <em className="font-semibold italic text-coral">Honest</em> prices.
           </h1>
-          <p className="mt-6 max-w-lg font-body text-lg leading-relaxed text-charcoal/65">
+          <p className="mt-7 max-w-lg font-body text-[17px] leading-relaxed text-graphite/75">
             {products.length} collections and 10 colours
             {fromPrice !== null && (
               <>
-                , from just <span className="font-semibold text-charcoal">{formatPrice(fromPrice)}</span>
+                , from just <span className="font-semibold text-navy">{formatPrice(fromPrice)}</span>
               </>
             )}
             . No deposit. Order on WhatsApp and pay cash on delivery.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/shop/all" className="btn btn-primary btn-lg">
               Shop all sofas
               <Icon name="arrow" className="h-5 w-5" />
@@ -91,10 +92,10 @@ export default async function HomePage() {
               Ask us anything
             </a>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-charcoal/65">
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-stone pt-6 font-body text-sm text-graphite/75">
             {["No deposit needed", "Cash on delivery", DELIVERY_PROMISE].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
-                <Icon name="check" className="h-4 w-4 text-forest" strokeWidth={2.2} />
+                <Icon name="check" className="h-4 w-4 text-coral" strokeWidth={2.4} />
                 {t}
               </li>
             ))}
@@ -103,19 +104,18 @@ export default async function HomePage() {
         <div className="animate-fade-up [animation-delay:120ms]">
           <HeroShowcase items={heroItems} />
         </div>
+      </div>
       </section>
 
       {/* Trust bar */}
-      <section className="border-y border-charcoal/10 bg-white">
-        <div className="container-site grid grid-cols-2 divide-charcoal/10 md:grid-cols-4 md:divide-x">
+      <section className="border-b border-stone bg-white">
+        <div className="container-site grid grid-cols-2 divide-stone md:grid-cols-4 md:divide-x">
           {trustPoints.map((t) => (
-            <div key={t.title} className="flex items-center gap-3 py-5 md:justify-center md:px-4">
-              <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-sand text-forest">
-                <Icon name={t.icon} className="h-5 w-5" />
-              </span>
+            <div key={t.title} className="flex items-center gap-3.5 py-6 md:justify-center md:px-4">
+              <Icon name={t.icon} className="h-6 w-6 flex-shrink-0 text-coral" />
               <div>
-                <p className="font-body text-sm font-semibold text-charcoal">{t.title}</p>
-                <p className="font-body text-xs text-charcoal/50">{t.desc}</p>
+                <p className="font-body text-sm font-semibold text-navy">{t.title}</p>
+                <p className="font-body text-xs text-graphite/60">{t.desc}</p>
               </div>
             </div>
           ))}
@@ -123,8 +123,8 @@ export default async function HomePage() {
       </section>
 
       {/* Shop by design */}
-      <section className="container-site py-20">
-        <SectionHeading eyebrow="Find your style" title="Shop by design" href="/shop/all" linkLabel="View all sofas" />
+      <section className="container-site py-20 md:py-24">
+        <SectionHeading eyebrow="Featured collections" title="Shop by design" href="/shop/all" linkLabel="View all sofas" />
         <DesignTiles />
       </section>
 
@@ -142,7 +142,7 @@ export default async function HomePage() {
             <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <Link href="/shop/all" className="btn btn-secondary btn-lg">
             Browse all {products.length} sofas
             <Icon name="arrow" className="h-5 w-5" />
@@ -150,13 +150,45 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Promotion */}
+      <section className="container-site pb-20 md:pb-24">
+        <div className="grid overflow-hidden rounded-[4px] bg-blush md:grid-cols-[1.05fr_1fr]">
+          <div className="flex flex-col justify-center p-8 sm:p-10 md:p-14">
+            <p className="eyebrow">The Sofa Hub promise</p>
+            <h2 className="mt-3 font-display text-[2.4rem] font-medium leading-[1.02] text-navy md:text-[3.25rem]">
+              Nothing to pay until your sofa is <em className="italic text-coral-deep">home</em>.
+            </h2>
+            <p className="mt-5 max-w-md font-body text-[15px] leading-relaxed text-graphite/80">
+              No deposit and no card details online. {DELIVERY_PLACEMENT} Then you pay cash on delivery.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link href="/shop/3-2-sofa-sets" className="btn btn-primary btn-lg">
+                Shop 3+2 sofa sets
+              </Link>
+              <Link href="/delivery" className="link-arrow">
+                How delivery works <Icon name="arrow" className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <div className="relative min-h-[260px] md:min-h-[420px]">
+            <Image
+              src={`${(designCategories.find((d) => d.slug === "3-2-sofa-sets") ?? designCategories[0]).image}?v=12`}
+              alt="A 3+2 sofa set from The Sofa Hub"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* How to order */}
-      <section className="bg-forest py-20 text-linen">
+      <section className="bg-navy py-20 text-white md:py-24">
         <div className="container-site">
           <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
             <div>
-              <p className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-gold">Simple as 1, 2, 3</p>
-              <h2 className="mt-3 font-display text-3xl font-semibold md:text-5xl">No checkout. No card. No stress.</h2>
+              <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-coral">Simple as 1, 2, 3</p>
+              <h2 className="mt-3 font-display text-4xl font-medium leading-[1.02] md:text-[3.5rem]">No checkout. No card. No stress.</h2>
             </div>
             <p className="font-body text-lg leading-relaxed text-linen/70 md:text-right">
               Ordering a sofa should take minutes, not an afternoon. Here&apos;s how it works.
@@ -168,18 +200,18 @@ export default async function HomePage() {
 
       {/* Shop by size & colour */}
       <section className="container-site grid gap-5 py-20 lg:grid-cols-2">
-        <div className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/5 md:p-10">
+        <div className="rounded-[4px] border border-stone bg-white p-6 md:p-10">
           <p className="eyebrow">Measure up</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal">Shop by size</h2>
+          <h2 className="mt-2 font-display text-4xl font-medium text-navy">Shop by size</h2>
           <div className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {sizeCategories.map((s) => (
               <Link
                 key={s.slug}
                 href={`/shop/size/${s.slug}`}
-                className="group flex flex-col items-center rounded-2xl bg-sand px-1 py-5 text-center transition-colors hover:bg-forest hover:text-linen"
+                className="group flex flex-col items-center rounded-[3px] border border-stone bg-ivory px-1 py-5 text-center text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
               >
-                <span className="font-display text-4xl font-bold leading-none">{s.seats}</span>
-                <span className="mt-1 font-body text-xs text-charcoal/55 group-hover:text-linen/70">
+                <span className="font-display text-[2.6rem] font-semibold leading-none">{s.seats}</span>
+                <span className="mt-1 font-body text-xs text-graphite/60 group-hover:text-white/70">
                   {s.slug === "armchair" ? "armchair" : "seater"}
                 </span>
               </Link>
@@ -190,20 +222,19 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white p-6 ring-1 ring-charcoal/5 md:p-10">
+        <div className="rounded-[4px] border border-stone bg-white p-6 md:p-10">
           <p className="eyebrow">10 colours available</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal">Shop by colour</h2>
+          <h2 className="mt-2 font-display text-4xl font-medium text-navy">Shop by colour</h2>
           <div className="mt-8 grid grid-cols-5 gap-2">
             {colourCategories.map((c) => (
               <Link key={c.slug} href={`/shop/colour/${c.slug}`} className="group flex flex-col items-center gap-3 text-center">
-                <span className="relative block aspect-square w-full max-w-[84px] overflow-hidden rounded-full ring-1 ring-charcoal/10 transition-transform duration-300 group-hover:scale-105">
+                <span className="relative block aspect-square w-full max-w-[84px] overflow-hidden rounded-full ring-1 ring-stone transition-transform duration-300 group-hover:scale-105">
                   <span className="absolute inset-0 flex">
                     {c.hexes.map((h) => (
                       <span key={h} className="h-full flex-1" style={{ backgroundColor: h }} />
                     ))}
                   </span>
-                  <span className="absolute inset-0 bg-gradient-to-br from-white/25 to-transparent" />
-                </span>
+                                  </span>
                 <span className="font-body text-sm font-medium text-charcoal">{c.label}</span>
               </Link>
             ))}
@@ -219,11 +250,11 @@ export default async function HomePage() {
         <SectionHeading eyebrow="Why The Sofa Hub" title="Showroom quality, without the showroom price" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
-            <div key={r.title} className="rounded-3xl bg-sand p-7">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-forest shadow-soft">
+            <div key={r.title} className="border-t-2 border-coral bg-white p-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-[3px] bg-blush text-coral-deep">
                 <Icon name={r.icon} className="h-6 w-6" />
               </span>
-              <h3 className="mt-6 font-display text-xl font-semibold text-charcoal">{r.title}</h3>
+              <h3 className="mt-6 font-display text-2xl font-semibold text-navy">{r.title}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/60">{r.desc}</p>
             </div>
           ))}
@@ -243,18 +274,18 @@ export default async function HomePage() {
           {getAllGuides().slice(0, 3).map((g) => (
             <article
               key={g.slug}
-              className="group flex flex-col rounded-3xl bg-white p-6 ring-1 ring-charcoal/10 transition-shadow hover:shadow-lift"
+              className="group flex flex-col rounded-[4px] border border-stone bg-white p-7 transition-colors hover:border-navy/30"
             >
-              <span className="eyebrow text-xs text-forest">{g.category}</span>
-              <h3 className="mt-2 font-display text-lg font-semibold text-charcoal group-hover:text-forest">
+              <span className="eyebrow">{g.category}</span>
+              <h3 className="mt-3 font-display text-2xl font-semibold leading-tight text-navy transition-colors group-hover:text-coral-deep">
                 <Link href={`/guides/${g.slug}`}>{g.title}</Link>
               </h3>
-              <p className="mt-2 line-clamp-2 font-body text-xs leading-relaxed text-charcoal/65">
+              <p className="mb-5 mt-2 line-clamp-2 font-body text-sm leading-relaxed text-graphite/70">
                 {g.description}
               </p>
-              <div className="mt-4 pt-4 border-t border-charcoal/5 flex items-center justify-between font-body text-xs text-charcoal/50">
+              <div className="mt-auto pt-5 border-t border-stone flex items-center justify-between font-body text-xs text-charcoal/50">
                 <span>{g.readingTime}</span>
-                <Link href={`/guides/${g.slug}`} className="font-semibold text-forest hover:underline">
+                <Link href={`/guides/${g.slug}`} className="font-semibold text-navy hover:text-coral-deep">
                   Read →
                 </Link>
               </div>
@@ -281,20 +312,18 @@ export default async function HomePage() {
 
       {/* CTA */}
       <section className="container-site">
-        <div className="relative overflow-hidden rounded-[2rem] bg-charcoal px-6 py-14 text-center text-linen md:px-16 md:py-20">
-          <div className="pointer-events-none absolute -bottom-24 left-1/2 w-[1100px] max-w-none -translate-x-1/2 opacity-[0.045]">
-            <SofaIllustration spec={{ design: "u-shape", arms: "round" }} colour="#FAF7F2" className="w-full" />
-          </div>
+        <div className="relative overflow-hidden rounded-[4px] bg-navy px-6 py-16 text-center text-white md:px-16 md:py-24">
           <div className="relative">
-            <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold md:text-5xl">Your new sofa is a message away</h2>
-            <p className="mx-auto mt-4 max-w-lg font-body text-lg text-linen/65">
+            <p className="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-coral">Order in minutes</p>
+            <h2 className="mx-auto mt-3 max-w-2xl font-display text-4xl font-medium md:text-6xl">Your new sofa is a message away</h2>
+            <p className="mx-auto mt-5 max-w-lg font-body text-lg text-white/70">
               Free UK delivery, no deposit, and cash on delivery. Pick a sofa and we&apos;ll handle the rest.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/shop/all" className="btn btn-light btn-lg">
+              <Link href="/shop/all" className="btn btn-primary btn-lg">
                 Shop all sofas
               </Link>
-              <a href={whatsappLink("Hi, I'd like to order a sofa.")} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-lg bg-whatsapp text-charcoal hover:brightness-95">
+              <a href={whatsappLink("Hi, I'd like to order a sofa.")} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-outline-light btn-lg">
                 <WhatsAppIcon className="h-5 w-5" />
                 Chat on WhatsApp
               </a>
@@ -320,14 +349,14 @@ function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+    <div className="mb-9 flex flex-wrap items-end justify-between gap-4 border-b border-stone pb-6 md:mb-12">
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="section-title mt-2">{title}</h2>
-        {subtitle && <p className="mt-2 font-body text-charcoal/55">{subtitle}</p>}
+        <h2 className="section-title mt-3">{title}</h2>
+        {subtitle && <p className="mt-3 font-body text-graphite/65">{subtitle}</p>}
       </div>
       {href && linkLabel && (
-        <Link href={href} className="inline-flex items-center gap-1.5 font-body text-sm font-medium text-forest hover:underline">
+        <Link href={href} className="link-arrow">
           {linkLabel}
           <Icon name="arrow" className="h-4 w-4" />
         </Link>

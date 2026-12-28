@@ -28,7 +28,7 @@ export default function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
 
   return (
     <div
-      className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sand via-stone/60 to-sand"
+      className="relative overflow-hidden rounded-[4px] bg-stone"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -44,37 +44,36 @@ export default function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
             className={`object-cover transition-opacity duration-700 ${i === active ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent" />
-      </div>
+              </div>
 
       <Link
         href={`/products/${item.href}`}
-        className="group absolute left-5 top-5 z-20 rounded-2xl bg-white/95 p-4 shadow-soft backdrop-blur transition-transform hover:-translate-y-0.5 md:left-8 md:top-8"
+        className="group absolute bottom-4 left-4 z-20 max-w-[78%] rounded-[3px] border-l-2 border-coral bg-white px-5 py-4 shadow-soft transition-colors md:bottom-7 md:left-7"
       >
-        <p className="font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-clay">Featured</p>
-        <p className="mt-0.5 font-display text-lg font-semibold text-charcoal">{item.name}</p>
-        <p className="font-body text-sm text-charcoal/60">
-          {item.label} · <span className="font-medium text-charcoal">{item.colour}</span>
+        <p className="font-body text-[10px] font-semibold uppercase tracking-[0.22em] text-coral-deep">Featured</p>
+        <p className="mt-1 font-display text-2xl font-semibold leading-tight text-navy">{item.name}</p>
+        <p className="font-body text-sm text-graphite/65">
+          {item.label} · <span className="font-medium text-graphite">{item.colour}</span>
           {item.price !== null && (
             <>
               {" "}
-              · <span className="font-semibold text-forest">{formatPrice(item.price)}</span>
+              · <span className="font-semibold text-navy">{formatPrice(item.price)}</span>
             </>
           )}
         </p>
-        <span className="mt-2 inline-flex items-center gap-1 font-body text-xs font-medium text-forest">
+        <span className="mt-2 inline-flex items-center gap-1 font-body text-xs font-semibold text-navy transition-colors group-hover:text-coral-deep">
           View sofa <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </span>
       </Link>
 
-      <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 rounded-full bg-white/95 p-1.5 shadow-soft backdrop-blur md:bottom-8 md:right-8">
+      <div className="absolute right-4 top-4 z-20 flex items-center gap-1.5 rounded-full bg-white/90 px-2 py-1.5 md:right-7 md:top-7">
         {featured.map((f, i) => (
           <button
             key={f.href}
             onClick={() => setActive(i)}
             aria-label={`Show ${f.name}`}
-            className={`h-2.5 w-2.5 rounded-full transition-all ${
-              i === active ? "w-6 bg-forest" : "bg-charcoal/25 hover:bg-charcoal/45"
+            className={`h-1.5 w-1.5 rounded-full transition-all ${
+              i === active ? "w-5 bg-coral" : "bg-navy/25 hover:bg-navy/50"
             }`}
           />
         ))}
