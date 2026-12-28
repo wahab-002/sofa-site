@@ -69,34 +69,34 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
 
   return (
     <>
-      {/* Announcement bar (Signature Coral, dismissible from the right) */}
+      {/* Announcement bar (Platinum Silver, dismissible from the right corner) */}
       {showAnnouncement && (
-        <div className="bg-coral text-white">
-          <div className="container-site relative flex h-9 items-center justify-center gap-8 px-12 font-body text-[12px] font-medium tracking-[0.02em] md:justify-between md:pl-8 md:pr-24 lg:pl-10 lg:pr-28">
+        <div className="relative bg-platinum text-navy">
+          <div className="container-site flex h-9 items-center justify-center gap-8 px-11 font-body text-[12px] font-medium tracking-[0.02em] md:justify-between md:pl-8 md:pr-14 lg:px-10">
             <div className="hidden items-center gap-8 md:flex">
               {trustPoints.slice(0, 3).map((t) => (
-                <span key={t.title} className="flex items-center gap-2 text-white">
-                  <Icon name={t.icon} className="h-3.5 w-3.5 text-white" />
+                <span key={t.title} className="flex items-center gap-2 text-navy">
+                  <Icon name={t.icon} className="h-3.5 w-3.5 text-coral" />
                   {t.title}
                 </span>
               ))}
             </div>
-            <p className="text-white md:hidden">
+            <p className="text-navy md:hidden">
               <span className="font-semibold">Free UK delivery</span> · Cash on delivery
             </p>
-            <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-white underline-offset-4 transition-colors hover:underline md:flex">
-              <WhatsAppIcon className="h-3.5 w-3.5 text-white" />
+            <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-navy underline-offset-4 transition-colors hover:text-coral-deep hover:underline md:flex">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-coral" />
               Questions? Message us
             </a>
-            <button
-              type="button"
-              onClick={dismissAnnouncement}
-              aria-label="Close announcement"
-              className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[3px] border border-white/40 text-white transition-colors hover:bg-white/15 md:right-8 lg:right-10"
-            >
-              <Icon name="close" className="h-4 w-4" />
-            </button>
           </div>
+          <button
+            type="button"
+            onClick={dismissAnnouncement}
+            aria-label="Close announcement"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center border-0 bg-transparent text-navy outline-none transition-colors hover:text-coral focus-visible:text-coral md:right-3"
+          >
+            <Icon name="close" className="h-4 w-4" />
+          </button>
         </div>
       )}
 

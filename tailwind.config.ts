@@ -30,6 +30,7 @@ const config: Config = {
         navy: { DEFAULT: brand.navy, deep: brand.navyDeep, soft: brand.navySoft },
         ivory: brand.ivory,
         porcelain: brand.ivory,
+        platinum: "#E9E9E7", // Platinum Silver (announcement bar)
         graphite: brand.graphite,
         blush: brand.blush,
         stone: brand.stone,
