@@ -22,6 +22,10 @@ const GRID: Record<Cols | "default", string> = {
 // Literal class names per breakpoint tier (base, sm, lg, xl) so Tailwind keeps them.
 const ON = ["text-navy", "sm:text-navy", "lg:text-navy", "xl:text-navy"];
 const OFF = ["text-graphite/35", "sm:text-graphite/35", "lg:text-graphite/35", "xl:text-graphite/35"];
+// Hover per tier: coral where the button is inactive, navy where it is the selected one. Important so the
+// responsive colour classes (emitted later in the stylesheet) can't override the hover colour.
+const HOVER_ON = ["hover:!text-navy", "sm:hover:!text-navy", "lg:hover:!text-navy", "xl:hover:!text-navy"];
+const HOVER_OFF = ["hover:!text-coral", "sm:hover:!text-coral", "lg:hover:!text-coral", "xl:hover:!text-coral"];
 const VISIBLE: Record<Cols, string> = {
   1: "inline-flex",
   2: "inline-flex",
@@ -58,7 +62,7 @@ function ColumnSwitcher({ choice, onChange }: { choice: Cols | null; onChange: (
       {COL_OPTIONS.map((n) => {
         const activeAt = tiers.map((t) => t === n);
         const tone = activeAt.map((on, i) => (on ? ON[i] : OFF[i])).join(" ");
-        const neverActive = !activeAt.some(Boolean);
+        const hover = activeAt.map((on, i) => (on ? HOVER_ON[i] : HOVER_OFF[i])).join(" ");
         const label = `${n} ${n === 1 ? "sofa" : "sofas"} per row`;
         return (
           <button
@@ -68,9 +72,7 @@ function ColumnSwitcher({ choice, onChange }: { choice: Cols | null; onChange: (
             aria-label={label}
             aria-pressed={choice === null ? n === 4 : choice === n}
             onClick={() => onChange(n)}
-            className={`${VISIBLE[n]} h-9 w-9 items-center justify-center rounded-[3px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral ${tone} ${
-              neverActive ? "hover:text-coral" : ""
-            }`}
+            className={`${VISIBLE[n]} h-9 w-9 cursor-pointer items-center justify-center rounded-[3px] transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral ${tone} ${hover}`}
           >
             <ColumnsIcon n={n} />
           </button>
