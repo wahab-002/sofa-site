@@ -130,11 +130,18 @@ export default async function LilyConfigPage({ params }: Props) {
       <ServerProductDescription product={product} configLabel={config.label} />
 
       <section className="container-site mt-20">
-        <div className="mb-8">
-          <p className="eyebrow">Ordering is easy</p>
-          <h2 className="section-title mt-2">Three steps to your new sofa</h2>
+        <div className="rounded-[8px] border border-stone bg-platinum/60 px-5 py-10 sm:px-8 md:px-12 md:py-14">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+            <div>
+              <p className="eyebrow">Ordering is easy</p>
+              <h2 className="section-title mt-2">Three steps to your new sofa</h2>
+            </div>
+            <p className="max-w-sm font-body text-sm leading-relaxed text-graphite/70 md:text-right">
+              No checkout and no card details. A real person confirms every order.
+            </p>
+          </div>
+          <HowToOrder compact />
         </div>
-        <HowToOrder compact />
       </section>
 
       {recommendations.length > 0 && (
