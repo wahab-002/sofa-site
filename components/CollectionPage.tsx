@@ -20,7 +20,7 @@ type Props = {
 
 export default function CollectionPage({ title, description, products, crumb, activeHref, illustration, swatch }: Props) {
   const fromPrice = products.length ? Math.min(...products.map((p) => p.from_price)) : null;
-  // Hero photo: curated style photo on style pages, otherwise a matching live product photo from this collection.
+  // Hero photo: a catalogue photo of this collection where the whole sofa is in frame (see lib/collectionHero.ts).
   const hero = collectionHeroImage(activeHref, products);
   const heroSrc = hero.src.startsWith("/shop/design/") ? `${hero.src}?v=12` : hero.src;
   void illustration;
@@ -33,43 +33,34 @@ export default function CollectionPage({ title, description, products, crumb, ac
   return (
     <>
       <section className="container-site pt-4 md:pt-6">
-        <div className="relative isolate flex min-h-[220px] overflow-hidden rounded-[24px] bg-navy ring-1 ring-navy/10 md:min-h-[300px] md:rounded-[28px]">
-          {/* The same photo, enlarged and blurred, fills the whole card edge to edge behind the sharp photo. */}
-          <Image
-            src={heroSrc}
-            alt=""
-            aria-hidden="true"
-            fill
-            priority
-            sizes="(max-width: 1320px) 100vw, 1240px"
-            className="scale-125 object-cover object-center blur-2xl brightness-[0.8]"
-          />
-
-          {/* Sharp photo, shown whole (never cropped). Desktop: a 4:3 panel on the right, full card height,
-              with its left edge feathered into the blurred backdrop. Mobile: full card width. */}
-          <div className="absolute inset-0 md:left-auto md:aspect-[4/3]">
+        {/* Rounded card: photo on top on mobile, solid Midnight Navy text panel (left) + photo (right) from md up. */}
+        <div className="flex flex-col overflow-hidden rounded-[24px] bg-navy ring-1 ring-navy/10 md:h-[320px] md:flex-row md:rounded-[28px]">
+          <div
+            className="relative order-1 w-full [aspect-ratio:var(--hero-mobile-aspect)] md:order-2 md:aspect-auto md:h-full md:w-[60%]"
+            style={{ "--hero-mobile-aspect": hero.mobileAspect } as React.CSSProperties}
+          >
             <Image
               src={heroSrc}
               alt={hero.alt}
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 420px"
-              className="object-contain object-center md:object-right md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%)]"
-              style={hero.position ? { objectPosition: hero.position } : undefined}
+              sizes="(max-width: 767px) 100vw, (max-width: 1320px) 60vw, 744px"
+              className="object-cover [object-position:var(--hero-pos-mobile)] md:[object-position:var(--hero-pos)]"
+              style={
+                {
+                  "--hero-pos": hero.position,
+                  "--hero-pos-mobile": hero.positionMobile,
+                } as React.CSSProperties
+              }
+            />
+            {/* Short navy-to-transparent blend at the seam with the text panel (desktop only). */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-[8%] bg-[linear-gradient(to_right,#151D32_0%,rgba(21,29,50,0)_100%)] md:block"
             />
           </div>
 
-          {/* Midnight Navy gradient from the text side keeps the white text readable. */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(to_right,rgba(21,29,50,0.88)_0%,rgba(21,29,50,0.72)_38%,rgba(21,29,50,0.30)_58%,rgba(21,29,50,0)_76%)] md:bg-[linear-gradient(to_right,rgba(21,29,50,0.86)_0%,rgba(21,29,50,0.66)_32%,rgba(21,29,50,0.22)_50%,rgba(21,29,50,0)_64%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,29,50,0.45)_0%,rgba(21,29,50,0)_45%)] md:hidden"
-          />
-
-          <div className="relative z-10 flex w-[62%] flex-col justify-center px-5 py-6 sm:w-[58%] sm:px-8 md:w-[50%] md:px-12 md:py-9 [&_nav]:text-white/75 [&_nav_a:hover]:text-white [&_nav_li>span]:text-white/45 [&_nav_li>span:last-child]:text-white">
+          <div className="order-2 flex w-full flex-col justify-center bg-navy px-5 py-6 sm:px-8 md:order-1 md:w-[40%] md:px-9 md:py-8 lg:px-12 [&_nav]:text-white/75 [&_nav_a:hover]:text-white [&_nav_li>span]:text-white/45 [&_nav_li>span:last-child]:text-white">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Sofas", href: "/shop/all" }, { label: crumb }]} />
             <div className="mt-3 flex items-center gap-3 md:mt-4 md:gap-4">
               {swatch && (
@@ -79,9 +70,9 @@ export default function CollectionPage({ title, description, products, crumb, ac
                   ))}
                 </span>
               )}
-              <h1 className="font-display text-[2rem] font-medium leading-[1.02] text-white [text-shadow:0_1px_12px_rgba(14,20,38,0.35)] sm:text-[2.5rem] md:text-[3.25rem]">{title}</h1>
+              <h1 className="font-display text-[2rem] font-medium leading-[1.02] text-white sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem]">{title}</h1>
             </div>
-            <p className="mt-3 max-w-md font-body text-[14px] leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(14,20,38,0.35)] md:mt-4 md:text-[16px]">{description}</p>
+            <p className="mt-3 max-w-md font-body text-[14px] leading-relaxed text-white/90 md:mt-4 md:text-[15px] lg:text-[16px]">{description}</p>
             {fromPrice !== null && (
               <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 font-body text-[13px] text-navy shadow-soft ring-1 ring-white/60 md:mt-5 md:text-sm">
                 <Icon name="tag" className="h-4 w-4 text-coral" />
