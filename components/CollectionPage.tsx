@@ -33,24 +33,43 @@ export default function CollectionPage({ title, description, products, crumb, ac
   return (
     <>
       <section className="container-site pt-4 md:pt-6">
-        <div className="relative isolate flex min-h-[200px] overflow-hidden rounded-[24px] bg-porcelain ring-1 ring-stone md:min-h-[272px] md:rounded-[28px]">
-          {/* Photo on the right, fading softly into the porcelain panel behind the text. */}
-          <div className="absolute inset-y-0 right-0 w-[58%] sm:w-[56%] md:w-[58%]">
+        <div className="relative isolate flex min-h-[220px] overflow-hidden rounded-[24px] bg-navy ring-1 ring-navy/10 md:min-h-[300px] md:rounded-[28px]">
+          {/* The same photo, enlarged and blurred, fills the whole card edge to edge behind the sharp photo. */}
+          <Image
+            src={heroSrc}
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="(max-width: 1320px) 100vw, 1240px"
+            className="scale-125 object-cover object-center blur-2xl brightness-[0.8]"
+          />
+
+          {/* Sharp photo, shown whole (never cropped). Desktop: a 4:3 panel on the right, full card height,
+              with its left edge feathered into the blurred backdrop. Mobile: full card width. */}
+          <div className="absolute inset-0 md:left-auto md:aspect-[4/3]">
             <Image
               src={heroSrc}
               alt={hero.alt}
               fill
               priority
-              sizes="(max-width: 768px) 58vw, (max-width: 1320px) 58vw, 760px"
-              className="object-cover object-[62%_center] md:object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(to_right,#F7F7F5_0%,rgba(247,247,245,0.92)_22%,rgba(247,247,245,0.45)_40%,rgba(247,247,245,0)_58%)] md:bg-[linear-gradient(to_right,#F7F7F5_0%,rgba(247,247,245,0.85)_14%,rgba(247,247,245,0.35)_30%,rgba(247,247,245,0)_46%)]"
+              sizes="(max-width: 768px) 100vw, 420px"
+              className="object-contain object-center md:object-right md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%)]"
+              style={hero.position ? { objectPosition: hero.position } : undefined}
             />
           </div>
 
-          <div className="relative z-10 flex w-[70%] flex-col justify-center px-5 py-6 sm:w-[64%] sm:px-8 md:w-[56%] md:px-12 md:py-9">
+          {/* Midnight Navy gradient from the text side keeps the white text readable. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_right,rgba(21,29,50,0.88)_0%,rgba(21,29,50,0.72)_38%,rgba(21,29,50,0.30)_58%,rgba(21,29,50,0)_76%)] md:bg-[linear-gradient(to_right,rgba(21,29,50,0.86)_0%,rgba(21,29,50,0.66)_32%,rgba(21,29,50,0.22)_50%,rgba(21,29,50,0)_64%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(21,29,50,0.45)_0%,rgba(21,29,50,0)_45%)] md:hidden"
+          />
+
+          <div className="relative z-10 flex w-[62%] flex-col justify-center px-5 py-6 sm:w-[58%] sm:px-8 md:w-[50%] md:px-12 md:py-9 [&_nav]:text-white/75 [&_nav_a:hover]:text-white [&_nav_li>span]:text-white/45 [&_nav_li>span:last-child]:text-white">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Sofas", href: "/shop/all" }, { label: crumb }]} />
             <div className="mt-3 flex items-center gap-3 md:mt-4 md:gap-4">
               {swatch && (
@@ -60,12 +79,12 @@ export default function CollectionPage({ title, description, products, crumb, ac
                   ))}
                 </span>
               )}
-              <h1 className="font-display text-[2rem] font-medium leading-[1.02] text-navy sm:text-[2.5rem] md:text-[3.25rem]">{title}</h1>
+              <h1 className="font-display text-[2rem] font-medium leading-[1.02] text-white [text-shadow:0_1px_12px_rgba(14,20,38,0.35)] sm:text-[2.5rem] md:text-[3.25rem]">{title}</h1>
             </div>
-            <p className="mt-3 max-w-md font-body text-[14px] leading-relaxed text-graphite/75 md:mt-4 md:text-[16px]">{description}</p>
+            <p className="mt-3 max-w-md font-body text-[14px] leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(14,20,38,0.35)] md:mt-4 md:text-[16px]">{description}</p>
             {fromPrice !== null && (
-              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 font-body text-[13px] text-graphite/80 ring-1 ring-stone md:mt-5 md:text-sm">
-                <Icon name="tag" className="h-4 w-4 text-clay" />
+              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 font-body text-[13px] text-navy shadow-soft ring-1 ring-white/60 md:mt-5 md:text-sm">
+                <Icon name="tag" className="h-4 w-4 text-coral" />
                 {products.length} {title.toLowerCase().includes("armchair") ? "armchairs" : "sofas"} from{" "}
                 <span className="font-semibold text-coral-deep">£{fromPrice.toLocaleString("en-GB")}</span>
               </p>
