@@ -19,10 +19,25 @@ const designLabel: Record<string, string> = {
 
 const MAX_SWATCHES = 6;
 
-export default function ProductCard({ product, index = 0 }: { product: ProductSummary; index?: number }) {
+export type CardLayout = "default" | "compact" | "row";
+
+export default function ProductCard({
+  product,
+  index = 0,
+  layout = "default",
+}: {
+  product: ProductSummary;
+  index?: number;
+  /** compact: dense 5-6 per row grids. row: single-column list (horizontal from sm up). */
+  layout?: CardLayout;
+}) {
   const defaultColour = cardColour(product, index);
   const [colour, setColour] = useState(defaultColour);
-  const extraColours = product.colours.length - MAX_SWATCHES;
+  const compact = layout === "compact";
+  const row = layout === "row";
+  const maxSwatches = compact ? 4 : MAX_SWATCHES;
+  const extraColours = product.colours.length - maxSwatches;
+  const swatch = compact ? "h-3.5 w-3.5" : "h-4 w-4";
 
   return (
     <Link
@@ -44,15 +59,15 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
                       ? "/products/harrison-sofa/3-2-set"
                       : `/products/${product.slug}`)
       }
-      className="group flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white transition-[border-color,box-shadow] duration-500 hover:border-navy/25 hover:shadow-lift"
+      className={`group flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white transition-[border-color,box-shadow] duration-500 hover:border-navy/25 hover:shadow-lift ${row ? "sm:flex-row" : ""}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
+      <div className={`relative aspect-[4/3] flex-shrink-0 overflow-hidden bg-ivory ${row ? "sm:w-[52%]" : ""}`}>
         {product.image ? (
           <Image
             src={product.image.url}
             alt={product.image.alt ?? product.name}
             fill
-            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            sizes={row ? "(max-width: 640px) 100vw, 560px" : compact ? "(max-width: 768px) 50vw, 240px" : "(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"}
             className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
         ) : product.photo_coming_soon ? (
@@ -83,20 +98,20 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 md:p-6">
+      <div className={`flex min-w-0 flex-1 flex-col ${compact ? "p-3.5 md:p-4" : row ? "p-5 sm:justify-center sm:p-8 lg:p-10" : "p-4 md:p-6"}`}>
         {product.colours.length <= 1 ? (
           <p className="mb-3 flex h-4 items-center gap-1.5 font-body text-xs text-charcoal/50">
-            <span className="h-4 w-4 flex-shrink-0 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: colour }} />
+            <span className={`${swatch} flex-shrink-0 rounded-full ring-1 ring-charcoal/15`} style={{ backgroundColor: colour }} />
             <span className="truncate">{(product.colours[0]?.name ?? "Colour").replace(/\s*\(.*\)/, "")} only</span>
           </p>
         ) : (
           <div className="mb-3 flex h-4 items-center gap-1.5" onMouseLeave={() => setColour(defaultColour)}>
-            {product.colours.slice(0, MAX_SWATCHES).map((c) => (
+            {product.colours.slice(0, maxSwatches).map((c) => (
               <span
                 key={c.name}
                 title={c.name}
                 onMouseEnter={() => setColour(c.hex_code)}
-                className={`h-4 w-4 rounded-full ring-1 ring-charcoal/15 transition-transform hover:scale-125 ${
+                className={`${swatch} flex-shrink-0 rounded-full ring-1 ring-charcoal/15 transition-transform hover:scale-125 ${
                   !product.image && colour === c.hex_code ? "ring-2 ring-charcoal/60 ring-offset-1" : ""
                 }`}
                 style={swatchStyle(c)}
@@ -106,18 +121,19 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
           </div>
         )}
 
-        <h3 className="font-display text-xl font-semibold leading-tight text-navy transition-colors group-hover:text-coral-deep md:text-2xl">{product.name}</h3>
-        <p className="mt-1 line-clamp-1 font-body text-[13px] text-graphite/60 md:text-sm">{product.tagline}</p>
+        <h3 className={`font-display font-semibold leading-tight text-navy transition-colors group-hover:text-coral-deep ${compact ? "text-lg md:text-xl" : row ? "text-2xl md:text-[2rem]" : "text-xl md:text-2xl"}`}>{product.name}</h3>
+        <p className={`mt-1 font-body text-graphite/60 ${compact ? "line-clamp-1 text-xs" : row ? "line-clamp-2 text-sm md:text-[15px]" : "line-clamp-1 text-[13px] md:text-sm"}`}>{product.tagline}</p>
 
-        <div className="mt-auto flex items-end justify-between gap-2 border-t border-stone pt-4 mt-4">
+        {!row && <div aria-hidden="true" className={`flex-1 ${compact ? "min-h-3" : "min-h-4"}`} />}
+        <div className={`flex flex-wrap items-end justify-between gap-x-2 gap-y-2 border-t border-stone ${compact ? "pt-3" : "pt-4"} ${row ? "mt-4 sm:mt-6" : ""}`}>
           <div>
             <p className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-graphite/50">{product.price_label ?? "From"}</p>
-            <p className="price mt-1 text-2xl leading-none md:text-[1.75rem]">{formatPrice(product.from_price)}</p>
+            <p className={`price mt-1 leading-none ${compact ? "text-xl md:text-[1.4rem]" : row ? "text-[1.75rem] md:text-[2rem]" : "text-2xl md:text-[1.75rem]"}`}>{formatPrice(product.from_price)}</p>
           </div>
           {product.set_price && product.set_price !== product.from_price && (
             <p className="text-right font-body text-[11px] leading-tight text-graphite/60">
               3+2 set
-              <span className="price-sale mt-1 block text-lg leading-none">{formatPrice(product.set_price)}</span>
+              <span className={`price-sale mt-1 block leading-none ${compact ? "text-base" : "text-lg"}`}>{formatPrice(product.set_price)}</span>
             </p>
           )}
         </div>
