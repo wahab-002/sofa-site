@@ -79,7 +79,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
                   {t.title === "Order on WhatsApp" ? (
                     <WhatsAppIcon className="h-4 w-4 flex-shrink-0 text-coral" />
                   ) : (
-                    <Icon name={t.icon} className="h-4 w-4 flex-shrink-0 text-coral" />
+                    <Icon name={t.icon} className="h-[22px] w-[22px] flex-shrink-0 text-coral" strokeWidth={1.8} />
                   )}
                   {t.title}
                 </span>
