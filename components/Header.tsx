@@ -72,8 +72,8 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
       {/* Announcement bar (Platinum Silver, dismissible from the right corner) */}
       {showAnnouncement && (
         <div className="relative bg-platinum text-navy">
-          <div className="container-site flex h-9 items-center justify-center gap-8 px-11 font-body text-[12px] font-medium tracking-[0.02em] md:justify-between md:pl-8 md:pr-14 lg:px-10">
-            <div className="hidden items-center gap-8 md:flex">
+          <div className="container-site flex h-9 items-center justify-center gap-8 px-11 font-body text-[12px] font-medium tracking-[0.02em] md:px-14">
+            <div className="hidden items-center justify-center gap-10 md:flex">
               {trustPoints.slice(0, 3).map((t) => (
                 <span key={t.title} className="flex items-center gap-2 text-navy">
                   <Icon name={t.icon} className="h-3.5 w-3.5 text-coral" />
@@ -84,10 +84,6 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             <p className="text-navy md:hidden">
               <span className="font-semibold">Free UK delivery</span> · Cash on delivery
             </p>
-            <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="hidden items-center gap-1.5 text-navy underline-offset-4 transition-colors hover:text-coral-deep hover:underline md:flex">
-              <WhatsAppIcon className="h-3.5 w-3.5 text-coral" />
-              Questions? Message us
-            </a>
           </div>
           <button
             type="button"
