@@ -140,6 +140,11 @@ export const colourCategories = [
   { slug: "navy-sofas", label: "Navy", hex: "#1E3A5F", hexes: ["#1E3A5F"] },
   { slug: "black-sofas", label: "Black", hex: "#1A1A1A", hexes: ["#1A1A1A"] },
   { slug: "brown-sofas", label: "Brown", hex: "#6B3A2A", hexes: ["#6B3A2A", "#3D1C02"] },
+  { slug: "beige-sofas", label: "Beige", hex: "#C9B99A", hexes: ["#C9B99A", "#C4A882"] },
+  { slug: "green-sofas", label: "Green", hex: "#4A5240", hexes: ["#4A5240"] },
+  { slug: "burgundy-sofas", label: "Burgundy", hex: "#6B2D3C", hexes: ["#6B2D3C"] },
+  { slug: "pink-sofas", label: "Pink", hex: "#C9A0A8", hexes: ["#C9A0A8"] },
+  { slug: "orange-sofas", label: "Orange", hex: "#D4774A", hexes: ["#D4774A"] },
 ];
 
 export const trustPoints = [

@@ -809,6 +809,11 @@ export function localProductsByColour(colourSlug: string): ProductSummary[] {
     "navy-sofas": ["Navy"],
     "black-sofas": ["Black"],
     "brown-sofas": ["Brown", "Chocolate", "Tan"],
+    "beige-sofas": ["Beige", "Beige & Brown"],
+    "green-sofas": ["Olive", "Green"],
+    "burgundy-sofas": ["Burgundy"],
+    "pink-sofas": ["Pink"],
+    "orange-sofas": ["Orange"],
   };
   const names = colourMap[colourSlug] || [];
   if (!names.length) return [];

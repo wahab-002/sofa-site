@@ -62,6 +62,11 @@ const COLOUR_FAMILIES: Record<string, string[]> = {
   "navy-sofas": ["Navy", "Blue"],
   "black-sofas": ["Black"],
   "brown-sofas": ["Brown", "Chocolate", "Tan"],
+  "beige-sofas": ["Beige", "Beige & Brown"],
+  "green-sofas": ["Olive", "Green"],
+  "burgundy-sofas": ["Burgundy"],
+  "pink-sofas": ["Pink"],
+  "orange-sofas": ["Orange"],
 };
 
 const CONFIG_LABELS: Record<string, string> = Object.fromEntries(SOFA_CONFIGS.map((c) => [c.id, c.variantLabel]));

@@ -64,6 +64,7 @@ const COLOUR_SLUG_TO_FILE: Record<string, string> = {
   "brown-sofas": "beige-brown",
   "grey-sofas": "grey-black",
   "black-sofas": "grey-black",
+  "beige-sofas": "beige-brown",
 };
 
 export function dinoColourFileForSlug(colourSlug?: string): string {

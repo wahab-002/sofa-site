@@ -70,6 +70,9 @@ const COLOUR_SLUG_TO_FILE: Record<string, string> = {
   "navy-sofas": "navy",
   "black-sofas": "black",
   "brown-sofas": "brown",
+  "green-sofas": "green",
+  "burgundy-sofas": "burgundy",
+  "pink-sofas": "pink",
 };
 
 export function atalianColourFileForSlug(colourSlug?: string): string {

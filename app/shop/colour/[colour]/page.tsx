@@ -12,6 +12,11 @@ const colourMeta: Record<string, { title: string; description: string; hex: stri
   "navy-sofas":  { title: "Navy Sofas UK",  description: "Deep navy blue sofas at the UK's best prices. Free delivery, cash on delivery.", hex: "#1E3A5F" },
   "black-sofas": { title: "Black Sofas UK", description: "Classic black sofas. Honest prices, free UK delivery.", hex: "#1A1A1A" },
   "brown-sofas": { title: "Brown Sofas UK", description: "Warm brown and tan sofas. Great prices, free UK delivery.", hex: "#6B3A2A" },
+  "beige-sofas": { title: "Beige Sofas UK", description: "Soft beige and stone-toned sofas at honest prices. Free UK delivery, cash on delivery.", hex: "#C9B99A" },
+  "green-sofas": { title: "Green Sofas UK", description: "Olive and deep green sofas at honest prices. Free UK delivery, cash on delivery.", hex: "#4A5240" },
+  "burgundy-sofas": { title: "Burgundy Sofas UK", description: "Rich burgundy sofas at honest prices. Free UK delivery, cash on delivery.", hex: "#6B2D3C" },
+  "pink-sofas": { title: "Pink Sofas UK", description: "Dusky pink sofas at honest prices. Free UK delivery, cash on delivery.", hex: "#C9A0A8" },
+  "orange-sofas": { title: "Orange Sofas UK", description: "Warm burnt orange sofas at honest prices. Free UK delivery, cash on delivery.", hex: "#D4774A" },
 };
 
 type Props = { params: { colour: string } };

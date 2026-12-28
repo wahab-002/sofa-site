@@ -64,6 +64,7 @@ const COLOUR_SLUG_TO_FILE: Record<string, string> = {
   "cream-sofas": "beige",
   "black-sofas": "black",
   "navy-sofas": "blue",
+  "beige-sofas": "beige",
 };
 
 export function lilyColourFileForSlug(colourSlug?: string): string {
