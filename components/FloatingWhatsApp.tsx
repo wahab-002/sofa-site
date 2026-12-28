@@ -15,11 +15,13 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="nofollow noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-whatsapp p-3.5 text-white shadow-lift transition-transform hover:scale-105 md:bottom-8 md:right-8"
+      className="group fixed bottom-5 right-5 z-40 flex h-14 items-center rounded-full bg-whatsapp text-white shadow-lift md:bottom-8 md:right-8"
     >
-      <WhatsAppIcon className="h-7 w-7" />
-      <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-body text-sm font-semibold transition-all duration-300 group-hover:max-w-[160px] group-hover:pr-1 md:block">
-        Chat with us
+      <span aria-hidden="true" className="hidden max-w-0 overflow-hidden transition-[max-width] duration-300 ease-out group-hover:max-w-[200px] motion-reduce:transition-none md:block">
+        <span className="block whitespace-nowrap pl-5 font-body text-sm font-semibold">Chat with us</span>
+      </span>
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center">
+        <WhatsAppIcon className="h-7 w-7" />
       </span>
     </a>
   );

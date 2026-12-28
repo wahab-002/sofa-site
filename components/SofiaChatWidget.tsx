@@ -433,24 +433,29 @@ export default function SofiaChatWidget() {
         <button
           type="button"
           onClick={() => onOpenChange(true)}
-          className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white shadow-lift ring-1 ring-white/10 transition hover:bg-navy-soft hover:ring-coral focus:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 ${launcherPosition}`}
+          className={`group fixed z-40 flex h-14 items-center rounded-full bg-coral text-navy shadow-[0_10px_30px_-8px_rgba(255,89,79,0.65),0_4px_12px_-2px_rgba(21,29,50,0.18)] ring-1 ring-inset ring-white/25 transition-[background-color,box-shadow] duration-300 hover:bg-coral-deep hover:shadow-[0_14px_36px_-8px_rgba(255,89,79,0.8),0_6px_16px_-2px_rgba(21,29,50,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 ${launcherPosition}`}
           aria-label="Open chat with Sofia"
         >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-            <path d="M8 9h8M8 12.5h5" stroke="#FF594F" strokeWidth="1.8" />
-          </svg>
-          <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-navy bg-coral" aria-hidden="true" />
+          <span aria-hidden="true" className="hidden max-w-0 overflow-hidden transition-[max-width] duration-300 ease-out group-hover:max-w-[200px] motion-reduce:transition-none md:block">
+            <span className="block whitespace-nowrap pl-5 font-body text-sm font-semibold">Chat with Sofia</span>
+          </span>
+          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center" aria-hidden="true">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-7 w-7"
+            >
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+              <path d="M8 9h8M8 12.5h5" />
+            </svg>
+            <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-coral bg-navy transition-colors duration-300 group-hover:border-coral-deep" />
+          </span>
         </button>
       )}
 
