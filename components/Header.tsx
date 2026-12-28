@@ -110,22 +110,28 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
 
           <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 lg:flex xl:gap-1">
             <div className="flex" onMouseEnter={openMega} onMouseLeave={closeMega}>
-              <button
-                onClick={() => setMegaOpen((v) => !v)}
+              <Link
+                href="/shop/all"
+                onClick={() => {
+                  if (timeoutRef.current) clearTimeout(timeoutRef.current);
+                  setMegaOpen(false);
+                }}
+                onFocus={openMega}
+                aria-haspopup="true"
                 aria-expanded={megaOpen}
-                className={`relative flex items-center gap-1 px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 xl:px-4 ${
-                  megaOpen ? "text-white after:scale-x-100" : "after:scale-x-0 hover:text-coral"
+                className={`relative flex items-center gap-1 px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 xl:px-4 ${
+                  megaOpen || pathname === "/shop/all" ? "text-white after:scale-x-100" : "after:scale-x-0"
                 }`}
               >
                 Shop Sofas
                 <Icon name="chevron" className={`h-4 w-4 transition-transform ${megaOpen ? "rotate-180" : ""}`} />
-              </button>
+              </Link>
             </div>
             {quickLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`relative flex items-center px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-coral xl:px-4 ${
+                className={`relative flex items-center px-3 transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 xl:px-4 ${
                   pathname === l.href ? "text-white after:scale-x-100" : "after:scale-x-0"
                 }`}
               >
@@ -134,8 +140,13 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Link href="/contact" className="hidden px-3 font-body text-sm font-medium text-white/75 transition-colors hover:text-coral md:block lg:hidden xl:block">
+          <div className="flex h-full items-center gap-2">
+            <Link
+              href="/contact"
+              className={`relative hidden h-full items-center px-3 font-body text-[14px] font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 md:flex lg:hidden xl:flex ${
+                pathname === "/contact" ? "text-white after:scale-x-100" : "text-white/80 after:scale-x-0"
+              }`}
+            >
               Contact
             </Link>
             <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex">
