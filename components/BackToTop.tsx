@@ -5,7 +5,7 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="group absolute right-6 top-[-3rem] z-[2] flex h-28 w-28 cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-navy text-center text-coral transition-colors md:right-8"
+      className="group absolute right-6 top-[-3rem] z-[2] flex h-28 w-28 cursor-pointer flex-col items-center justify-center rounded-full border-0 bg-navy text-center text-white transition-colors md:right-8"
       aria-label="Back to top"
     >
       <svg
@@ -23,7 +23,7 @@ export default function BackToTop() {
           r="13"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="fill-transparent transition-colors duration-200 group-hover:fill-coral group-focus-visible:fill-coral"
+          className="fill-transparent transition-colors duration-200 group-hover:fill-white group-focus-visible:fill-white"
         />
         <path
           d="M14 19V9M14 9L9.5 13.25M14 9L18.5 13.25"
@@ -34,7 +34,7 @@ export default function BackToTop() {
           className="transition-colors duration-200 group-hover:stroke-navy group-focus-visible:stroke-navy"
         />
       </svg>
-      <span className="mt-1.5 font-body text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.12em] text-coral">
+      <span className="mt-1.5 font-body text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.12em] text-white">
         Back to top
       </span>
     </button>
