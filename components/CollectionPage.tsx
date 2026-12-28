@@ -97,41 +97,51 @@ export default function CollectionPage({ title, description, products, crumb, ac
       </section>
 
       <section className="container-site mt-16">
-        <div className="rounded-[4px] bg-white p-6 ring-1 ring-stone md:p-8">
-          <p className="eyebrow">Shop by size</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {sizeCategories.map((s) => {
-              const href = `/shop/size/${s.slug}`;
-              return (
-                <Link
-                  key={s.slug}
-                  href={href}
-                  className={`rounded-[3px] px-4 py-2 font-body text-sm ${
-                    href === activeHref ? "bg-navy text-white" : "bg-sand text-charcoal hover:bg-stone"
-                  }`}
-                >
-                  {s.label}
-                </Link>
-              );
-            })}
+        <div className="grid overflow-hidden rounded-[6px] border border-stone bg-white md:grid-cols-2">
+          <div className="p-6 md:p-10">
+            <p className="eyebrow">Shop by size</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold text-navy md:text-3xl">Find the right fit</h2>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {sizeCategories.map((s) => {
+                const href = `/shop/size/${s.slug}`;
+                return (
+                  <Link
+                    key={s.slug}
+                    href={href}
+                    className={`flex items-center gap-2 rounded-[3px] border px-4 py-2 font-body text-sm transition-colors ${
+                      href === activeHref
+                        ? "border-navy bg-navy text-white"
+                        : "border-stone bg-white text-navy hover:border-coral hover:text-coral-deep"
+                    }`}
+                  >
+                    {s.label}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-          <p className="eyebrow mt-6">Shop by colour</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {colourCategories.map((c) => {
-              const href = `/shop/colour/${c.slug}`;
-              return (
-                <Link
-                  key={c.slug}
-                  href={href}
-                  className={`flex items-center gap-2 rounded-[3px] px-3 py-2 font-body text-sm ${
-                    href === activeHref ? "bg-navy text-white" : "bg-sand text-charcoal hover:bg-stone"
-                  }`}
-                >
-                  <span className="h-4 w-4 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex }} />
-                  {c.label}
-                </Link>
-              );
-            })}
+          <div className="border-t border-stone p-6 md:border-l md:border-t-0 md:p-10">
+            <p className="eyebrow">Shop by colour</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold text-navy md:text-3xl">Match your room</h2>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {colourCategories.map((c) => {
+                const href = `/shop/colour/${c.slug}`;
+                return (
+                  <Link
+                    key={c.slug}
+                    href={href}
+                    className={`flex items-center gap-2 rounded-[3px] border px-4 py-2 font-body text-sm transition-colors ${
+                      href === activeHref
+                        ? "border-navy bg-navy text-white"
+                        : "border-stone bg-white text-navy hover:border-coral hover:text-coral-deep"
+                    }`}
+                  >
+                    <span className="h-4 w-4 flex-shrink-0 rounded-full ring-1 ring-charcoal/15" style={{ backgroundColor: c.hex }} />
+                    {c.label}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
