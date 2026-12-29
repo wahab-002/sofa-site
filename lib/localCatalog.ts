@@ -140,6 +140,7 @@ const seeds: Seed[] = [
       created_at: "2026-01-02",
     },
     variants: variants("local-oakland", [
+      { label: "Armchair", seats: 1, price: 299, order: 0 },
       { label: "2 Seater", seats: 2, price: 409, order: 1 },
       { label: "3 Seater", seats: 3, price: 589, order: 2 },
       { label: "3+2 Set", seats: 5, price: 899, order: 3 },
