@@ -109,6 +109,14 @@ body {
   .card {
     @apply rounded-[4px] border border-stone bg-white;
   }
+  /* Uniform card standard (every card on the site).
+     card-hover: clickable cards only, same as ProductCard. Non-clickable cards get no hover. */
+  .card-hover {
+    @apply transition-[border-color,box-shadow] duration-500 hover:border-navy/25 hover:shadow-lift;
+  }
+  .icon-chip {
+    @apply flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] bg-blush text-coral;
+  }
   .badge {
     @apply inline-flex items-center rounded-[2px] px-2 py-1 font-body text-[10px] font-semibold uppercase tracking-[0.14em];
   }

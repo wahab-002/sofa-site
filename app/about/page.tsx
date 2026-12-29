@@ -75,8 +75,8 @@ export default async function AboutPage() {
         <h2 className="section-title mt-2 max-w-xl">Simple, honest and easy</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {values.map((v) => (
-            <div key={v.title} className="rounded-3xl bg-sand p-7">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-forest shadow-soft">
+            <div key={v.title} className="card p-7">
+              <span className="icon-chip">
                 <Icon name={v.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-6 font-display text-xl font-semibold text-charcoal">{v.title}</h3>

@@ -42,9 +42,9 @@ export default function AccountClient() {
           <Link
             key={t.href}
             href={t.href}
-            className="group flex items-center gap-4 rounded-[4px] border border-stone bg-white p-5 transition-colors hover:border-navy/30"
+            className="card card-hover group flex items-center gap-4 p-5"
           >
-            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blush text-coral">
+            <span className="icon-chip">
               <Icon name={t.icon} className="h-6 w-6" strokeWidth={1.6} />
             </span>
             <span className="min-w-0 flex-1">
@@ -58,9 +58,9 @@ export default function AccountClient() {
           href={whatsappLink("Hi The Sofa Hub, I have a question.")}
           target="_blank"
           rel="nofollow noopener noreferrer"
-          className="group flex items-center gap-4 rounded-[4px] border border-stone bg-white p-5 transition-colors hover:border-navy/30"
+          className="card card-hover group flex items-center gap-4 p-5"
         >
-          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-whatsapp/10 text-whatsapp">
+          <span className="icon-chip">
             <WhatsAppIcon className="h-6 w-6" />
           </span>
           <span className="min-w-0 flex-1">
@@ -86,10 +86,10 @@ export default function AccountClient() {
           <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {recent.map((r) => (
               <li key={r.slug}>
-                <Link href={r.href} className="group flex h-full flex-col overflow-hidden rounded-[4px] border border-stone bg-white">
+                <Link href={r.href} className="card card-hover group flex h-full flex-col overflow-hidden">
                   <span className="relative block aspect-[4/3] overflow-hidden bg-ivory">
                     {r.image ? (
-                      <Image src={r.image} alt={r.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      <Image src={r.image} alt={r.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
                     ) : (
                       <span className="flex h-full w-full items-center justify-center text-navy/30">
                         <Icon name="sofa" className="h-10 w-10" />

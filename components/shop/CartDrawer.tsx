@@ -67,7 +67,7 @@ export default function CartDrawer() {
 
         {cart.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blush text-coral">
+            <span className="icon-chip">
               <Icon name="bag" className="h-8 w-8" strokeWidth={1.5} />
             </span>
             <p className="mt-5 font-display text-2xl font-semibold text-navy">Your basket is empty</p>

@@ -19,7 +19,7 @@ export default function CartClient() {
         <div className="mt-10 h-40" aria-hidden="true" />
       ) : cart.length === 0 ? (
         <div className="mt-10 flex flex-col items-center rounded-[4px] border border-stone bg-white px-6 py-14 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blush text-coral">
+          <span className="icon-chip">
             <Icon name="bag" className="h-8 w-8" strokeWidth={1.5} />
           </span>
           <h2 className="mt-5 font-display text-3xl font-semibold text-navy">Your basket is empty</h2>
@@ -53,7 +53,7 @@ export default function CartClient() {
             </div>
           </div>
 
-          <aside className="h-fit rounded-[4px] bg-white p-5 ring-1 ring-stone md:p-6 lg:sticky lg:top-28">
+          <aside className="card h-fit p-5 md:p-6 lg:sticky lg:top-28">
             <h2 className="font-display text-2xl font-semibold text-navy">Order summary</h2>
             <dl className="mt-4 space-y-2 border-t border-stone pt-4 font-body text-sm text-graphite/70">
               <div className="flex justify-between">

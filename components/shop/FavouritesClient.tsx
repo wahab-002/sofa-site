@@ -25,7 +25,7 @@ export default function FavouritesClient() {
         <div className="mt-10 h-40" aria-hidden="true" />
       ) : favourites.length === 0 ? (
         <div className="mt-10 flex flex-col items-center rounded-[4px] border border-stone bg-white px-6 py-14 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blush text-coral">
+          <span className="icon-chip">
             <Icon name="heart" className="h-8 w-8" strokeWidth={1.5} />
           </span>
           <h2 className="mt-5 font-display text-3xl font-semibold text-navy">No favourites yet</h2>
@@ -39,10 +39,10 @@ export default function FavouritesClient() {
       ) : (
         <ul className="mt-8 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {favourites.map((f) => (
-            <li key={f.slug} className="group relative flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white">
+            <li key={f.slug} className="card card-hover group relative flex flex-col overflow-hidden">
               <Link href={f.href} className="relative block aspect-[4/3] overflow-hidden bg-ivory">
                 {f.image ? (
-                  <Image src={f.image} alt={f.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <Image src={f.image} alt={f.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center text-navy/30">
                     <Icon name="sofa" className="h-12 w-12" />

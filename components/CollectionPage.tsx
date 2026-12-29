@@ -184,14 +184,10 @@ export default function CollectionPage({ title, description, products, crumb, ac
             ].map((card) => (
               <li
                 key={card.heading}
-                className="group relative overflow-hidden rounded-[6px] border border-stone bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-navy/15 hover:shadow-lift md:p-8"
+                className="card relative p-7 md:p-8"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-coral transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-coral/20 bg-blush/60 text-coral transition-colors duration-300 ease-out group-hover:border-coral group-hover:bg-coral group-hover:text-white">
-                  <Icon name={card.icon} className="h-[26px] w-[26px]" strokeWidth={1.7} />
+                <span className="icon-chip">
+                  <Icon name={card.icon} className="h-[26px] w-[26px]" strokeWidth={1.6} />
                 </span>
                 <h3 className="mt-7 font-display text-[1.65rem] font-semibold leading-tight text-navy">{card.heading}</h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-graphite/70">

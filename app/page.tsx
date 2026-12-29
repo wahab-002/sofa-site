@@ -208,10 +208,10 @@ export default async function HomePage() {
               <Link
                 key={s.slug}
                 href={`/shop/size/${s.slug}`}
-                className="group flex flex-col items-center rounded-[3px] border border-stone bg-ivory px-1 py-5 text-center text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white"
+                className="card card-hover group flex flex-col items-center px-1 py-5 text-center text-navy"
               >
                 <span className="font-display text-[2.6rem] font-semibold leading-none">{s.seats}</span>
-                <span className="mt-1 font-body text-xs text-graphite/60 group-hover:text-white/70">
+                <span className="mt-1 font-body text-xs text-graphite/60">
                   {s.slug === "armchair" ? "armchair" : "seater"}
                 </span>
               </Link>
@@ -250,8 +250,8 @@ export default async function HomePage() {
         <SectionHeading eyebrow="Why The Sofa Hub" title="Showroom quality, without the showroom price" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
-            <div key={r.title} className="border-t-2 border-coral bg-white p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-[3px] bg-blush text-coral-deep">
+            <div key={r.title} className="card p-7">
+              <span className="icon-chip">
                 <Icon name={r.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-6 font-display text-2xl font-semibold text-navy">{r.title}</h3>
@@ -274,7 +274,7 @@ export default async function HomePage() {
           {getAllGuides().slice(0, 3).map((g) => (
             <article
               key={g.slug}
-              className="group flex flex-col rounded-[4px] border border-stone bg-white p-7 transition-colors hover:border-navy/30"
+              className="card card-hover group flex flex-col p-7"
             >
               <span className="eyebrow">{g.category}</span>
               <h3 className="mt-3 font-display text-2xl font-semibold leading-tight text-navy transition-colors group-hover:text-coral-deep">

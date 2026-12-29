@@ -34,9 +34,9 @@ export default function ContactPage() {
                 href={whatsappLink(t.message)}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-stone transition-all hover:shadow-soft hover:ring-charcoal/15"
+                className="card card-hover group flex items-center gap-4 p-4"
               >
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-sand text-forest">
+                <span className="icon-chip">
                   <Icon name={t.icon} className="h-5 w-5" />
                 </span>
                 <span className="flex-1 font-body text-sm font-semibold text-charcoal">{t.title}</span>

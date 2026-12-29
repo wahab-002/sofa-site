@@ -135,7 +135,7 @@ export default async function HarrisonConfigPage({ params }: Props) {
       <ServerProductDescription product={product} configLabel={config.label} />
 
       <section className="container-site mt-20">
-        <div className="rounded-[8px] border border-stone bg-platinum/60 px-5 py-10 sm:px-8 md:px-12 md:py-14">
+        <div className="card px-5 py-10 sm:px-8 md:px-12 md:py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
             <div>
               <p className="eyebrow">Ordering is easy</p>

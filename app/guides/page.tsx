@@ -45,7 +45,7 @@ export default function GuidesPage() {
         {guides.map((g) => (
           <article
             key={g.slug}
-            className="group flex flex-col overflow-hidden rounded-[4px] bg-white ring-1 ring-stone transition-shadow hover:shadow-lift"
+            className="card card-hover group flex flex-col overflow-hidden"
           >
             <div className="relative aspect-[16/10] w-full bg-sand">
               <Image
@@ -53,7 +53,7 @@ export default function GuidesPage() {
                 alt={g.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
               <span className="absolute left-4 top-4 rounded-full bg-navy/80 px-3 py-1 font-body text-xs font-semibold text-linen backdrop-blur">
                 {g.category}
@@ -67,7 +67,7 @@ export default function GuidesPage() {
                 <span>Updated Oct 2026</span>
               </div>
 
-              <h2 className="mt-3 font-display text-xl font-semibold leading-snug text-charcoal transition-colors group-hover:text-forest">
+              <h2 className="mt-3 font-display text-xl font-semibold leading-snug text-navy transition-colors group-hover:text-coral-deep">
                 <Link href={`/guides/${g.slug}`}>{g.title}</Link>
               </h2>
 

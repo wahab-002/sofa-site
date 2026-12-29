@@ -10,7 +10,7 @@ export default function DesignTiles() {
         <Link
           key={d.slug}
           href={`/shop/${d.slug}`}
-          className="group flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white transition-colors duration-500 hover:border-navy/25"
+          className="card card-hover group flex flex-col overflow-hidden"
         >
           <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
             <Image
@@ -18,7 +18,7 @@ export default function DesignTiles() {
               alt={d.label}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover object-center transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               priority={i < 3}
             />
           </div>
@@ -33,7 +33,7 @@ export default function DesignTiles() {
               </h3>
               <p className="mt-1 font-body text-sm text-graphite/60">{d.desc}</p>
             </div>
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[3px] border border-navy/15 text-navy transition-all duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-white">
+            <span className="icon-chip">
               <Icon name="arrow" className="h-4 w-4" />
             </span>
           </div>

@@ -337,8 +337,8 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                 { icon: "cash", label: "Cash on delivery" },
                 { icon: "shield", label: "No deposit" },
               ].map((t) => (
-                <span key={t.label} className="flex flex-col items-center gap-1.5 rounded-xl bg-ivory px-2 py-2.5">
-                  <Icon name={t.icon} className="h-5 w-5 text-forest" />
+                <span key={t.label} className="flex flex-col items-center gap-1.5 rounded-[4px] border border-stone bg-white px-2 py-2.5">
+                  <Icon name={t.icon} className="h-5 w-5 text-coral" />
                   {t.label}
                 </span>
               ))}

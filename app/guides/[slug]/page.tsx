@@ -145,7 +145,7 @@ export default function GuideDetailPage({ params }: Props) {
               </h2>
               <div className="mt-6 space-y-4">
                 {guide.faqs.map((faq, i) => (
-                  <div key={i} className="rounded-2xl bg-white p-5 ring-1 ring-stone">
+                  <div key={i} className="card p-5">
                     <h3 className="font-display text-base font-semibold text-charcoal">
                       {faq.question}
                     </h3>
@@ -168,7 +168,7 @@ export default function GuideDetailPage({ params }: Props) {
             </h3>
             <div className="mt-4 space-y-4">
               {guide.relatedProducts.map((p) => (
-                <div key={p.href} className="rounded-2xl bg-ivory p-4">
+                <div key={p.href} className="card p-4">
                   <Link
                     href={p.href}
                     className="font-display text-sm font-semibold text-charcoal hover:text-forest"
@@ -181,7 +181,7 @@ export default function GuideDetailPage({ params }: Props) {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-forest/5 p-6 ring-1 ring-forest/20">
+          <div className="card p-6">
             <span className="eyebrow text-forest">Need Help Choosing?</span>
             <h3 className="mt-1 font-display text-lg font-semibold text-charcoal">
               Ask Our Experts

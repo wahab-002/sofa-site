@@ -14,9 +14,9 @@ export default function ProductCraftsmanship({
   return (
     <div className="mt-8 space-y-4 font-body">
       {hasSpecs && product && (
-        <div className="rounded-2xl border border-stone bg-white p-5">
-          <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
-            <Icon name="check" className="h-4 w-4 text-forest" />
+        <div className="card p-5">
+          <h3 className="flex items-center gap-3 font-display text-base font-semibold text-charcoal">
+            <span className="icon-chip"><Icon name="check" className="h-5 w-5" /></span>
             {productName} materials &amp; construction
           </h3>
           <div className="mt-3">
@@ -25,9 +25,9 @@ export default function ProductCraftsmanship({
         </div>
       )}
 
-      <div className="rounded-2xl border border-stone bg-white p-5">
-        <h3 className="flex items-center gap-2 font-display text-base font-semibold text-charcoal">
-          <Icon name="truck" className="h-4 w-4 text-forest" />
+      <div className="card p-5">
+        <h3 className="flex items-center gap-3 font-display text-base font-semibold text-charcoal">
+          <span className="icon-chip"><Icon name="truck" className="h-5 w-5" /></span>
           Delivery
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
