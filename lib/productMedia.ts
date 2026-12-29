@@ -8,6 +8,7 @@ import {
   VERONA_DEFAULT_STYLE,
   VERONA_STYLES,
   veronaPhoto,
+  veronaPhotoExists,
 } from "./verona";
 
 export type BackStyle = {
@@ -66,7 +67,7 @@ export const productMedia: Record<string, ProductMedia> = {
     cardImage: veronaPhoto(VERONA_DEFAULT_STYLE, VERONA_DEFAULT_CONFIG, "grey"),
     photos: VERONA_STYLES.flatMap((style) =>
       VERONA_CONFIGS.flatMap((cfg) =>
-        VERONA_COLOURS.map((c) => ({
+        VERONA_COLOURS.filter((c) => veronaPhotoExists(style.id, c.file)).map((c) => ({
           src: veronaPhoto(style.id, cfg.id, c.file),
           alt: `Verona ${style.label} ${cfg.label} in ${c.name}`,
           style: style.id,

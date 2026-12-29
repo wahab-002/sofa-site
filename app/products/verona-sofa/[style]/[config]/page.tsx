@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug("verona-sofa");
   if (!product) return {};
   const title = `${product.name} ${style.label} ${config.label} | The Sofa Hub`;
-  const description = `${style.label} ${config.label} Verona sofa in Grey and Black. ${product.tagline} Free UK delivery and cash on delivery.`;
+  const description = `${style.label} ${config.label} Verona sofa in Grey, Black and Beige. ${product.tagline} Free UK delivery and cash on delivery.`;
   const image = (dbPhotoFor(product.images, { variantLabel: config.variantLabel, style: style.label, colour: "Grey" })?.src ?? veronaPhoto(style.id, config.id, "grey"));
   return {
     title,

@@ -101,6 +101,7 @@ const seeds: Seed[] = [
     colours: [
       colour("local-verona", "Grey", "#8A8680"),
       colour("local-verona", "Black", "#1A1A1A"),
+      colour("local-verona", "Beige", "#C9B99A"),
     ],
     fabrics: fabrics("local-verona"),
     extras: [

@@ -9,7 +9,8 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { ProductWithDetails, ProductExtra } from "@/lib/types";
 import type { VeronaConfig, VeronaConfigId, VeronaStyle } from "@/lib/verona";
-import { VERONA_COLOURS, VERONA_CONFIGS, VERONA_STYLES, veronaPhoto } from "@/lib/verona";
+import { VERONA_COLOURS, VERONA_CONFIGS, VERONA_FOOTSTOOL_LABEL, VERONA_STYLES, VERONA_SWIVEL_LABEL, veronaFootstoolPhoto, veronaSwivelPhoto, veronaPhoto, veronaPhotoExists } from "@/lib/verona";
+import { PHOTO_COMING_SOON } from "@/lib/cornerPhotos";
 import { formatPrice, whatsappLink } from "@/lib/site";
 import ProductCraftsmanship from "../product/ProductCraftsmanship";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -69,18 +70,35 @@ export default function VeronaConfigurator({ product, style, config, children }:
       : config.id;
   const photoLabel = VERONA_CONFIGS.find((c) => c.id === photoConfigId)?.variantLabel ?? config.variantLabel;
   // Live Supabase photo for this exact back style + combination + colour first, then the bundled photo.
-  const photoSrc = (s: { id: string; label: string }, c: { name: string; file: string }) =>
+  const photoSrc = (s: { id: string; label: string }, c: { name: string; file: string }): string | null =>
     dbPhotoFor(product.images, { variantLabel: photoLabel, style: s.label, colour: c.name })?.src ??
-    veronaPhoto(s.id as typeof style.id, photoConfigId, c.file);
+    (veronaPhotoExists(s.id as typeof style.id, c.file) ? veronaPhoto(s.id as typeof style.id, photoConfigId, c.file) : null);
   const photo = photoSrc(style, colour);
-  const gallery = useMemo(
+  // Optional matching footstool: live Supabase photo for this colour first, then the bundled photo.
+  const footstoolExtra = product.extras.find((e) => e.name === VERONA_FOOTSTOOL_LABEL) ?? null;
+  const footstoolSelected = !!footstoolExtra && selectedExtras.some((e) => e.id === footstoolExtra.id);
+  const footstoolSrc = (c: { name: string; file: string }) =>
+    dbPhotoFor(product.images, { variantLabel: VERONA_FOOTSTOOL_LABEL, colour: c.name })?.src ?? veronaFootstoolPhoto(c.file);
+  const footstoolPhoto = footstoolSrc(colour);
+  // Optional swivel chair: live Supabase photo for this colour first, then the bundled photo.
+  const swivelExtra = product.extras.find((e) => e.name === VERONA_SWIVEL_LABEL) ?? null;
+  const swivelSelected = !!swivelExtra && selectedExtras.some((e) => e.id === swivelExtra.id);
+  const swivelSrc = (c: { name: string; file: string }) =>
+    dbPhotoFor(product.images, { variantLabel: VERONA_SWIVEL_LABEL, colour: c.name })?.src ?? veronaSwivelPhoto(c.file);
+  const swivelPhoto = swivelSrc(colour);
+  const sofaGallery = useMemo(
     () =>
-      colourOptions.map((c) => ({
-        src: photoSrc(style, c),
-        alt: `Verona ${style.label} ${activeVariant?.label ?? config.label} in ${c.name}`,
-      })),
+      colourOptions.flatMap((c) => {
+        const src = photoSrc(style, c);
+        return src ? [{ src, alt: `Verona ${style.label} ${activeVariant?.label ?? config.label} in ${c.name}` }] : [];
+      }),
     [colourOptions, style.id, style.label, photoConfigId, activeVariant?.label, config.label, photoLabel, product.images],
   );
+  const gallery = [
+    ...sofaGallery,
+    ...(footstoolSelected ? [{ src: footstoolPhoto, alt: `Verona matching footstool in ${colour.name}` }] : []),
+    ...(swivelSelected ? [{ src: swivelPhoto, alt: `Verona swivel chair in ${colour.name}` }] : []),
+  ];
 
   const setVariants = product.variants.filter((v) =>
     VERONA_CONFIGS.some((c) => c.variantLabel === v.label),
@@ -113,15 +131,21 @@ export default function VeronaConfigurator({ product, style, config, children }:
       <TrackRecentlyViewed item={{ slug: product.slug, name: product.name, image: photo ?? null, price: price }} />
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-          <ProductImageViewer
-            key={photo}
-            src={photo}
-            alt={`Verona ${style.label} ${activeVariant?.label ?? config.label} in ${colour.name}`}
-            gallery={gallery}
-            priority
-            sizes="(max-width: 1024px) 100vw, 55vw"
-            roundedClassName="rounded-md"
-          />
+          {photo ? (
+            <ProductImageViewer
+              key={photo}
+              src={photo}
+              alt={`Verona ${style.label} ${activeVariant?.label ?? config.label} in ${colour.name}`}
+              gallery={gallery}
+              priority
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              roundedClassName="rounded-md"
+            />
+          ) : (
+            <div className="flex aspect-[4/3] items-center justify-center rounded-md bg-sand px-6 text-center font-body text-sm text-charcoal/60">
+              {PHOTO_COMING_SOON}
+            </div>
+          )}
           <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1.5">
             {colourOptions.map((c) => (
               <button
@@ -132,13 +156,19 @@ export default function VeronaConfigurator({ product, style, config, children }:
                   colour.file === c.file ? "ring-charcoal" : "ring-transparent opacity-80 hover:opacity-100"
                 }`}
               >
-                <Image
-                  src={photoSrc(style, c)}
-                  alt=""
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
+                {photoSrc(style, c) ? (
+                  <Image
+                    src={photoSrc(style, c)!}
+                    alt=""
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center bg-sand px-1 text-center font-body text-[10px] leading-tight text-charcoal/60">
+                    Photo coming soon
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -254,13 +284,19 @@ export default function VeronaConfigurator({ product, style, config, children }:
                       }`}
                     >
                       <span className="relative block aspect-[4/3] bg-sand">
-                        <Image
-                          src={photoSrc(s, colour)}
-                          alt={`${s.label} Verona`}
-                          fill
-                          sizes="(max-width: 1024px) 45vw, 200px"
-                          className="object-cover"
-                        />
+                        {photoSrc(s, colour) ? (
+                          <Image
+                            src={photoSrc(s, colour)!}
+                            alt={`${s.label} Verona`}
+                            fill
+                            sizes="(max-width: 1024px) 45vw, 200px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center px-2 text-center font-body text-xs text-charcoal/60">
+                            Photo coming soon
+                          </span>
+                        )}
                       </span>
                       <span className="block px-3 py-2.5">
                         <span className="block font-body text-sm font-semibold text-charcoal">{s.label}</span>
@@ -297,6 +333,28 @@ export default function VeronaConfigurator({ product, style, config, children }:
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
+                          {isSelected && e.name === VERONA_FOOTSTOOL_LABEL && (
+                            <span className="relative block h-12 w-14 flex-shrink-0 overflow-hidden rounded-md bg-sand">
+                              <Image
+                                src={footstoolPhoto}
+                                alt={`Matching footstool in ${colour.name}`}
+                                fill
+                                sizes="56px"
+                                className="object-cover"
+                              />
+                            </span>
+                          )}
+                          {isSelected && e.name === VERONA_SWIVEL_LABEL && (
+                            <span className="relative block h-12 w-14 flex-shrink-0 overflow-hidden rounded-md bg-sand">
+                              <Image
+                                src={swivelPhoto}
+                                alt={`Swivel chair in ${colour.name}`}
+                                fill
+                                sizes="56px"
+                                className="object-cover"
+                              />
+                            </span>
+                          )}
                         </span>
                         <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>
                       </button>

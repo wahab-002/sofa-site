@@ -56,6 +56,7 @@ export const VERONA_DEFAULT_CONFIG: VeronaConfigId = "3-2-set";
 export const VERONA_COLOURS = [
   { file: "grey", name: "Grey", hex: "#8A8680" },
   { file: "black", name: "Black", hex: "#1A1A1A" },
+  { file: "beige", name: "Beige", hex: "#C9B99A" },
 ] as const;
 
 export function getVeronaStyle(id: string): VeronaStyle | null {
@@ -68,6 +69,25 @@ export function getVeronaConfig(id: string): VeronaConfig | null {
 
 export function veronaPhoto(styleId: VeronaStyleId, configId: VeronaConfigId, colourFile: string) {
   return `/products/verona/${styleId}/${configId}/${colourFile}.webp`;
+}
+
+/** Scatter Back photos exist for every Verona colour; High Back photos exist for Grey and Black only so far. */
+export function veronaPhotoExists(styleId: VeronaStyleId, colourFile: string) {
+  return styleId === "scatter-back" || colourFile !== "beige";
+}
+
+/** Optional matching footstool, photographed in each Scatter Back colour (the footstool has no back style). */
+export const VERONA_FOOTSTOOL_LABEL = "Matching Footstool";
+
+export function veronaFootstoolPhoto(colourFile: string) {
+  return `/products/verona/scatter-back/footstool/${colourFile}.webp`;
+}
+
+/** Optional swivel accent chair, photographed in each Scatter Back colour (the swivel chair has no back style). */
+export const VERONA_SWIVEL_LABEL = "Swivel Chair";
+
+export function veronaSwivelPhoto(colourFile: string) {
+  return `/products/verona/scatter-back/swivel-chair/${colourFile}.webp`;
 }
 
 export function veronaHref(styleId: VeronaStyleId = VERONA_DEFAULT_STYLE, configId: VeronaConfigId = VERONA_DEFAULT_CONFIG) {
@@ -92,6 +112,7 @@ export function veronaConfigForContext(ctx: {
 const COLOUR_SLUG_TO_FILE: Record<string, string> = {
   "grey-sofas": "grey",
   "black-sofas": "black",
+  "beige-sofas": "beige",
 };
 
 export function veronaColourFileForSlug(colourSlug?: string): string {
