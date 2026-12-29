@@ -10,8 +10,12 @@ export default function DesignTiles() {
         <Link
           key={d.slug}
           href={`/shop/${d.slug}`}
-          className="card card-hover group flex flex-col overflow-hidden"
+          className="card card-hover group relative flex flex-col overflow-hidden"
         >
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-coral transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+          />
           <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
             <Image
               src={`${d.image}?v=12`}
@@ -33,7 +37,7 @@ export default function DesignTiles() {
               </h3>
               <p className="mt-1 font-body text-sm text-graphite/60">{d.desc}</p>
             </div>
-            <span className="icon-chip">
+            <span className="icon-chip transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
               <Icon name="arrow" className="h-4 w-4" />
             </span>
           </div>
