@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon, { WhatsAppIcon } from "./Icon";
 import { useShop } from "./shop/ShopProvider";
 import SearchOverlay from "./shop/SearchOverlay";
+import HeaderIcon from "./shop/HeaderIcon";
 import type { SearchDoc } from "@/lib/search";
 import Logo from "./Logo";
 import { colourCategories, designCategories, sizeCategories, trustPoints } from "@/lib/site";
@@ -22,11 +23,12 @@ const quickLinks = [
 ];
 
 function CountBadge({ count, show }: { count: number; show: boolean }) {
-  if (!show || count <= 0) return null;
+  // Rendered only after mount (hydration-safe); shows 0 as in the reference.
+  if (!show) return null;
   return (
     <span
       aria-hidden="true"
-      className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 font-body text-[10px] font-bold leading-none text-white ring-2 ring-navy"
+      className="absolute right-0 top-[4px] flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#A39382] px-[2px] font-body text-[8px] font-normal leading-none text-white"
     >
       {count > 99 ? "99+" : count}
     </span>
@@ -185,18 +187,18 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
               Contact
             </Link>
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={iconButton}>
-              <Icon name="search" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <HeaderIcon name="search" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </button>
             <Link
               href="/favourites"
               aria-label={ready && favourites.length > 0 ? `Favourites, ${favourites.length} saved` : "Favourites"}
               className={`${iconButton} hidden lg:flex`}
             >
-              <Icon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <HeaderIcon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.85} />
               <CountBadge count={favourites.length} show={ready} />
             </Link>
             <Link href="/account" aria-label="Account" className={`${iconButton} hidden lg:flex`}>
-              <Icon name="user" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <HeaderIcon name="user" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </Link>
             <button
               type="button"
@@ -205,7 +207,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
               aria-haspopup="dialog"
               className={`${iconButton} -mr-2 lg:mr-0`}
             >
-              <Icon name="bag" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <HeaderIcon name="bag" className="h-[22px] w-[22px]" strokeWidth={1.85} />
               <CountBadge count={cartCount} show={ready} />
             </button>
           </div>
@@ -323,20 +325,20 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
                   }}
                   className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy"
                 >
-                  <Icon name="search" className="h-5 w-5" strokeWidth={1.7} />
+                  <HeaderIcon name="search" className="h-5 w-5" strokeWidth={1.85} />
                   Search
                 </button>
                 <Link href="/favourites" className="relative flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
-                  <Icon name="heart" className="h-5 w-5" strokeWidth={1.7} />
+                  <HeaderIcon name="heart" className="h-5 w-5" strokeWidth={1.85} />
                   Favourites
-                  {ready && favourites.length > 0 && (
-                    <span className="absolute right-2 top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold leading-none text-white">
-                      {favourites.length}
+                  {ready && (
+                    <span className="absolute right-2 top-2 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#A39382] px-[2px] text-[8px] font-normal leading-none text-white">
+                      {favourites.length > 99 ? "99+" : favourites.length}
                     </span>
                   )}
                 </Link>
                 <Link href="/account" className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
-                  <Icon name="user" className="h-5 w-5" strokeWidth={1.7} />
+                  <HeaderIcon name="user" className="h-5 w-5" strokeWidth={1.85} />
                   Account
                 </Link>
               </div>
@@ -413,7 +415,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
                 }}
                 className="btn btn-navy btn-lg w-full"
               >
-                <Icon name="bag" className="h-5 w-5" strokeWidth={1.7} />
+                <HeaderIcon name="bag" className="h-5 w-5" strokeWidth={1.85} />
                 View basket{ready && cartCount > 0 ? ` (${cartCount})` : ""}
               </button>
               <p className="mt-3 text-center font-body text-xs text-charcoal/50">Free UK delivery · Cash on delivery</p>
