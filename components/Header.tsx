@@ -5,8 +5,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon, { WhatsAppIcon } from "./Icon";
+import { useShop } from "./shop/ShopProvider";
+import SearchOverlay from "./shop/SearchOverlay";
+import type { SearchDoc } from "@/lib/search";
 import Logo from "./Logo";
-import { colourCategories, designCategories, sizeCategories, trustPoints, whatsappLink } from "@/lib/site";
+import { colourCategories, designCategories, sizeCategories, trustPoints } from "@/lib/site";
 
 export type SofaNavLink = { name: string; href: string };
 
@@ -18,7 +21,24 @@ const quickLinks = [
   { href: "/about", label: "About" },
 ];
 
-export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
+function CountBadge({ count, show }: { count: number; show: boolean }) {
+  if (!show || count <= 0) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 font-body text-[10px] font-bold leading-none text-white ring-2 ring-navy"
+    >
+      {count > 99 ? "99+" : count}
+    </span>
+  );
+}
+
+const iconButton =
+  "relative flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 hover:text-coral";
+
+export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNavLink[]; searchDocs?: SearchDoc[] }) {
+  const { ready, favourites, cartCount, openCart } = useShop();
+  const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -46,6 +66,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
   useEffect(() => {
     setMenuOpen(false);
     setMegaOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -105,10 +126,24 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
           scrolled ? "border-white/10 shadow-[0_8px_24px_-16px_rgba(14,20,38,0.6)]" : "border-white/[0.06]"
         }`}
       >
-        <div className="container-site flex h-16 items-center justify-between gap-6 md:h-20">
-          <Logo light priority />
+        <div className="container-site relative flex h-16 items-center justify-between gap-3 md:h-20 lg:gap-6">
+          {/* Mobile: hamburger on the left */}
+          <button
+            type="button"
+            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-[3px] text-white transition-colors hover:bg-white/10 hover:text-coral xl:hidden"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            <Icon name="menu" className="h-6 w-6" />
+          </button>
 
-          <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 lg:flex xl:gap-1">
+          {/* Mobile: logo centred. Desktop: logo on the left. */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 xl:static xl:flex-shrink-0 xl:translate-x-0 xl:translate-y-0">
+            <Logo light priority className="h-8 w-auto sm:h-9 xl:h-12" />
+          </div>
+
+          <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 xl:flex xl:gap-1">
             <div className="flex" onMouseEnter={openMega} onMouseLeave={closeMega}>
               <Link
                 href="/shop/all"
@@ -140,25 +175,38 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             ))}
           </nav>
 
-          <div className="flex h-full items-center gap-2">
+          <div className="flex h-full items-center gap-0.5 sm:gap-1">
             <Link
               href="/contact"
-              className={`relative hidden h-full items-center px-3 font-body text-[14px] font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 md:flex lg:hidden xl:flex ${
+              className={`relative hidden h-full items-center px-3 font-body text-[14px] font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 xl:flex ${
                 pathname === "/contact" ? "text-white after:scale-x-100" : "text-white/80 after:scale-x-0"
               }`}
             >
               Contact
             </Link>
-            <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary hidden px-5 py-2.5 text-sm sm:inline-flex">
-              <WhatsAppIcon className="h-4 w-4" />
-              Order on WhatsApp
-            </a>
-            <button
-              className="flex h-10 w-10 items-center justify-center rounded-[3px] text-white transition-colors hover:bg-white/10 hover:text-coral lg:hidden"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={iconButton}>
+              <Icon name="search" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+            </button>
+            <Link
+              href="/favourites"
+              aria-label={ready && favourites.length > 0 ? `Favourites, ${favourites.length} saved` : "Favourites"}
+              className={`${iconButton} hidden xl:flex`}
             >
-              <Icon name="menu" className="h-6 w-6" />
+              <Icon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <CountBadge count={favourites.length} show={ready} />
+            </Link>
+            <Link href="/account" aria-label="Account" className={`${iconButton} hidden xl:flex`}>
+              <Icon name="user" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+            </Link>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={ready && cartCount > 0 ? `Basket, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Basket"}
+              aria-haspopup="dialog"
+              className={`${iconButton} -mr-2 xl:mr-0`}
+            >
+              <Icon name="bag" className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <CountBadge count={cartCount} show={ready} />
             </button>
           </div>
         </div>
@@ -166,7 +214,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
         {/* Mega menu */}
         {megaOpen && (
           <div
-            className="absolute inset-x-0 top-full hidden animate-fade-in border-t-2 border-coral bg-white text-graphite shadow-lift lg:block"
+            className="absolute inset-x-0 top-full hidden animate-fade-in border-t-2 border-coral bg-white text-graphite shadow-lift xl:block"
             onMouseEnter={openMega}
             onMouseLeave={closeMega}
           >
@@ -251,7 +299,7 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+        <div className="fixed inset-0 z-[60] xl:hidden">
           <div className="absolute inset-0 animate-fade-in bg-navy-deep/60" onClick={() => setMenuOpen(false)} />
           <div className="absolute inset-y-0 right-0 flex w-full max-w-sm animate-slide-in flex-col bg-ivory shadow-lift">
             <div className="flex h-16 items-center justify-between bg-navy px-5 text-white">
@@ -266,6 +314,33 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-6 font-body">
+              <div className="mb-6 grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy"
+                >
+                  <Icon name="search" className="h-5 w-5" strokeWidth={1.7} />
+                  Search
+                </button>
+                <Link href="/favourites" className="relative flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
+                  <Icon name="heart" className="h-5 w-5" strokeWidth={1.7} />
+                  Favourites
+                  {ready && favourites.length > 0 && (
+                    <span className="absolute right-2 top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold leading-none text-white">
+                      {favourites.length}
+                    </span>
+                  )}
+                </Link>
+                <Link href="/account" className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
+                  <Icon name="user" className="h-5 w-5" strokeWidth={1.7} />
+                  Account
+                </Link>
+              </div>
+
               <p className="eyebrow mb-3">Shop by design</p>
               <div className="grid grid-cols-2 gap-2">
                 {designCategories.map((d) => (
@@ -330,15 +405,24 @@ export default function Header({ sofas = [] }: { sofas?: SofaNavLink[] }) {
             </div>
 
             <div className="border-t border-stone bg-white p-5">
-              <a href={whatsappLink()} target="_blank" rel="nofollow noopener noreferrer" className="btn btn-primary btn-lg w-full">
-                <WhatsAppIcon className="h-5 w-5" />
-                Order on WhatsApp
-              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openCart();
+                }}
+                className="btn btn-navy btn-lg w-full"
+              >
+                <Icon name="bag" className="h-5 w-5" strokeWidth={1.7} />
+                View basket{ready && cartCount > 0 ? ` (${cartCount})` : ""}
+              </button>
               <p className="mt-3 text-center font-body text-xs text-charcoal/50">Free UK delivery · Cash on delivery</p>
             </div>
           </div>
         </div>
       )}
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} docs={searchDocs} />
     </>
   );
 }

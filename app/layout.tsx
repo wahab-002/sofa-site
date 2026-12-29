@@ -3,6 +3,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { getAllProducts } from "@/lib/products";
+import { buildSearchIndex } from "@/lib/search";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const display = Cormorant_Garamond({
@@ -34,11 +35,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       name: p.name,
       href: p.href ?? `/products/${p.slug}`,
     }));
+  const searchDocs = buildSearchIndex(products);
 
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body className="bg-ivory font-body text-graphite">
-        <SiteShell sofas={sofas}>{children}</SiteShell>
+        <SiteShell sofas={sofas} searchDocs={searchDocs}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

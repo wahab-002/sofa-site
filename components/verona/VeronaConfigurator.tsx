@@ -1,5 +1,9 @@
 "use client";
 
+import FavouriteButton from "@/components/shop/FavouriteButton";
+import AddToBasket, { TrackRecentlyViewed } from "@/components/shop/AddToBasket";
+import { defaultProductHref } from "@/lib/shopStorage";
+
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -106,6 +110,7 @@ export default function VeronaConfigurator({ product, style, config, children }:
 
   return (
     <>
+      <TrackRecentlyViewed item={{ slug: product.slug, name: product.name, image: photo ?? null, price: price }} />
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <ProductImageViewer
@@ -141,9 +146,23 @@ export default function VeronaConfigurator({ product, style, config, children }:
 
         <div className="min-w-0">
           <p className="eyebrow">Verona Collection</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold leading-tight text-charcoal md:text-5xl">
+          <div className="mt-2 flex items-start justify-between gap-3">
+
+          <h1 className="font-display text-4xl font-semibold leading-tight text-charcoal md:text-5xl">
             {product.name}
           </h1>
+            <FavouriteButton
+            variant="page"
+            item={{
+              slug: product.slug,
+              name: product.name,
+              href: defaultProductHref(product.slug),
+              image: photo ?? null,
+              price: price,
+              tagline: product.tagline,
+            }}
+          />
+          </div>
           <p className="mt-2 font-body text-lg text-charcoal/60">
             {style.label} · {config.label} · {product.tagline}
           </p>
@@ -320,6 +339,19 @@ export default function VeronaConfigurator({ product, style, config, children }:
             </ul>
 
             <WhatsAppButton message={whatsappMessage} className="mt-5" />
+            <AddToBasket
+              className="mt-3"
+              selection={{
+                slug: product.slug,
+                name: product.name,
+                image: photo ?? null,
+                size: activeVariant?.label ?? config.label,
+                style: style.label,
+                colour: colour?.name ?? null,
+                extras: selectedExtras.map((e) => e.name),
+                unitPrice: price,
+              }}
+            />
 
             <div className="mt-4 grid grid-cols-3 gap-2 text-center font-body text-xs text-charcoal/60">
               {[

@@ -1,5 +1,9 @@
 "use client";
 
+import FavouriteButton from "@/components/shop/FavouriteButton";
+import AddToBasket, { TrackRecentlyViewed } from "@/components/shop/AddToBasket";
+import { defaultProductHref } from "@/lib/shopStorage";
+
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { getProductMedia, rankPhotos, type BackStyle } from "@/lib/productMedia";
@@ -93,6 +97,7 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
 
   return (
     <>
+      <TrackRecentlyViewed item={{ slug: product.slug, name: product.name, image: galleryPhotos?.[0]?.src ?? null, price: fromPrice }} />
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         {/* Gallery */}
         <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
@@ -111,7 +116,21 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
         {/* Details */}
         <div className="min-w-0">
           <p className="eyebrow">{badge}</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold leading-tight text-charcoal md:text-5xl">{productName}</h1>
+          <div className="mt-2 flex items-start justify-between gap-3">
+
+          <h1 className="font-display text-4xl font-semibold leading-tight text-charcoal md:text-5xl">{productName}</h1>
+            <FavouriteButton
+            variant="page"
+            item={{
+              slug: product.slug,
+              name: product.name,
+              href: defaultProductHref(product.slug),
+              image: galleryPhotos?.[0]?.src ?? null,
+              price: fromPrice,
+              tagline: product.tagline,
+            }}
+          />
+          </div>
           <p className="mt-2 font-body text-lg text-charcoal/60">{product.tagline}</p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -298,6 +317,19 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
             </ul>
 
             <WhatsAppButton message={whatsappMessage} className="mt-5" />
+            <AddToBasket
+              className="mt-3"
+              selection={{
+                slug: product.slug,
+                name: product.name,
+                image: galleryPhotos?.[0]?.src ?? null,
+                size: selectedVariant?.label ?? null,
+                style: selectedStyle?.name ?? null,
+                colour: selectedColour?.name ?? null,
+                extras: selectedExtras.map((e) => e.name),
+                unitPrice: totalPrice,
+              }}
+            />
 
             <div className="mt-4 grid grid-cols-3 gap-2 text-center font-body text-xs text-charcoal/60">
               {[

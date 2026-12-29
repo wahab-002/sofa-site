@@ -10,6 +10,8 @@ import { cardColour, cardIllustration } from "@/lib/illustration";
 import { formatPrice } from "@/lib/site";
 import { swatchStyle } from "./product/ProductGallery";
 import PhotoComingSoon from "./product/PhotoComingSoon";
+import FavouriteButton from "./shop/FavouriteButton";
+import { defaultProductHref } from "@/lib/shopStorage";
 
 const designLabel: Record<string, string> = {
   chesterfield: "Chesterfield",
@@ -38,27 +40,12 @@ export default function ProductCard({
   const maxSwatches = compact ? 4 : MAX_SWATCHES;
   const extraColours = product.colours.length - maxSwatches;
   const swatch = compact ? "h-3.5 w-3.5" : "h-4 w-4";
+  const href = defaultProductHref(product.slug, product.href);
 
   return (
+    <div className="relative flex flex-col">
     <Link
-      href={
-        product.href ??
-        (product.slug === "atalian-sofa"
-          ? "/products/atalian-sofa/full-set"
-          : product.slug === "verona-sofa"
-            ? "/products/verona-sofa/scatter-back/3-2-set"
-            : product.slug === "lily-sofa"
-              ? "/products/lily-sofa/3-2-set"
-              : product.slug === "dino-sofa"
-                ? "/products/dino-sofa/3-2-set"
-                : product.slug === "olympia-sofa"
-                  ? "/products/olympia-sofa/full-set"
-                  : product.slug === "ashton-sofa"
-                    ? "/products/ashton-sofa/3-2-set"
-                    : product.slug === "harrison-sofa"
-                      ? "/products/harrison-sofa/3-2-set"
-                      : `/products/${product.slug}`)
-      }
+      href={href}
       className={`group flex flex-col overflow-hidden rounded-[4px] border border-stone bg-white transition-[border-color,box-shadow] duration-500 hover:border-navy/25 hover:shadow-lift ${row ? "sm:flex-row" : ""}`}
     >
       <div className={`relative aspect-[4/3] flex-shrink-0 overflow-hidden bg-ivory ${row ? "sm:w-[52%]" : ""}`}>
@@ -139,5 +126,18 @@ export default function ProductCard({
         </div>
       </div>
     </Link>
+      <FavouriteButton
+        className="absolute right-2.5 top-2.5 z-10 md:right-3 md:top-3"
+        item={{
+          slug: product.slug,
+          name: product.name,
+          href,
+          image: product.image?.url ?? null,
+          price: product.from_price,
+          priceLabel: product.price_label ?? null,
+          tagline: product.tagline,
+        }}
+      />
+    </div>
   );
 }
