@@ -34,7 +34,7 @@ function CountBadge({ count, show }: { count: number; show: boolean }) {
 }
 
 const iconButton =
-  "relative flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 hover:text-coral";
+  "relative flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 hover:text-coral lg:h-[34px] lg:w-[34px] xl:h-10 xl:w-10";
 
 export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNavLink[]; searchDocs?: SearchDoc[] }) {
   const { ready, favourites, cartCount, openCart } = useShop();
@@ -130,7 +130,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
           {/* Mobile: hamburger on the left */}
           <button
             type="button"
-            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-[3px] text-white transition-colors hover:bg-white/10 hover:text-coral xl:hidden"
+            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-[3px] text-white transition-colors hover:bg-white/10 hover:text-coral lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
@@ -139,11 +139,11 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
           </button>
 
           {/* Mobile: logo centred. Desktop: logo on the left. */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 xl:static xl:flex-shrink-0 xl:translate-x-0 xl:translate-y-0">
-            <Logo light priority className="h-8 w-auto sm:h-9 xl:h-12" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:static lg:flex-shrink-0 lg:translate-x-0 lg:translate-y-0">
+            <Logo light priority className="h-8 w-auto sm:h-9 lg:h-12" />
           </div>
 
-          <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 xl:flex xl:gap-1">
+          <nav className="hidden h-full flex-1 items-stretch justify-center gap-0 whitespace-nowrap font-body text-[14px] font-medium tracking-[0.01em] text-white/80 lg:flex xl:gap-1">
             <div className="flex" onMouseEnter={openMega} onMouseLeave={closeMega}>
               <Link
                 href="/shop/all"
@@ -175,10 +175,10 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
             ))}
           </nav>
 
-          <div className="flex h-full items-center gap-0.5 sm:gap-1">
+          <div className="flex h-full items-center gap-0.5 sm:gap-1 lg:gap-0 xl:gap-2">
             <Link
               href="/contact"
-              className={`relative hidden h-full items-center px-3 font-body text-[14px] font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 xl:flex ${
+              className={`relative hidden h-full items-center px-3 font-body text-[14px] font-medium tracking-[0.01em] transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-coral after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 md:flex lg:hidden xl:flex ${
                 pathname === "/contact" ? "text-white after:scale-x-100" : "text-white/80 after:scale-x-0"
               }`}
             >
@@ -190,12 +190,12 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
             <Link
               href="/favourites"
               aria-label={ready && favourites.length > 0 ? `Favourites, ${favourites.length} saved` : "Favourites"}
-              className={`${iconButton} hidden xl:flex`}
+              className={`${iconButton} hidden lg:flex`}
             >
               <Icon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.7} />
               <CountBadge count={favourites.length} show={ready} />
             </Link>
-            <Link href="/account" aria-label="Account" className={`${iconButton} hidden xl:flex`}>
+            <Link href="/account" aria-label="Account" className={`${iconButton} hidden lg:flex`}>
               <Icon name="user" className="h-[22px] w-[22px]" strokeWidth={1.7} />
             </Link>
             <button
@@ -203,7 +203,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
               onClick={openCart}
               aria-label={ready && cartCount > 0 ? `Basket, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Basket"}
               aria-haspopup="dialog"
-              className={`${iconButton} -mr-2 xl:mr-0`}
+              className={`${iconButton} -mr-2 lg:mr-0`}
             >
               <Icon name="bag" className="h-[22px] w-[22px]" strokeWidth={1.7} />
               <CountBadge count={cartCount} show={ready} />
@@ -214,7 +214,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
         {/* Mega menu */}
         {megaOpen && (
           <div
-            className="absolute inset-x-0 top-full hidden animate-fade-in border-t-2 border-coral bg-white text-graphite shadow-lift xl:block"
+            className="absolute inset-x-0 top-full hidden animate-fade-in border-t-2 border-coral bg-white text-graphite shadow-lift lg:block"
             onMouseEnter={openMega}
             onMouseLeave={closeMega}
           >
@@ -299,7 +299,7 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] xl:hidden">
+        <div className="fixed inset-0 z-[60] lg:hidden">
           <div className="absolute inset-0 animate-fade-in bg-navy-deep/60" onClick={() => setMenuOpen(false)} />
           <div className="absolute inset-y-0 right-0 flex w-full max-w-sm animate-slide-in flex-col bg-ivory shadow-lift">
             <div className="flex h-16 items-center justify-between bg-navy px-5 text-white">
