@@ -28,7 +28,7 @@ function CountBadge({ count, show }: { count: number; show: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="absolute right-0 top-[4px] flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#A39382] px-[2px] font-body text-[8px] font-normal leading-none text-white"
+      className="absolute -right-[2px] top-0 flex h-[14px] min-w-[14px] items-center justify-center rounded-full bg-[#FCE5E0] px-[2px] font-body text-[8px] font-bold leading-none text-[#151D32]"
     >
       {count > 99 ? "99+" : count}
     </span>
@@ -37,9 +37,11 @@ function CountBadge({ count, show }: { count: number; show: boolean }) {
 
 const iconButton =
   "relative flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 hover:text-coral lg:h-[34px] lg:w-[34px] xl:h-10 xl:w-10";
+// Active state uses exactly the hover styling.
+const iconButtonActive = "bg-white/10 !text-coral";
 
 export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNavLink[]; searchDocs?: SearchDoc[] }) {
-  const { ready, favourites, cartCount, openCart } = useShop();
+  const { ready, favourites, cartCount, cartOpen, openCart } = useShop();
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -186,16 +188,17 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
             >
               Contact
             </Link>
-            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={iconButton}>
+            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" aria-pressed={searchOpen} className={`${iconButton} ${searchOpen ? iconButtonActive : ""}`}>
               <HeaderIcon name="search" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </button>
-            <Link href="/account" aria-label="Account" className={`${iconButton} hidden lg:flex`}>
+            <Link href="/account" aria-label="Account" aria-current={pathname === "/account" ? "page" : undefined} className={`${iconButton} hidden lg:flex ${pathname === "/account" ? iconButtonActive : ""}`}>
               <HeaderIcon name="user" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </Link>
             <Link
               href="/favourites"
               aria-label={ready && favourites.length > 0 ? `Favourites, ${favourites.length} saved` : "Favourites"}
-              className={`${iconButton} hidden lg:flex`}
+              aria-current={pathname === "/favourites" ? "page" : undefined}
+              className={`${iconButton} hidden lg:flex ${pathname === "/favourites" ? iconButtonActive : ""}`}
             >
               <HeaderIcon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.85} />
               <CountBadge count={favourites.length} show={ready} />
@@ -205,7 +208,9 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
               onClick={openCart}
               aria-label={ready && cartCount > 0 ? `Basket, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Basket"}
               aria-haspopup="dialog"
-              className={`${iconButton} -mr-2 lg:mr-0`}
+              aria-pressed={cartOpen}
+              aria-current={pathname === "/cart" ? "page" : undefined}
+              className={`${iconButton} -mr-2 lg:mr-0 ${cartOpen || pathname === "/cart" ? iconButtonActive : ""}`}
             >
               <HeaderIcon name="bag" className="h-[22px] w-[22px]" strokeWidth={1.85} />
               <CountBadge count={cartCount} show={ready} />
