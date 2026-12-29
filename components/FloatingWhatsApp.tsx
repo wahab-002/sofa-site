@@ -6,8 +6,11 @@ import { whatsappLink } from "@/lib/site";
 
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
-  // Product pages have their own sticky order bar.
-  if (pathname.startsWith("/products/")) return null;
+  // Product pages have a sticky order bar on mobile/tablet, so sit higher there (same as the Sofia launcher).
+  const isProductPage = pathname.startsWith("/products/");
+  const position = isProductPage
+    ? "bottom-24 right-4 lg:bottom-8 lg:right-8"
+    : "bottom-5 right-5 md:bottom-8 md:right-8";
 
   return (
     <a
@@ -15,7 +18,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="nofollow noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 flex h-14 items-center rounded-full bg-whatsapp text-white shadow-lift md:bottom-8 md:right-8"
+      className={`group fixed z-40 flex h-14 items-center rounded-full bg-whatsapp text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.65),0_4px_12px_-2px_rgba(21,29,50,0.18)] transition-[box-shadow] duration-300 hover:shadow-[0_14px_36px_-8px_rgba(37,211,102,0.8),0_6px_16px_-2px_rgba(21,29,50,0.22)] ${position}`}
     >
       <span aria-hidden="true" className="hidden max-w-0 overflow-hidden transition-[max-width] duration-300 ease-out group-hover:max-w-[200px] motion-reduce:transition-none md:block">
         <span className="block whitespace-nowrap pl-5 font-body text-sm font-semibold">Chat with us</span>

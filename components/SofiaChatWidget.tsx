@@ -92,7 +92,7 @@ export default function SofiaChatWidget() {
   // Product pages hide the floating WhatsApp button and show a sticky order bar below lg.
   const isProductPage = pathname?.startsWith("/products/") ?? false;
   const launcherPosition = isProductPage
-    ? "bottom-24 right-4 lg:bottom-8 lg:right-8"
+    ? "bottom-40 right-4 md:bottom-[10.25rem] lg:bottom-[6.25rem] lg:right-8"
     : "bottom-[5.25rem] right-5 md:bottom-[6.25rem] md:right-8";
   const titleId = useId();
   const inputId = useId();
