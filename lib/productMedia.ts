@@ -92,14 +92,16 @@ export const productMedia: Record<string, ProductMedia> = {
       { src: oakland("room-2seater-tan"), alt: "Oakland 2 seater sofa in tan in a living room", sizes: ["2 Seater"], colour: "Tan" },
       { src: oakland("room-2seater-tan-2"), alt: "Oakland 2 seater sofa in tan, angled view", sizes: ["2 Seater"], colour: "Tan" },
       { src: oakland("room-2seater-tan-3"), alt: "Oakland 2 seater sofa in tan with scatter cushions", sizes: ["2 Seater"], colour: "Tan" },
-      { src: oakland("room-armchair-tan"), alt: "Oakland armchair in tan in a living room", sizes: ["3+2+1 Full Set"], colour: "Tan" },
+      { src: oakland("room-321-tan"), alt: "Oakland 3+2+1 full set in tan in a living room", sizes: ["3+2+1 Full Set"], colour: "Tan" },
+      { src: oakland("room-armchair-tan"), alt: "Oakland armchair in tan in a living room", colour: "Tan" },
 
       { src: oakland("room-2seater-black-3"), alt: "Oakland 2 seater sofa in black in a living room", sizes: ["2 Seater"], colour: "Black" },
       { src: oakland("room-2seater-black-4"), alt: "Oakland 2 seater sofa in black, angled view", sizes: ["2 Seater"], colour: "Black" },
       { src: oakland("room-3seater-black"), alt: "Oakland 3 seater sofa in black in a living room", sizes: ["3 Seater"], colour: "Black" },
       { src: oakland("room-32-black"), alt: "Oakland 3+2 sofa set in black in a living room", sizes: ["3+2 Set"], colour: "Black" },
       { src: oakland("room-corner-black"), alt: "Oakland corner sofa in black in a living room", sizes: ["Corner"], colour: "Black" },
-      { src: oakland("room-armchair-black"), alt: "Oakland armchair in black in a living room", sizes: ["3+2+1 Full Set"], colour: "Black" },
+      { src: oakland("room-321-black"), alt: "Oakland 3+2+1 full set in black in a living room", sizes: ["3+2+1 Full Set"], colour: "Black" },
+      { src: oakland("room-armchair-black"), alt: "Oakland armchair in black in a living room", colour: "Black" },
     ],
   },
 
