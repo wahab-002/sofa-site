@@ -184,7 +184,7 @@ export default function CollectionPage({ title, description, products, crumb, ac
             ].map((card) => (
               <li
                 key={card.heading}
-                className="card relative p-7 md:p-8"
+                className="card card-line p-7 md:p-8"
               >
                 <span className="icon-chip">
                   <Icon name={card.icon} className="h-[26px] w-[26px]" strokeWidth={1.6} />

@@ -250,7 +250,7 @@ export default async function HomePage() {
         <SectionHeading eyebrow="Why The Sofa Hub" title="Showroom quality, without the showroom price" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
-            <div key={r.title} className="card p-7">
+            <div key={r.title} className="card card-line p-7">
               <span className="icon-chip">
                 <Icon name={r.icon} className="h-6 w-6" />
               </span>

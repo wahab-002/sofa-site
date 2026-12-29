@@ -21,7 +21,7 @@ export default function HowToOrder({ compact = false }: { compact?: boolean }) {
         {steps.map((s, i) => (
           <li
             key={s.title}
-            className="card relative p-7 md:p-8"
+            className="card card-line p-7 md:p-8"
           >
             <div className="flex items-center justify-between">
               <span className="icon-chip">
@@ -43,7 +43,7 @@ export default function HowToOrder({ compact = false }: { compact?: boolean }) {
   return (
     <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
       {steps.map((s, i) => (
-        <li key={s.title} className="card relative p-7">
+        <li key={s.title} className="card card-line p-7">
           <div className="flex items-center gap-3">
             <span className="icon-chip">
               <StepIcon name={s.icon} />

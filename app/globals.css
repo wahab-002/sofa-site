@@ -114,6 +114,10 @@ body {
   .card-hover {
     @apply transition-[border-color,box-shadow] duration-500 hover:border-navy/25 hover:shadow-lift;
   }
+  /* card-line: non-clickable cards get a coral line along the top on hover. */
+  .card-line {
+    @apply relative overflow-hidden before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-[3px] before:origin-left before:scale-x-0 before:bg-coral before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] before:content-[''] hover:before:scale-x-100;
+  }
   .icon-chip {
     @apply flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] bg-blush text-coral;
   }

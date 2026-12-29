@@ -145,7 +145,7 @@ export default function GuideDetailPage({ params }: Props) {
               </h2>
               <div className="mt-6 space-y-4">
                 {guide.faqs.map((faq, i) => (
-                  <div key={i} className="card p-5">
+                  <div key={i} className="card card-line p-5">
                     <h3 className="font-display text-base font-semibold text-charcoal">
                       {faq.question}
                     </h3>
@@ -181,7 +181,7 @@ export default function GuideDetailPage({ params }: Props) {
             </div>
           </div>
 
-          <div className="card p-6">
+          <div className="card card-line p-6">
             <span className="eyebrow text-forest">Need Help Choosing?</span>
             <h3 className="mt-1 font-display text-lg font-semibold text-charcoal">
               Ask Our Experts

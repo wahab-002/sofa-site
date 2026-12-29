@@ -28,7 +28,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
         </div>
 
         {hasMaterials && (
-          <div className="card p-6">
+          <div className="card card-line p-6">
             <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-charcoal">
               <span className="icon-chip"><Icon name="check" className="h-5 w-5" /></span>
               Materials &amp; Construction
@@ -39,7 +39,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
           </div>
         )}
 
-        <div className="card p-6">
+        <div className="card card-line p-6">
           <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-charcoal">
             <span className="icon-chip"><Icon name="home" className="h-5 w-5" /></span>
             Dimensions
@@ -50,7 +50,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="card p-6">
+          <div className="card card-line p-6">
             <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-charcoal">
               <span className="icon-chip"><Icon name="truck" className="h-5 w-5" /></span>
               Delivery &amp; Room Access
@@ -61,7 +61,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
             </p>
           </div>
 
-          <div className="card p-6">
+          <div className="card card-line p-6">
             <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-charcoal">
               <span className="icon-chip"><Icon name="cash" className="h-5 w-5" /></span>
               100% Cash on Delivery — £0 Deposit
@@ -73,7 +73,7 @@ export default function ServerProductDescription({ product, configLabel }: Props
           </div>
         </div>
 
-        <div className="card p-6 md:p-8">
+        <div className="card card-line p-6 md:p-8">
           <h3 className="font-display text-xl font-semibold text-charcoal">Care tips</h3>
           <p className="mt-3 font-body text-sm leading-relaxed text-charcoal/70">
             To keep your {product.name} looking its best, plump and rotate cushions regularly and lightly vacuum with a

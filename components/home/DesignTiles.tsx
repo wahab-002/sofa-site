@@ -37,7 +37,7 @@ export default function DesignTiles() {
               </h3>
               <p className="mt-1 font-body text-sm text-graphite/60">{d.desc}</p>
             </div>
-            <span className="icon-chip transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
+            <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[3px] text-coral transition-colors duration-300 group-hover:bg-coral group-hover:text-white">
               <Icon name="arrow" className="h-4 w-4" />
             </span>
           </div>
