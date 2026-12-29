@@ -18,7 +18,7 @@ import SofaIllustration from "@/components/SofaIllustration";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
 import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
 import { dbColourPhotoFor, dbPhotoFor } from "@/lib/dbPhotos";
-import ExtraThumb from "@/components/product/ExtraThumb";
+import ExtraTile from "@/components/product/ExtraTile";
 import { extraPhotoSrc } from "@/lib/extraPhotos";
 
 type Props = {
@@ -287,7 +287,7 @@ export default function IllustrationConfigurator({
 
             {product.extras.length > 0 && (
               <Section step={++step} title="Complete the look" value="Optional">
-                <div className="space-y-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {product.extras.map((e) => {
                     const isSelected = !!selectedExtras.find((s) => s.id === e.id);
                     // Add-on photo: a product_images row labelled with the add-on's name (e.g. "Matching Footstool")
@@ -299,31 +299,15 @@ export default function IllustrationConfigurator({
                       imageUrl: e.image_url,
                     });
                     return (
-                      <button
+                      <ExtraTile
                         key={e.id}
-                        onClick={() => toggleExtra(e)}
-                        aria-pressed={isSelected}
-                        className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all ${
-                          isSelected
-                            ? "border-navy bg-white ring-1 ring-navy"
-                            : "border-stone bg-white hover:border-navy/40"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <span
-                            className={`flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
-                              isSelected ? "border-navy bg-navy text-white" : "border-charcoal/25 bg-white"
-                            }`}
-                          >
-                            {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
-                          </span>
-                          {extraPhoto && (
-                            <ExtraThumb key={extraPhoto} src={extraPhoto} alt={`${e.name} in ${colour.name}`} />
-                          )}
-                          <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
-                        </span>
-                        <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>
-                      </button>
+                        name={e.name}
+                        price={`+${formatPrice(e.price_gbp)}`}
+                        selected={isSelected}
+                        onToggle={() => toggleExtra(e)}
+                        src={extraPhoto}
+                        alt={`${e.name} in ${colour.name ?? ""}`.trim()}
+                      />
                     );
                   })}
                 </div>
