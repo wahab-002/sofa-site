@@ -17,6 +17,8 @@ import ProductImageViewer from "@/components/product/ProductImageViewer";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
 import { isCornerLabel } from "@/lib/cornerPhotos";
 import { dbGeneralPhotos, dbPhotosFor } from "@/lib/dbPhotos";
+import ExtraThumb from "@/components/product/ExtraThumb";
+import { extraPhotoSrc } from "@/lib/extraPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -237,6 +239,12 @@ export default function OlympiaConfigurator({ product, config, children }: Props
                 <div className="space-y-2">
                   {product.extras.map((e) => {
                     const isSelected = !!selectedExtras.find((s) => s.id === e.id);
+                    const extraPhoto = extraPhotoSrc(product.images, {
+                      slug: product.slug,
+                      extraName: e.name,
+                      colourName: colour.name,
+                      imageUrl: e.image_url,
+                    });
                     return (
                       <button
                         key={e.id}
@@ -256,6 +264,9 @@ export default function OlympiaConfigurator({ product, config, children }: Props
                           >
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
+                          {extraPhoto && (
+                            <ExtraThumb key={extraPhoto} src={extraPhoto} alt={`${e.name} in ${colour.name}`} />
+                          )}
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
                         </span>
                         <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>

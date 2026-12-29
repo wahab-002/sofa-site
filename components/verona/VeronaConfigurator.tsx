@@ -17,6 +17,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import ProductImageViewer from "@/components/product/ProductImageViewer";
 import { dbPhotoFor } from "@/lib/dbPhotos";
+import ExtraThumb from "@/components/product/ExtraThumb";
 
 type Props = {
   product: ProductWithDetails;
@@ -333,27 +334,11 @@ export default function VeronaConfigurator({ product, style, config, children }:
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
-                          {isSelected && e.name === VERONA_FOOTSTOOL_LABEL && (
-                            <span className="relative block h-12 w-14 flex-shrink-0 overflow-hidden rounded-md bg-sand">
-                              <Image
-                                src={footstoolPhoto}
-                                alt={`Matching footstool in ${colour.name}`}
-                                fill
-                                sizes="56px"
-                                className="object-cover"
-                              />
-                            </span>
+                          {e.name === VERONA_FOOTSTOOL_LABEL && footstoolPhoto && (
+                            <ExtraThumb key={footstoolPhoto} src={footstoolPhoto} alt={`Matching footstool in ${colour.name}`} />
                           )}
-                          {isSelected && e.name === VERONA_SWIVEL_LABEL && (
-                            <span className="relative block h-12 w-14 flex-shrink-0 overflow-hidden rounded-md bg-sand">
-                              <Image
-                                src={swivelPhoto}
-                                alt={`Swivel chair in ${colour.name}`}
-                                fill
-                                sizes="56px"
-                                className="object-cover"
-                              />
-                            </span>
+                          {e.name === VERONA_SWIVEL_LABEL && swivelPhoto && (
+                            <ExtraThumb key={swivelPhoto} src={swivelPhoto} alt={`Swivel chair in ${colour.name}`} />
                           )}
                         </span>
                         <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>

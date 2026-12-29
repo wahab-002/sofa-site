@@ -15,6 +15,8 @@ import Icon, { WhatsAppIcon } from "./Icon";
 import { variantIllustration } from "@/lib/illustration";
 import { formatPrice, whatsappLink } from "@/lib/site";
 import ProductCraftsmanship from "./product/ProductCraftsmanship";
+import ExtraThumb from "@/components/product/ExtraThumb";
+import { extraPhotoSrc } from "@/lib/extraPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -256,6 +258,12 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                 <div className="space-y-2">
                   {extras.map((e) => {
                     const isSelected = !!selectedExtras.find((s) => s.id === e.id);
+                    const extraPhoto = extraPhotoSrc(product.images, {
+                      slug: product.slug,
+                      extraName: e.name,
+                      colourName: selectedColour?.name,
+                      imageUrl: e.image_url,
+                    });
                     return (
                       <button
                         key={e.id}
@@ -273,6 +281,9 @@ export default function ProductConfigurator({ product, badge, fromPrice, initial
                           >
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
+                          {extraPhoto && (
+                            <ExtraThumb key={extraPhoto} src={extraPhoto} alt={`${e.name} in ${selectedColour?.name ?? ""}`.trim()} />
+                          )}
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
                         </span>
                         <span className="font-body text-sm font-semibold text-charcoal">+{formatPrice(e.price_gbp)}</span>

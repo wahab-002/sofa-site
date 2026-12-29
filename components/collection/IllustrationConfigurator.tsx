@@ -18,6 +18,8 @@ import SofaIllustration from "@/components/SofaIllustration";
 import PhotoComingSoon from "@/components/product/PhotoComingSoon";
 import { CORNER_PHOTOS, MAIN_PHOTOS, mainPhotoFor } from "@/lib/cornerPhotos";
 import { dbColourPhotoFor, dbPhotoFor } from "@/lib/dbPhotos";
+import ExtraThumb from "@/components/product/ExtraThumb";
+import { extraPhotoSrc } from "@/lib/extraPhotos";
 
 type Props = {
   product: ProductWithDetails;
@@ -290,9 +292,12 @@ export default function IllustrationConfigurator({
                     const isSelected = !!selectedExtras.find((s) => s.id === e.id);
                     // Add-on photo: a product_images row labelled with the add-on's name (e.g. "Matching Footstool")
                     // in the chosen colour, else the extra's own image_url. No photo = text-only row as before.
-                    const extraPhoto =
-                      dbPhotoFor(product.images, { variantLabel: e.name, colour: colour.name }) ??
-                      (e.image_url ? { src: e.image_url } : null);
+                    const extraPhoto = extraPhotoSrc(product.images, {
+                      slug: product.slug,
+                      extraName: e.name,
+                      colourName: colour.name,
+                      imageUrl: e.image_url,
+                    });
                     return (
                       <button
                         key={e.id}
@@ -313,7 +318,7 @@ export default function IllustrationConfigurator({
                             {isSelected && <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />}
                           </span>
                           {extraPhoto && (
-                            <ExtraThumb key={extraPhoto.src} src={extraPhoto.src} alt={`${e.name} in ${colour.name}`} />
+                            <ExtraThumb key={extraPhoto} src={extraPhoto} alt={`${e.name} in ${colour.name}`} />
                           )}
                           <span className="font-body text-sm font-medium text-charcoal">{e.name}</span>
                         </span>
@@ -406,17 +411,6 @@ export default function IllustrationConfigurator({
         </div>
       </div>
     </>
-  );
-}
-
-/** Small add-on thumbnail; hides itself if the image fails to load, so no broken-image icon shows. */
-function ExtraThumb({ src, alt }: { src: string; alt: string }): ReactNode {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-  return (
-    <span className="relative block h-14 w-[4.5rem] flex-shrink-0 overflow-hidden rounded-xl bg-sand ring-1 ring-stone">
-      <Image src={src} alt={alt} fill sizes="72px" className="object-cover" onError={() => setFailed(true)} />
-    </span>
   );
 }
 
