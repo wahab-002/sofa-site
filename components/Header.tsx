@@ -189,6 +189,9 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className={iconButton}>
               <HeaderIcon name="search" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </button>
+            <Link href="/account" aria-label="Account" className={`${iconButton} hidden lg:flex`}>
+              <HeaderIcon name="user" className="h-[22px] w-[22px]" strokeWidth={1.85} />
+            </Link>
             <Link
               href="/favourites"
               aria-label={ready && favourites.length > 0 ? `Favourites, ${favourites.length} saved` : "Favourites"}
@@ -196,9 +199,6 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
             >
               <HeaderIcon name="heart" className="h-[22px] w-[22px]" strokeWidth={1.85} />
               <CountBadge count={favourites.length} show={ready} />
-            </Link>
-            <Link href="/account" aria-label="Account" className={`${iconButton} hidden lg:flex`}>
-              <HeaderIcon name="user" className="h-[22px] w-[22px]" strokeWidth={1.85} />
             </Link>
             <button
               type="button"
@@ -328,6 +328,10 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
                   <HeaderIcon name="search" className="h-5 w-5" strokeWidth={1.85} />
                   Search
                 </button>
+                <Link href="/account" className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
+                  <HeaderIcon name="user" className="h-5 w-5" strokeWidth={1.85} />
+                  Account
+                </Link>
                 <Link href="/favourites" className="relative flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
                   <HeaderIcon name="heart" className="h-5 w-5" strokeWidth={1.85} />
                   Favourites
@@ -336,10 +340,6 @@ export default function Header({ sofas = [], searchDocs = [] }: { sofas?: SofaNa
                       {favourites.length > 99 ? "99+" : favourites.length}
                     </span>
                   )}
-                </Link>
-                <Link href="/account" className="flex flex-col items-center gap-1.5 rounded-[3px] border border-stone bg-white px-2 py-3 text-xs font-semibold text-navy">
-                  <HeaderIcon name="user" className="h-5 w-5" strokeWidth={1.85} />
-                  Account
                 </Link>
               </div>
 
