@@ -26,6 +26,7 @@ export default function FloatingWhatsApp() {
       <span aria-hidden="true" className="hidden max-w-0 overflow-hidden transition-[max-width] duration-300 ease-out group-hover:max-w-[200px] motion-reduce:transition-none md:block">
         <span className="block whitespace-nowrap pr-5 font-body text-sm font-semibold">Chat with us</span>
       </span>
+      <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-whatsapp bg-white transition-colors duration-300 group-hover:border-whatsapp" />
     </a>
   );
 }
