@@ -21,7 +21,7 @@ const LANDSCAPE_4_3 = "4 / 3";
  * object-cover so the sofa stays whole and large in the photo area at 1440, 1024 and 390 wide.
  */
 const FRAMING: Record<string, { position: string; positionMobile?: string; mobileAspect?: string }> = {
-  "/products/oakland/room-corner-tan.webp": { position: "50% 45%" },
+  "/products/oakland/room-corner-tan-3.webp": { position: "50% 55%" },
   "/products/atalian/3-seater/grey.webp": { position: "45% 68%" },
   "/products/atalian/corner/grey.webp": { position: "50% 62%" },
   "/products/atalian/3-2-set/cream.webp": { position: "50% 62%" },
@@ -33,7 +33,7 @@ const FRAMING: Record<string, { position: string; positionMobile?: string; mobil
   // Portrait room shots: the sofa sits in a horizontal band, so the crop keeps that band.
   "/products/bishop/photo-05.webp": { position: "50% 56%", mobileAspect: "3 / 2" },
   "/products/borrius/photo-01.webp": { position: "50% 58%", mobileAspect: "3 / 2" },
-  "/products/oakland/studio-armchair-tan.webp": { position: "50% 58%" },
+  "/products/oakland/room-armchair-tan.webp": { position: "50% 55%" },
   "/products/verona/scatter-back/2-seater/grey.webp": { position: "50% 55%", mobileAspect: "14 / 9" },
   "/products/atalian/3-seater/cream.webp": { position: "45% 66%" },
   "/products/verona/scatter-back/corner/grey.webp": { position: "50% 50%", mobileAspect: "5 / 3" },
@@ -46,7 +46,7 @@ const FRAMING: Record<string, { position: string; positionMobile?: string; mobil
  * are cut off at their own edges, so those pages use catalogue photos of the same style instead.
  */
 const PAGE_HERO: Record<string, HeroDef> = {
-  "/shop/all": { src: "/products/oakland/room-corner-tan.webp", alt: "Oakland tan corner sofa in a bright living room", position: "50% 45%" },
+  "/shop/all": { src: "/products/oakland/room-corner-tan-3.webp", alt: "Oakland tan corner sofa in a living room", position: "50% 55%" },
 
   "/shop/chesterfield-sofas": { src: "/products/atalian/3-seater/grey.webp", alt: "Atalian Chesterfield 3 seater sofa in grey", position: "45% 68%" },
   "/shop/corner-sofas": { src: "/products/atalian/corner/grey.webp", alt: "Atalian Chesterfield corner sofa in grey", position: "50% 62%" },
@@ -55,7 +55,7 @@ const PAGE_HERO: Record<string, HeroDef> = {
   "/shop/3-2-1-full-sets": { src: "/products/atalian/full-set/cream.webp", alt: "Atalian Chesterfield 3+2+1 full set in cream", position: "50% 64%" },
   "/shop/modular-sofas": { src: "/products/borrius/photo-01.webp", alt: "Sloane Borrius modular corner sofa in grey", position: "50% 58%" },
 
-  "/shop/size/armchair": { src: "/products/oakland/studio-armchair-tan.webp", alt: "Oakland tan armchair", position: "50% 58%" },
+  "/shop/size/armchair": { src: "/products/oakland/room-armchair-tan.webp", alt: "Oakland tan armchair in a living room", position: "50% 55%" },
   "/shop/size/2-seater": { src: "/products/verona/scatter-back/2-seater/grey.webp", alt: "Verona 2 seater sofa in grey", position: "50% 55%" },
   "/shop/size/3-seater": { src: "/products/atalian/3-seater/cream.webp", alt: "Atalian Chesterfield 3 seater sofa in cream", position: "45% 66%" },
   "/shop/size/4-seater": { src: "/products/atalian/corner/grey.webp", alt: "Atalian Chesterfield corner sofa in grey", position: "50% 62%" },
