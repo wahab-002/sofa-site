@@ -5,7 +5,6 @@ import AddToBasket, { TrackRecentlyViewed } from "@/components/shop/AddToBasket"
 import { defaultProductHref } from "@/lib/shopStorage";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { ProductWithDetails, ProductExtra } from "@/lib/types";
 import type { VeronaConfig, VeronaConfigId, VeronaStyle } from "@/lib/verona";
@@ -38,8 +37,8 @@ function configIdForVariant(label: string, fallback: VeronaConfigId): VeronaConf
   return VERONA_CONFIGS.find((c) => c.variantLabel === label)?.id ?? fallback;
 }
 
-export default function VeronaConfigurator({ product, style, config, children }: Props) {
-  const router = useRouter();
+export default function VeronaConfigurator({ product, style: initialStyle, config, children }: Props) {
+  const [style, setStyle] = useState<VeronaStyle>(initialStyle);
   const variant =
     product.variants.find((v) => v.label === config.variantLabel) ?? product.variants[0] ?? null;
 
@@ -276,7 +275,8 @@ export default function VeronaConfigurator({ product, style, config, children }:
                       type="button"
                       onClick={() => {
                         if (s.id === style.id) return;
-                        router.push(`/products/verona-sofa/${s.id}/${config.id}`);
+                        setStyle(s);
+                        window.history.replaceState(null, "", `/products/verona-sofa/${s.id}/${config.id}`);
                       }}
                       className={`overflow-hidden rounded-2xl border text-left transition-all ${
                         active
