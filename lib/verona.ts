@@ -71,9 +71,9 @@ export function veronaPhoto(styleId: VeronaStyleId, configId: VeronaConfigId, co
   return `/products/verona/${styleId}/${configId}/${colourFile}.webp`;
 }
 
-/** Scatter Back photos exist for every Verona colour; High Back photos exist for Grey and Black only so far. */
+/** Scatter Back and High Back photos exist for every Verona colour. */
 export function veronaPhotoExists(styleId: VeronaStyleId, colourFile: string) {
-  return styleId === "scatter-back" || colourFile !== "beige";
+  return true;
 }
 
 /** Optional matching footstool, photographed in each Scatter Back colour (the footstool has no back style). */
